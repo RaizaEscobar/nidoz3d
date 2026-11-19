@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Organización para casa">
+  <rect width="800" height="600" fill="#F2EAE0"/>
+  <circle cx="650" cy="110" r="90" fill="#EED39B" opacity="0.45"/>
+  <circle cx="150" cy="490" r="110" fill="#7E9A84" opacity="0.22"/>
+  <!-- Stylized storage box with dividers -->
+  <g transform="translate(170, 145)">
+    <rect x="0" y="55" width="460" height="235" rx="28" fill="#FAF6F0" stroke="#C86D51" stroke-width="6"/>
+    <rect x="-18" y="32" width="496" height="40" rx="18" fill="#C86D51"/>
+    <!-- Dividers inside -->
+    <rect x="148" y="72" width="12" height="214" rx="6" fill="#7E9A84"/>
+    <rect x="300" y="72" width="12" height="214" rx="6" fill="#7E9A84"/>
+    <!-- Small neatly organized items -->
+    <rect x="36" y="128" width="82" height="122" rx="14" fill="#EED39B"/>
+    <circle cx="230" cy="186" r="46" fill="#7E9A84" opacity="0.65"/>
+    <rect x="342" y="148" width="82" height="102" rx="14" fill="#C86D51" opacity="0.5"/>
+    <!-- Front label badge -->
+    <rect x="172" y="160" width="116" height="44" rx="12" fill="#FAF6F0" stroke="#B5583D" stroke-width="4"/>
+    <line x1="196" y1="182" x2="264" y2="182" stroke="#2E2925" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="532" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="22" font-weight="700" fill="#5F564E">Foto de organización (placeholder)</text>
+</svg>

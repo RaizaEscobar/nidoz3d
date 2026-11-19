@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Nido'z 3D">
+  <rect width="64" height="64" rx="16" fill="#FAF6F0"/>
+  <!-- Soft 3D cube nestled inside -->
+  <g transform="translate(32 27)">
+    <polygon points="0,-13 12,-6.5 0,0 -12,-6.5" fill="#EED39B"/>
+    <polygon points="-12,-6.5 0,0 0,13 -12,6.5" fill="#7E9A84"/>
+    <polygon points="12,-6.5 0,0 0,13 12,6.5" fill="#638069"/>
+  </g>
+  <!-- Warm woven nest arcs -->
+  <path d="M12 33 C15 47, 49 47, 52 33" fill="none" stroke="#B5583D" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M16 38 C22 49, 42 49, 48 38" fill="none" stroke="#C86D51" stroke-width="3" stroke-linecap="round"/>
+  <path d="M19 44 C26 51, 38 51, 45 44" fill="none" stroke="#B5583D" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

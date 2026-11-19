@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="Nido'z 3D">
+  <!-- Icon mark -->
+  <g transform="translate(0, 0)">
+    <rect x="2" y="4" width="56" height="56" rx="15" fill="#F2EAE0"/>
+    <g transform="translate(30 27)">
+      <polygon points="0,-11.5 10.5,-5.8 0,0 -10.5,-5.8" fill="#EED39B"/>
+      <polygon points="-10.5,-5.8 0,0 0,11.5 -10.5,5.8" fill="#7E9A84"/>
+      <polygon points="10.5,-5.8 0,0 0,11.5 10.5,5.8" fill="#638069"/>
+    </g>
+    <path d="M12 33 C15 45, 45 45, 48 33" fill="none" stroke="#B5583D" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M16 37.5 C21 47, 39 47, 44 37.5" fill="none" stroke="#C86D51" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M19 42.5 C25 48.5, 35 48.5, 41 42.5" fill="none" stroke="#B5583D" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="72" y="42" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="600" fill="#2E2925" letter-spacing="-0.5">Nido&#8217;z</text>
+  <rect x="176" y="18" width="46" height="27" rx="13.5" fill="#EED39B"/>
+  <text x="199" y="36.5" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="15" font-weight="800" fill="#2E2925" letter-spacing="0.5">3D</text>
+</svg>

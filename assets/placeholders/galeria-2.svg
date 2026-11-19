@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Letras con nombre para estantería">
+  <rect width="800" height="600" fill="#F2EAE0"/>
+  <circle cx="400" cy="255" r="145" fill="#EED39B" opacity="0.45"/>
+  <text x="400" y="315" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="145" font-weight="700" fill="#B5583D">Leo</text>
+  <rect x="190" y="345" width="420" height="18" rx="9" fill="#7E9A84"/>
+  <text x="400" y="492" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="22" font-weight="700" fill="#5F564E">Galería 2 · Letras con nombre</text>
+</svg>

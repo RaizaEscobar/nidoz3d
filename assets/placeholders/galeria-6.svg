@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Piezas a medida impresas en 3D">
+  <rect width="800" height="600" fill="#F2EAE0"/>
+  <g transform="translate(400, 260)">
+    <polygon points="0,-110 100,-55 0,0 -100,-55" fill="#EED39B"/>
+    <polygon points="-100,-55 0,0 0,110 -100,55" fill="#7E9A84"/>
+    <polygon points="100,-55 0,0 0,110 100,55" fill="#638069"/>
+  </g>
+  <path d="M235 318 C275 412, 525 412, 565 318" fill="none" stroke="#B5583D" stroke-width="10" stroke-linecap="round"/>
+  <path d="M275 352 C325 424, 475 424, 525 352" fill="none" stroke="#C86D51" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="492" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="22" font-weight="700" fill="#5F564E">Galería 6 · Encargos a medida</text>
+</svg>

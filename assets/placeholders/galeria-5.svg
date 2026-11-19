@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Detalles para armarios infantiles">
+  <rect width="800" height="600" fill="#F2EAE0"/>
+  <!-- Closet bar + cute round dividers -->
+  <rect x="130" y="175" width="540" height="16" rx="8" fill="#5F564E"/>
+  <g transform="translate(260, 183)">
+    <rect x="-6" y="0" width="12" height="54" rx="6" fill="#C86D51"/>
+    <circle cx="0" cy="96" r="56" fill="#FAF6F0" stroke="#C86D51" stroke-width="5"/>
+    <text x="0" y="105" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="26" font-weight="800" fill="#2E2925">2–3 a</text>
+  </g>
+  <g transform="translate(400, 183)">
+    <rect x="-6" y="0" width="12" height="54" rx="6" fill="#7E9A84"/>
+    <circle cx="0" cy="96" r="56" fill="#EED39B" stroke="#7E9A84" stroke-width="5"/>
+    <text x="0" y="105" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="26" font-weight="800" fill="#2E2925">3–4 a</text>
+  </g>
+  <g transform="translate(540, 183)">
+    <rect x="-6" y="0" width="12" height="54" rx="6" fill="#C86D51"/>
+    <circle cx="0" cy="96" r="56" fill="#FAF6F0" stroke="#7E9A84" stroke-width="5"/>
+    <text x="0" y="105" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="26" font-weight="800" fill="#2E2925">4–5 a</text>
+  </g>
+  <text x="400" y="492" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="22" font-weight="700" fill="#5F564E">Galería 5 · Separadores de armario</text>
+</svg>
