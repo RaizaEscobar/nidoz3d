@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Juguetes y TROFAST">
+  <rect width="800" height="600" fill="#F2EAE0"/>
+  <circle cx="650" cy="120" r="90" fill="#7E9A84" opacity="0.24"/>
+  <circle cx="150" cy="480" r="90" fill="#EED39B" opacity="0.5"/>
+  <rect x="150" y="155" width="500" height="270" rx="28" fill="#FAF6F0" stroke="#C86D51" stroke-width="6"/>
+  <rect x="132" y="132" width="536" height="40" rx="18" fill="#C86D51"/>
+  <rect x="315" y="172" width="14" height="250" fill="#7E9A84"/>
+  <rect x="475" y="172" width="14" height="250" fill="#7E9A84"/>
+  <circle cx="236" cy="298" r="44" fill="#EED39B"/>
+  <rect x="358" y="254" width="88" height="88" rx="18" fill="#7E9A84" opacity="0.65"/>
+  <polygon points="568,252 615,342 521,342" fill="#C86D51" opacity="0.6"/>
+</svg>

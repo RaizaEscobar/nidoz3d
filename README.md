@@ -1,6 +1,6 @@
-# Nido’z 3D — Web escaparate
+# Nido’z 3D — Web escaparate + Catálogo estático
 
-Web estática (HTML, CSS y JavaScript mínimo) para **Nido’z 3D**, pensada primero para móvil, rápida, accesible y sin cookies ni analítica.
+Web estática (HTML, CSS y JavaScript sin frameworks ni build) para **Nido’z 3D**, en 4 idiomas (**Español**, **Català**, **Italiano** e **English**), pensada primero para móvil, accesible y sin cookies ni analítica.
 
 ## Estructura de archivos
 
@@ -11,88 +11,156 @@ Web estática (HTML, CSS y JavaScript mínimo) para **Nido’z 3D**, pensada pri
 ├── en/index.html              # Versión en English (/en/)
 ├── aviso-legal.html           # Aviso legal (con campos [COMPLETAR])
 ├── privacidad.html            # Política de privacidad sin cookies (con campos [COMPLETAR])
+├── data/
+│   └── productos.json         # Catálogo único: categorías y productos en los 4 idiomas
 ├── css/
 │   └── styles.css             # Paleta Terracota & Salvia + Mantequilla y estilos
 ├── js/
-│   └── main.js                # Menú móvil, año automático y visor de galería
+│   ├── config.js              # Número de WhatsApp global (un solo sitio para cambiarlo)
+│   ├── main.js                # Menú móvil, año automático y enlaces de WhatsApp
+│   └── catalogo.js            # Rejilla de categorías, filtros, ficha, carrusel y URLs
 ├── assets/
 │   ├── favicon.svg            # Icono del nido (pestaña del navegador)
 │   ├── logo-nidoz3d.svg       # Logo horizontal listo para usar
 │   └── placeholders/          # Imágenes temporales (sustituir por fotos reales)
-├── netlify.toml               # Configuración básica para Netlify
+├── netlify.toml               # Configuración para Netlify
 └── README.md                  # Esta guía
 ```
 
-> **Nota multilenguaje:** Cuando cambies el teléfono, Instagram o las fotos, recuerda actualizar también `ca/index.html`, `it/index.html` y `en/index.html` (o dímelo y lo actualizo en los 4 a la vez).
+---
+
+## 1. Cómo cambiar el número de WhatsApp (en toda la web a la vez)
+
+Abre **[js/config.js](js/config.js)** y cambia los dos valores:
+
+```js
+window.NIDOZ_CONFIG = {
+  WHATSAPP_NUMBER: '34612345678',   // Formato internacional sin + ni espacios
+  WHATSAPP_DISPLAY: '612 345 678'   // Cómo se muestra en el pie de página
+};
+```
+
+Con ese único cambio se actualizan automáticamente todos los botones de WhatsApp de los 4 idiomas y el botón **«Pedir por WhatsApp»** de cada ficha de producto.
 
 ---
 
-## 1. Cómo cambiar el número de WhatsApp
+## 2. Cómo añadir una categoría nueva (editando solo `data/productos.json`)
 
-Ahora mismo hay un número ficticio (`600 000 000` / `34600000000`). Cuando tengas tu WhatsApp Business:
+Abre **[data/productos.json](data/productos.json)** y añade un nuevo bloque dentro de la lista `"categorias"` (recuerda poner una coma `,` detrás de la categoría anterior):
 
-1. Abre `index.html`.
-2. Busca `34600000000` (aparece 3 veces: Portada, Cómo encargar y Pie de página) y cámbialo por `34` seguido de tus 9 cifras (sin espacios, por ejemplo `34612345678`).
-3. En el pie de página, cambia también el texto visible `600 000 000` por tu número con espacios.
+```json
+{
+  "id": "bano",
+  "nombre": {
+    "es": "Baño y cambiador",
+    "ca": "Bany i canviador",
+    "en": "Bath & changing table",
+    "it": "Bagno e fasciatoio"
+  },
+  "descripcion": {
+    "es": "Cestas y soportes para toallitas, cremas y juguetes de baño.",
+    "ca": "Cistelles i suports per a tovalloletes, cremes i joguines de bany.",
+    "en": "Baskets and holders for wipes, creams, and bath toys.",
+    "it": "Cestini e supporti per salviette, creme e giochi da bagno."
+  },
+  "imagen": "assets/fotos/cat-bano.webp",
+  "orden": 6
+}
+```
 
----
-
-## 2. Cómo activar tu enlace de Instagram
-
-En el pie de página de `index.html`, busca el comentario `<!-- INSTAGRAM:`.
-1. Borra el bloque `<span class="footer-social-soon">...</span>`.
-2. Quita las marcas de comentario `<!--` y `-->` del enlace `<a class="btn btn--secondary" href="https://instagram.com/nidoz3d" ...>`.
-3. Si tu usuario es distinto de `nidoz3d`, cámbialo tanto en `href` como en el texto `@nidoz3d`.
-
----
-
-## 3. Cómo cambiar textos
-
-Todos los textos están en `index.html` dentro de secciones bien separadas con comentarios (`<!-- 1. PORTADA -->`, `<!-- 2. QUÉ HAGO -->`, etc.). Solo tienes que editar el texto entre las etiquetas y guardar.
-
----
-
-## 4. Cómo subir tus propias fotos
-
-1. Crea una carpeta `assets/fotos/` (o guarda tus fotos dentro de `assets/`).
-2. **Optimiza las imágenes antes de subirlas** para que la web cargue rápido en móvil:
-   - Formato recomendado: **WebP** o **JPG**.
-   - Ancho recomendado: **800 a 1200 px** (proporción **4:3**, por ejemplo `800×600` o `1200×900`).
-   - Peso ideal: menos de **150–200 KB** por foto (puedes comprimirlas gratis en [squoosh.app](https://squoosh.app)).
-3. En `index.html`, sustituye las rutas `assets/placeholders/...svg` por tus fotos reales (por ejemplo `assets/fotos/trofast.webp`) y actualiza el atributo `alt="..."` con una descripción corta de cada foto.
-4. **Imagen al compartir por WhatsApp (`og:image`):** prepara una foto horizontal de **1200×630 px** en JPG o PNG (por ejemplo `assets/og-nidoz3d.jpg`) y actualiza la etiqueta `<meta property="og:image" ...>` al principio de `index.html` con tu dominio final.
+- **`id`**: identificador único sin espacios ni tildes (se usa en la URL `#productos/bano`).
+- **`orden`**: número para decidir en qué posición aparece la tarjeta.
+- **`imagen`**: ruta de la foto desde la raíz del proyecto.
 
 ---
 
-## 5. Cómo completar los datos legales
+## 3. Cómo añadir un producto nuevo (editando solo `data/productos.json`)
 
-Abre `aviso-legal.html` y `privacidad.html` y busca todos los huecos marcados como `[COMPLETAR: ...]`. Sustituye cada bloque `<span class="placeholder-field">[COMPLETAR: ...]</span>` por tus datos reales.
+En el mismo archivo **[data/productos.json](data/productos.json)**, añade un nuevo bloque dentro de la lista `"productos"` (con una coma `,` detrás del producto anterior):
+
+```json
+{
+  "id": "soporte-cepillos-nube",
+  "categoria": "bano",
+  "nombre": {
+    "es": "Soporte de cepillos con forma de nube",
+    "ca": "Suport de raspalls en forma de núvol",
+    "en": "Cloud toothbrush holder",
+    "it": "Portaspazzolini a forma di nuvola"
+  },
+  "descripcion_corta": {
+    "es": "Para 2 cepillos infantiles, con drenaje en la base.",
+    "ca": "Per a 2 raspalls infantils, amb drenatge a la base.",
+    "en": "Holds 2 kids' toothbrushes, with a drain hole at the bottom.",
+    "it": "Per 2 spazzolini da bimbo, con foro di drenaggio sul fondo."
+  },
+  "descripcion": {
+    "es": "Descripción completa del producto en español...",
+    "ca": "Descripció completa del producte en català...",
+    "en": "Full product description in English...",
+    "it": "Descrizione completa del prodotto in italiano..."
+  },
+  "imagenes": [
+    "assets/fotos/soporte-nube-1.webp",
+    "assets/fotos/soporte-nube-2.webp"
+  ],
+  "precio": 12,
+  "medidas": { "ancho": 110, "alto": 85, "fondo": 45 },
+  "colores": ["crema", "salvia", "terracota", "mostaza"],
+  "personalizable": true,
+  "compatible": [],
+  "plazo_dias": 7,
+  "etiquetas": ["novedad"],
+  "fecha_alta": "2026-11-25",
+  "ejemplo": false
+}
+```
+
+### Guía rápida de cada campo
+- **`categoria`**: debe coincidir exactamente con el `id` de una categoría existente.
+- **`imagenes`**: lista de rutas; la primera foto es la portada de la tarjeta y el resto aparecen en el carrusel de la ficha.
+- **`precio`**: número (ej. `12` o `14.5`) o `null` para mostrar *«Precio a consultar»* automáticamente en cada idioma.
+- **`colores`**: puedes usar los colores predefinidos con muestra de color (`"crema"`, `"blanco"`, `"terracota"`, `"salvia"`, `"mostaza"`, `"rosa-palo"`, `"azul-niebla"`) o cualquier texto libre.
+- **`personalizable`**: `true` o `false` (activa el filtro y el icono de personalizable).
+- **`compatible`**: lista como `["IKEA® TROFAST®"]` o `[]` si no aplica.
+- **`etiquetas`**: `["destacado"]`, `["novedad"]`, ambas o `[]`.
+- **`ejemplo`**: pon `"ejemplo": false` (o borra la línea) cuando sea un producto real para quitar la cinta **«Próximamente»**.
+
+### Enlaces directos para compartir
+- Categoría: `https://nidoz3d.es/#productos/cocina` (o `/ca/#productos/cocina`, `/en/...`, `/it/...`)
+- Ficha concreta: `https://nidoz3d.es/#productos/cocina/organizador-especias`
 
 ---
 
-## 6. Cómo ver la web en tu ordenador
+## 4. Cómo optimizar y subir tus fotos reales
 
-Puedes abrir directamente `index.html` haciendo doble clic sobre él en el explorador de archivos.
+1. Guarda tus fotos en `assets/fotos/`.
+2. **Recomendaciones para que cargue rápido en móvil:**
+   - Formato: **WebP** o **JPG** (proporción **4:3**, entre `800×600` y `1200×900` px).
+   - Peso ideal: menos de **150–200 KB** por imagen (puedes comprimirlas gratis en [squoosh.app](https://squoosh.app)).
+3. Sustituye las rutas en `data/productos.json` (y las fotos de «Qué hago» / portada en los HTML).
 
 ---
 
-## 7. Cómo publicar en GitHub y desplegar en Netlify (gratis)
+## 5. Cómo activar Instagram y completar los datos legales
 
-### Paso A: Subir a GitHub
-1. Crea un repositorio nuevo en [github.com](https://github.com) llamado `nidoz3d` (público o privado).
-2. Desde esta carpeta en tu terminal:
-   ```bash
-   git init
-   git add .
-   git commit -m "Primera versión web Nido'z 3D"
-   git branch -M main
-   git remote add origin https://github.com/TU-USUARIO/nidoz3d.git
-   git push -u origin main
-   ```
+- **Instagram:** en el pie de `index.html`, `ca/index.html`, `it/index.html` y `en/index.html`, busca el comentario `<!-- INSTAGRAM:` para descomentar el enlace y borrar el texto «muy pronto».
+- **Datos legales:** abre `aviso-legal.html` y `privacidad.html` y rellena los bloques marcados como `[COMPLETAR: ...]`.
 
-### Paso B: Conectar con Netlify
-1. Entra en [app.netlify.com](https://app.netlify.com) e inicia sesión con tu cuenta de GitHub.
-2. Pulsa **Add new site → Import an existing project → GitHub** y elige tu repositorio `nidoz3d`.
-3. Deja los campos de build vacíos (es una web estática; `Publish directory` será `.` gracias a `netlify.toml`) y pulsa **Deploy site**.
-4. ¡Listo! Cada vez que hagas un `git push` con nuevas fotos o textos, Netlify actualizará la web automáticamente en unos segundos.
-5. Cuando tengas tu URL final (o dominio propio como `nidoz3d.es`), actualiza `og:url` y `og:image` en `index.html`.
+---
+
+## 6. Cómo probar en local y desplegar
+
+Como el catálogo carga `data/productos.json` mediante `fetch()`, para probarlo en tu ordenador usa un servidor local sencillo (en lugar de abrir el HTML con doble clic):
+
+```bash
+npx serve .
+```
+
+Para publicar los cambios en GitHub y Netlify:
+
+```bash
+git add .
+git commit -m "Actualización de productos"
+git push
+```

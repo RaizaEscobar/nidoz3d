@@ -46,7 +46,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
         <ul class="nav-list">
           <li><a href="#cosa-faccio">Cosa faccio</a></li>
-          <li><a href="#galleria">Galleria</a></li>
+          <li><a href="#productos">Prodotti</a></li>
           <li><a href="#come-ordinare">Come ordinare</a></li>
           <li><a href="#chi-sono">Chi sono</a></li>
           <li><a href="#domande">Domande</a></li>
@@ -89,8 +89,8 @@
           </p>
 
           <div class="hero-actions">
-            <!-- CAMBIA 34600000000 CON IL TUO NUMERO WHATSAPP BUSINESS -->
-            <a class="btn btn--primary" href="https://wa.me/34600000000?text=Ciao%20Rai!%20Ho%20visto%20il%20tuo%20sito%20di%20Nido%27z%203D%20e%20vorrei%20chiederti%20informazioni%20per%20un%20ordine." target="_blank" rel="noopener noreferrer">
+            <!-- Numero gestito da /js/config.js -->
+            <a class="btn btn--primary" data-wa-link data-wa-text="Ciao Rai! Ho visto il tuo sito di Nido'z 3D e vorrei chiederti informazioni per un ordine." href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42Z"/>
               </svg>
@@ -167,58 +167,17 @@
       </div>
     </section>
 
-    <!-- 3. GALLERIA -->
-    <section class="section" id="galleria">
+    <!-- 3. PRODOTTI (Catalogo per categorie) -->
+    <section class="section" id="productos">
+      <span id="galleria" class="anchor-compat" aria-hidden="true"></span>
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Galleria</span>
-          <h2>Qualche creazione del nido</h2>
-          <p class="lead">Tocca una foto per ingrandirla. Presto aggiungerò nuove foto reali dei lavori fatti su misura.</p>
+          <span class="eyebrow">Prodotti</span>
+          <h2>Esplora i pezzi per categoria</h2>
+          <p class="lead">Tocca una categoria per vedere i modelli, filtrare per colore o compatibilità e chiedere info su WhatsApp.</p>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-item">
-            <button class="gallery-trigger" type="button" data-caption="Divisori e fermi compatibili con IKEA® TROFAST®">
-              <img src="../assets/placeholders/galeria-1.svg" alt="Divisori e fermi compatibili con IKEA TROFAST" width="800" height="600" loading="lazy">
-            </button>
-            <figcaption>Compatibile con IKEA® TROFAST®</figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <button class="gallery-trigger" type="button" data-caption="Lettere con nome per mensola">
-              <img src="../assets/placeholders/galeria-2.svg" alt="Lettere con nome per mensola cameretta" width="800" height="600" loading="lazy">
-            </button>
-            <figcaption>Lettere con nome</figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <button class="gallery-trigger" type="button" data-caption="Etichette con pittogramma in spagnolo e catalano">
-              <img src="../assets/placeholders/galeria-3.svg" alt="Etichette con pittogramma" width="800" height="600" loading="lazy">
-            </button>
-            <figcaption>Etichette con pittogramma</figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <button class="gallery-trigger" type="button" data-caption="Organizer per coperchi e cucina">
-              <img src="../assets/placeholders/galeria-4.svg" alt="Organizer per coperchi e cucina stampato in 3D" width="800" height="600" loading="lazy">
-            </button>
-            <figcaption>Ordine in cucina</figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <button class="gallery-trigger" type="button" data-caption="Divisori per taglia per armadi">
-              <img src="../assets/placeholders/galeria-5.svg" alt="Divisori per taglia per armadi bambini" width="800" height="600" loading="lazy">
-            </button>
-            <figcaption>Armadi in ordine</figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <button class="gallery-trigger" type="button" data-caption="Pezzi personalizzati su misura">
-              <img src="../assets/placeholders/galeria-6.svg" alt="Ordini su misura stampati in 3D" width="800" height="600" loading="lazy">
-            </button>
-            <figcaption>Creazioni su misura</figcaption>
-          </figure>
-        </div>
+        <div class="categories-grid" id="productos-grid" data-base-path="../"></div>
       </div>
     </section>
 
@@ -252,8 +211,7 @@
         </ol>
 
         <div class="steps-cta">
-          <!-- CAMBIA 34600000000 CON IL TUO NUMERO WHATSAPP BUSINESS -->
-          <a class="btn btn--primary" href="https://wa.me/34600000000?text=Ciao%20Rai!%20Vorrei%20chiederti%20un%27idea%20per%20un%20ordine%20su%20Nido%27z%203D." target="_blank" rel="noopener noreferrer">
+          <a class="btn btn--primary" data-wa-link data-wa-text="Ciao Rai! Vorrei chiederti un'idea per un ordine su Nido'z 3D." href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42Z"/>
             </svg>
@@ -358,12 +316,11 @@
         </div>
 
         <div class="footer-links">
-          <!-- CAMBIA 34600000000 CON IL TUO NUMERO WHATSAPP BUSINESS -->
-          <a class="btn btn--primary" href="https://wa.me/34600000000?text=Ciao%20Rai!%20Ti%20scrivo%20dal%20sito%20di%20Nido%27z%203D." target="_blank" rel="noopener noreferrer">
+          <a class="btn btn--primary" data-wa-link data-wa-text="Ciao Rai! Ti scrivo dal sito di Nido'z 3D." href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42Z"/>
             </svg>
-            <span>WhatsApp · 600 000 000</span>
+            <span>WhatsApp · <span data-wa-display>600 000 000</span></span>
           </a>
 
           <!-- INSTAGRAM: indirizzo vuoto per ora. Quando hai il profilo, decommenta il link <a> e rimuovi lo <span> -->
@@ -405,15 +362,8 @@
     </div>
   </footer>
 
-  <!-- Lightbox leggero per ingrandire le immagini della galleria -->
-  <dialog class="lightbox" id="gallery-lightbox" aria-label="Immagine ingrandita">
-    <div class="lightbox__header">
-      <p class="lightbox__caption" id="lightbox-caption"></p>
-      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Chiudi immagine">&times;</button>
-    </div>
-    <img class="lightbox__img" id="lightbox-img" src="" alt="">
-  </dialog>
-
+  <script src="../js/config.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/catalogo.js" defer></script>
 </body>
 </html>
