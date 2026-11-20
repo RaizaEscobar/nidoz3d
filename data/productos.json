@@ -119,7 +119,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 10,
-      "etiquetas": ["destacado"],
+      "marcas": ["destacado"],
       "fecha_alta": "2026-11-01",
       "ejemplo": true
     },
@@ -154,12 +154,12 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 10,
-      "etiquetas": ["novedad"],
+      "marcas": ["novedad"],
       "fecha_alta": "2026-11-12",
       "ejemplo": true
     },
     {
-      "id": "soporte-bolsas-cajon",
+      "id": "separador-modular-cajon",
       "categoria": "cocina",
       "nombre": {
         "es": "Separador modular para cajón de cocina",
@@ -189,7 +189,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 12,
-      "etiquetas": [],
+      "marcas": [],
       "fecha_alta": "2026-10-28",
       "ejemplo": true
     },
@@ -224,7 +224,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 7,
-      "etiquetas": ["destacado"],
+      "marcas": ["destacado"],
       "fecha_alta": "2026-11-05",
       "ejemplo": true
     },
@@ -259,7 +259,7 @@
       "personalizable": false,
       "compatible": [],
       "plazo_dias": 7,
-      "etiquetas": ["novedad"],
+      "marcas": ["novedad"],
       "fecha_alta": "2026-11-15",
       "ejemplo": true
     },
@@ -294,7 +294,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 10,
-      "etiquetas": [],
+      "marcas": [],
       "fecha_alta": "2026-10-20",
       "ejemplo": true
     },
@@ -329,7 +329,7 @@
       "personalizable": false,
       "compatible": ["IKEA® TROFAST®"],
       "plazo_dias": 7,
-      "etiquetas": ["destacado"],
+      "marcas": ["destacado"],
       "fecha_alta": "2026-11-10",
       "ejemplo": true
     },
@@ -364,12 +364,12 @@
       "personalizable": false,
       "compatible": ["IKEA® TROFAST®"],
       "plazo_dias": 7,
-      "etiquetas": ["destacado", "novedad"],
+      "marcas": ["destacado", "novedad"],
       "fecha_alta": "2026-11-16",
       "ejemplo": true
     },
     {
-      "id": "portapinzas-etiquetas-trofast",
+      "id": "soporte-etiqueta-clip-trofast",
       "categoria": "juguetes-trofast",
       "nombre": {
         "es": "Soporte de etiqueta con clip para TROFAST",
@@ -399,7 +399,7 @@
       "personalizable": true,
       "compatible": ["IKEA® TROFAST®"],
       "plazo_dias": 10,
-      "etiquetas": ["novedad"],
+      "marcas": ["novedad"],
       "fecha_alta": "2026-11-14",
       "ejemplo": true
     },
@@ -434,7 +434,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 12,
-      "etiquetas": [],
+      "marcas": [],
       "fecha_alta": "2026-10-18",
       "ejemplo": true
     },
@@ -470,7 +470,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 12,
-      "etiquetas": ["destacado"],
+      "marcas": ["destacado"],
       "fecha_alta": "2026-11-08",
       "ejemplo": true
     },
@@ -505,7 +505,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 7,
-      "etiquetas": ["novedad"],
+      "marcas": ["novedad"],
       "fecha_alta": "2026-11-17",
       "ejemplo": true
     },
@@ -540,7 +540,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 10,
-      "etiquetas": [],
+      "marcas": [],
       "fecha_alta": "2026-10-25",
       "ejemplo": true
     },
@@ -575,7 +575,7 @@
       "personalizable": true,
       "compatible": ["IKEA® TROFAST®"],
       "plazo_dias": 7,
-      "etiquetas": ["destacado"],
+      "marcas": ["destacado"],
       "fecha_alta": "2026-11-04",
       "ejemplo": true
     },
@@ -610,7 +610,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 7,
-      "etiquetas": ["novedad"],
+      "marcas": ["novedad"],
       "fecha_alta": "2026-11-13",
       "ejemplo": true
     },
@@ -645,7 +645,7 @@
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 7,
-      "etiquetas": [],
+      "marcas": [],
       "fecha_alta": "2026-10-30",
       "ejemplo": true
     },
@@ -679,7 +679,7 @@
       "personalizable": true,
       "compatible": ["IKEA® TROFAST®"],
       "plazo_dias": 7,
-      "etiquetas": [],
+      "marcas": [],
       "fecha_alta": "2026-10-15",
       "ejemplo": true
     }

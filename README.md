@@ -110,7 +110,7 @@ En el mismo archivo **[data/productos.json](data/productos.json)**, añade un nu
   "personalizable": true,
   "compatible": [],
   "plazo_dias": 7,
-  "etiquetas": ["novedad"],
+  "marcas": ["novedad"],
   "fecha_alta": "2026-11-25",
   "ejemplo": false
 }
@@ -123,7 +123,7 @@ En el mismo archivo **[data/productos.json](data/productos.json)**, añade un nu
 - **`colores`**: puedes usar los colores predefinidos con muestra de color (`"crema"`, `"blanco"`, `"terracota"`, `"salvia"`, `"mostaza"`, `"rosa-palo"`, `"azul-niebla"`) o cualquier texto libre.
 - **`personalizable`**: `true` o `false` (activa el filtro y el icono de personalizable).
 - **`compatible`**: lista como `["IKEA® TROFAST®"]` o `[]` si no aplica.
-- **`etiquetas`**: `["destacado"]`, `["novedad"]`, ambas o `[]`.
+- **`marcas`**: `["destacado"]`, `["novedad"]`, ambas o `[]`.
 - **`ejemplo`**: pon `"ejemplo": false` (o borra la línea) cuando sea un producto real para quitar la cinta **«Próximamente»**.
 
 ### Enlaces directos para compartir

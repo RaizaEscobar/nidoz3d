@@ -612,14 +612,14 @@
 
     filtered.sort(function (a, b) {
       if (state.sort === 'destacados') {
-        var aFeat = (a.etiquetas || []).indexOf('destacado') !== -1 ? 1 : 0;
-        var bFeat = (b.etiquetas || []).indexOf('destacado') !== -1 ? 1 : 0;
+        var aFeat = (a.marcas || []).indexOf('destacado') !== -1 ? 1 : 0;
+        var bFeat = (b.marcas || []).indexOf('destacado') !== -1 ? 1 : 0;
         if (bFeat !== aFeat) return bFeat - aFeat;
         return String(b.fecha_alta || '').localeCompare(String(a.fecha_alta || ''));
       }
       if (state.sort === 'novedades') {
-        var aNew = (a.etiquetas || []).indexOf('novedad') !== -1 ? 1 : 0;
-        var bNew = (b.etiquetas || []).indexOf('novedad') !== -1 ? 1 : 0;
+        var aNew = (a.marcas || []).indexOf('novedad') !== -1 ? 1 : 0;
+        var bNew = (b.marcas || []).indexOf('novedad') !== -1 ? 1 : 0;
         if (bNew !== aNew) return bNew - aNew;
         return String(b.fecha_alta || '').localeCompare(String(a.fecha_alta || ''));
       }
