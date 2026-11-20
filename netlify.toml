@@ -1,24 +1,8 @@
 [build]
   publish = "."
 
-# Redirecciones 301 al dominio principal (nidoz3d.es) para evitar contenido duplicado en SEO
-[[redirects]]
-  from = "https://nidoz3d.com/*"
-  to = "https://nidoz3d.es/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://www.nidoz3d.com/*"
-  to = "https://nidoz3d.es/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://nidoz3d.netlify.app/*"
-  to = "https://nidoz3d.es/:splat"
-  status = 301
-  force = true
+# Nota: cuando nidoz3d.es tenga DNS y HTTPS activos en Netlify,
+# aquí podemos reactivar la redirección 301 desde nidoz3d.com hacia nidoz3d.es.
 
 [[headers]]
   for = "/*"
