@@ -5,7 +5,10 @@ Web estática (HTML, CSS y JavaScript mínimo) para **Nido’z 3D**, pensada pri
 ## Estructura de archivos
 
 ```text
-├── index.html                 # Página principal (las 7 secciones)
+├── index.html                 # Página principal en Español (idioma por defecto)
+├── ca/index.html              # Versión en Català (/ca/)
+├── it/index.html              # Versión en Italiano (/it/)
+├── en/index.html              # Versión en English (/en/)
 ├── aviso-legal.html           # Aviso legal (con campos [COMPLETAR])
 ├── privacidad.html            # Política de privacidad sin cookies (con campos [COMPLETAR])
 ├── css/
@@ -19,6 +22,8 @@ Web estática (HTML, CSS y JavaScript mínimo) para **Nido’z 3D**, pensada pri
 ├── netlify.toml               # Configuración básica para Netlify
 └── README.md                  # Esta guía
 ```
+
+> **Nota multilenguaje:** Cuando cambies el teléfono, Instagram o las fotos, recuerda actualizar también `ca/index.html`, `it/index.html` y `en/index.html` (o dímelo y lo actualizo en los 4 a la vez).
 
 ---
 

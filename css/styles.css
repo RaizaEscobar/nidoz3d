@@ -242,7 +242,64 @@ h3 {
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-height);
-  gap: 16px;
+  gap: 12px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.lang-switcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: var(--text-muted);
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-switcher a:hover {
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.lang-switcher a[aria-current="page"] {
+  background-color: var(--terracotta-btn);
+  color: #FFFFFF;
+}
+
+@media (max-width: 400px) {
+  .brand__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand__name {
+    font-size: 1.2rem;
+  }
+
+  .lang-switcher a {
+    padding: 4px 5px;
+    font-size: 0.72rem;
+  }
 }
 
 .brand {
@@ -863,25 +920,6 @@ h3 {
     padding-block: 84px;
   }
 
-  .menu-toggle {
-    display: none;
-  }
-
-  .site-nav {
-    display: block;
-    position: static;
-    background: transparent;
-    border: 0;
-    padding: 0;
-    box-shadow: none;
-  }
-
-  .nav-list {
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-  }
-
   .hero {
     padding-block: 72px 88px;
   }
@@ -931,6 +969,32 @@ h3 {
 
   .legal-card {
     padding: 44px 48px;
+  }
+}
+
+@media (min-width: 900px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-list a {
+    font-size: 0.96rem;
+    padding: 8px 10px;
   }
 }
 
