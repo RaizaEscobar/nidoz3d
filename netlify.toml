@@ -1,6 +1,25 @@
 [build]
   publish = "."
 
+# Redirecciones 301 al dominio principal (nidoz3d.es) para evitar contenido duplicado en SEO
+[[redirects]]
+  from = "https://nidoz3d.com/*"
+  to = "https://nidoz3d.es/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.nidoz3d.com/*"
+  to = "https://nidoz3d.es/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://nidoz3d.netlify.app/*"
+  to = "https://nidoz3d.es/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
