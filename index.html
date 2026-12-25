@@ -12,12 +12,11 @@
   <meta property="og:site_name" content="Nido’z 3D">
   <meta property="og:title" content="Nido’z 3D — Piezas impresas en 3D para casas con peques">
   <meta property="og:description" content="Organización a medida, letras con nombre y etiquetas con pictograma en castellano y catalán. Hecho en casa con cariño en Martorell y alrededores.">
-  <!-- Cuando subas tu foto principal, cambia og:image por una foto JPG/PNG de 1200x630 -->
   <meta property="og:url" content="https://nidoz3d.es/">
-  <meta property="og:image" content="https://nidoz3d.es/assets/placeholders/prod-letras.svg">
+  <meta property="og:image" content="https://nidoz3d.es/assets/placeholders/hero-16x9.svg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#FAF6F0">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="canonical" href="https://nidoz3d.es/">
   <link rel="alternate" hreflang="es" href="https://nidoz3d.es/">
@@ -26,35 +25,40 @@
   <link rel="alternate" hreflang="en" href="https://nidoz3d.es/en/">
   <link rel="alternate" hreflang="x-default" href="https://nidoz3d.es/">
 
-  <!-- Tipografías: Fraunces (títulos) y Nunito (texto) -->
+  <!-- Tipografías: Fraunces (titulares) y Nunito (cuerpo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body data-base-path="">
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- Cabecera fija -->
+  <!-- 1. Cabecera fija y compacta -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Nido’z 3D — Inicio">
-        <img class="brand__icon" src="assets/favicon.svg" alt="" width="42" height="42">
-        <span class="brand__name">Nido’z <span class="brand__badge">3D</span></span>
+        <img class="brand__icon" src="assets/favicon.svg" alt="" width="34" height="34">
+        <span class="brand__name">Nido’z <span class="brand__suffix">3D</span></span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
         <ul class="nav-list">
-          <li><a href="#que-hago">Qué hago</a></li>
           <li><a href="#productos">Productos</a></li>
+          <li><a href="#que-hago">Qué hago</a></li>
           <li><a href="#como-encargar">Cómo encargar</a></li>
           <li><a href="#sobre-mi">Sobre mí</a></li>
           <li><a href="#preguntas">Preguntas</a></li>
         </ul>
+        <div class="nav-mobile-wa">
+          <a class="btn btn--primary btn--sm" data-wa-link data-wa-text="¡Hola Rai! He visto tu web de Nido'z 3D y me gustaría consultar un encargo." href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp</span>
+          </a>
+        </div>
       </nav>
 
-      <div class="header-controls">
+      <div class="header-right">
         <nav class="lang-switcher" aria-label="Cambiar idioma">
           <a href="./" hreflang="es" aria-current="page" title="Español">ES</a>
           <a href="ca/" hreflang="ca" title="Català">CA</a>
@@ -62,8 +66,15 @@
           <a href="en/" hreflang="en" title="English">EN</a>
         </nav>
 
+        <a class="btn btn--primary btn--sm header-wa-desktop" data-wa-link data-wa-text="¡Hola Rai! He visto tu web de Nido'z 3D y me gustaría consultar un encargo." href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42Z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="17" x2="20" y2="17"></line>
@@ -74,137 +85,171 @@
   </header>
 
   <main id="contenido">
-    <!-- 1. PORTADA -->
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-brand-lockup">
-            <span class="hero-brand-lockup__dot" aria-hidden="true"></span>
-            <span>Hecho a medida cerca de Barcelona</span>
-          </div>
-
-          <h1>Pequeñas piezas en 3D para poner <span class="highlight-underline">orden y cariño</span> en casa.</h1>
-
-          <p class="lead">
+    <!-- 2. Portada a todo el ancho -->
+    <section class="hero-full" id="inicio">
+      <img class="hero-full__bg" data-media="hero" src="assets/placeholders/hero-16x9.svg" alt="Piezas impresas en 3D para organizar y decorar casas con niños pequeños" width="1600" height="900">
+      <div class="hero-full__scrim" aria-hidden="true"></div>
+      <div class="container hero-full__inner">
+        <div class="hero-full__content">
+          <p class="hero-full__eyebrow">Hecho a medida cerca de Barcelona</p>
+          <h1>Pequeñas piezas en 3D para poner orden y cariño en casa.</h1>
+          <p class="hero-full__lead">
             Accesorios de organización para familias con niños pequeños, letras con nombre para estanterías y etiquetas con pictograma en castellano y catalán.
           </p>
-
-          <div class="hero-actions">
-            <!-- Número gestionado desde /js/config.js -->
+          <div class="hero-full__actions">
             <a class="btn btn--primary" data-wa-link data-wa-text="¡Hola Rai! He visto tu web de Nido'z 3D y me gustaría consultar un encargo." href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42Z"/>
-              </svg>
               <span>Haz tu encargo</span>
             </a>
-
-            <a class="btn btn--secondary" href="#que-hago">Ver qué hago</a>
-          </div>
-
-          <p class="hero-note">Sin carritos ni prisas: me escribes por WhatsApp y lo diseñamos juntos.</p>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-visual__frame">
-            <img src="assets/placeholders/prod-letras.svg" alt="Ejemplo de letras personalizadas impresas en 3D por Nido’z 3D" width="800" height="600">
-          </div>
-          <div class="hero-visual__tag">
-            <span aria-hidden="true"></span>
-            Impreso en casa, pieza a pieza, con cariño
+            <a class="btn btn--hero-ghost" href="#productos">Ver productos</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. QUÉ HAGO (3 líneas de producto) -->
-    <section class="section section--alt" id="que-hago">
+    <!-- 3. Franja de 4 ventajas con iconos de línea -->
+    <section class="trust-strip" aria-label="Ventajas de Nido’z 3D">
+      <div class="container">
+        <ul class="trust-grid">
+          <li class="trust-item">
+            <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <div>
+              <p class="trust-item__title">Hecho a medida</p>
+              <p class="trust-item__desc">Impreso en casa, pieza a pieza</p>
+            </div>
+          </li>
+
+          <li class="trust-item">
+            <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            <div>
+              <p class="trust-item__title">Personalizado</p>
+              <p class="trust-item__desc">Colores, idioma y su nombre</p>
+            </div>
+          </li>
+
+          <li class="trust-item">
+            <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <div>
+              <p class="trust-item__title">WhatsApp directo</p>
+              <p class="trust-item__desc">Sin carritos ni formularios</p>
+            </div>
+          </li>
+
+          <li class="trust-item">
+            <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13" rx="1"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <div>
+              <p class="trust-item__title">Entrega en mano o envío</p>
+              <p class="trust-item__desc">Martorell y alrededores, o envío</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4, 5 & 6. Categorías + Filtros horizontales + Cuadrícula de productos -->
+    <section class="section" id="productos">
+      <span id="galeria" class="anchor-compat" aria-hidden="true"></span>
+      <div class="container">
+        <div class="categories-block">
+          <div class="section-header">
+            <span class="section-kicker">Productos</span>
+            <h2>Explora por categoría</h2>
+          </div>
+          <div class="cat-tiles-grid" id="categorias-grid"></div>
+        </div>
+
+        <div class="catalog-block" id="catalogo-productos">
+          <div class="filter-bar" id="catalogo-toolbar"></div>
+          <div class="shop-grid" id="productos-grid" data-base-path=""></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué hago (3 líneas de producto) -->
+    <section class="section section--cream" id="que-hago">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Qué hago</span>
+          <span class="section-kicker">Qué hago</span>
           <h2>Tres formas de hacer tu casa más práctica y acogedora</h2>
           <p class="lead">Cada pieza nace de una necesidad real del día a día con niños pequeños.</p>
         </div>
 
-        <div class="cards-grid">
-          <article class="product-card">
-            <div class="product-card__media">
-              <img src="assets/placeholders/prod-organizacion.svg" alt="Accesorios de organización para casa compatibles con IKEA TROFAST" width="800" height="600" loading="lazy">
+        <div class="lines-grid">
+          <article class="line-card">
+            <div class="line-card__media">
+              <img data-media="queHago.organizacion" src="assets/placeholders/neutral-stone-4x3.svg" alt="Accesorios de organización para casa compatibles con IKEA TROFAST" width="800" height="600" sizes="(max-width: 679px) 100vw, 33vw" loading="lazy">
             </div>
-            <div class="product-card__body">
-              <span class="product-card__tag">Orden en casa</span>
-              <h3>Organización</h3>
-              <p>
-                Topes, separadores y accesorios compatibles con IKEA® TROFAST®, además de organizadores para cocina y armarios. Para que hasta las tapas de los táperes encuentren su sitio.
-              </p>
-            </div>
+            <h3>Organización</h3>
+            <p>
+              Topes, separadores y accesorios compatibles con IKEA® TROFAST®, además de organizadores para cocina y armarios. Para que hasta las tapas de los táperes encuentren su sitio.
+            </p>
           </article>
 
-          <article class="product-card">
-            <div class="product-card__media">
-              <img src="assets/placeholders/prod-letras.svg" alt="Letras personalizadas con nombre y temática para estanterías infantiles" width="800" height="600" loading="lazy">
+          <article class="line-card">
+            <div class="line-card__media">
+              <img data-media="queHago.letras" src="assets/placeholders/neutral-clay-4x5.svg" alt="Letras personalizadas con nombre y temática para estanterías infantiles" width="800" height="1000" sizes="(max-width: 679px) 100vw, 33vw" loading="lazy">
             </div>
-            <div class="product-card__body">
-              <span class="product-card__tag">Su rincón</span>
-              <h3>Letras con nombre y temática</h3>
-              <p>
-                Nombres impresos en 3D para decorar estanterías, mesitas o zonas de juego. Elegimos juntos los colores y la temática para que encaje con su habitación.
-              </p>
-            </div>
+            <h3>Letras con nombre y temática</h3>
+            <p>
+              Nombres impresos en 3D para decorar estanterías, mesitas o zonas de juego. Elegimos juntos los colores y la temática para que encaje con su habitación.
+            </p>
           </article>
 
-          <article class="product-card">
-            <div class="product-card__media">
-              <img src="assets/placeholders/prod-etiquetas.svg" alt="Etiquetas personalizadas con pictograma en castellano y catalán" width="800" height="600" loading="lazy">
+          <article class="line-card">
+            <div class="line-card__media">
+              <img data-media="queHago.etiquetas" src="assets/placeholders/neutral-sage-4x5.svg" alt="Etiquetas personalizadas con pictograma en castellano y catalán" width="800" height="1000" sizes="(max-width: 679px) 100vw, 33vw" loading="lazy">
             </div>
-            <div class="product-card__body">
-              <span class="product-card__tag">Castellano y catalán</span>
-              <h3>Etiquetas personalizadas</h3>
-              <p>
-                Etiquetas con pictograma y texto en castellano o catalán para cajas de juguetes, cajones y armarios. Fáciles de entender para que los peques también sepan dónde va cada cosa.
-              </p>
-            </div>
+            <h3>Etiquetas personalizadas</h3>
+            <p>
+              Etiquetas con pictograma y texto en castellano o catalán para cajas de juguetes, cajones y armarios. Fáciles de entender para que los peques también sepan dónde va cada cosa.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. PRODUCTOS (Catálogo por categorías) -->
-    <section class="section" id="productos">
-      <span id="galeria" class="anchor-compat" aria-hidden="true"></span>
+    <!-- 7. Cómo encargar (3 pasos compactos) -->
+    <section class="section section--compact" id="como-encargar">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Productos</span>
-          <h2>Explora las piezas por categoría</h2>
-          <p class="lead">Pulsa en cualquier categoría para ver los modelos, filtrar por color o compatibilidad y consultar por WhatsApp.</p>
-        </div>
-
-        <div class="categories-grid" id="productos-grid" data-base-path=""></div>
-      </div>
-    </section>
-
-    <!-- 4. CÓMO ENCARGAR (3 pasos) -->
-    <section class="section section--alt" id="como-encargar">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Cómo encargar</span>
+          <span class="section-kicker">Cómo encargar</span>
           <h2>Así de sencillo, en tres pasos</h2>
           <p class="lead">Aquí no hay tienda online ni formularios eternos: hablamos directamente como personas.</p>
         </div>
 
         <ol class="steps-grid">
           <li class="step-card">
-            <h3>Me escribes</h3>
-            <p>Me mandas un WhatsApp contándome qué necesitas, qué rincón quieres organizar o qué nombre te hace ilusión.</p>
+            <div>
+              <h3>Me escribes</h3>
+              <p>Me mandas un WhatsApp contándome qué necesitas, qué rincón quieres organizar o qué nombre te hace ilusión.</p>
+            </div>
           </li>
 
           <li class="step-card">
-            <h3>Diseñamos juntos</h3>
-            <p>Definimos medidas, colores, idioma y detalles hasta que quede justo como encaja en tu casa. Te confirmo precio y plazo antes de imprimir.</p>
+            <div>
+              <h3>Diseñamos juntos</h3>
+              <p>Definimos medidas, colores, idioma y detalles hasta que quede justo como encaja en tu casa. Te confirmo precio y plazo antes de imprimir.</p>
+            </div>
           </li>
 
           <li class="step-card">
-            <h3>Lo imprimo y te lo entrego</h3>
-            <p>Lo imprimo en casa con mimo y quedamos para entrega en mano en Martorell y alrededores, o te lo envío adonde estés.</p>
+            <div>
+              <h3>Lo imprimo y te lo entrego</h3>
+              <p>Lo imprimo en casa con mimo y quedamos para entrega en mano en Martorell y alrededores, o te lo envío adonde estés.</p>
+            </div>
           </li>
         </ol>
 
@@ -219,20 +264,17 @@
       </div>
     </section>
 
-    <!-- 5. SOBRE MÍ -->
-    <section class="section" id="sobre-mi">
+    <!-- 8. Sobre mí (foto a un lado y texto al otro) -->
+    <section class="section section--cream" id="sobre-mi">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Sobre mí</span>
-          <h2>La historia detrás de Nido’z 3D</h2>
-        </div>
-
-        <div class="about-box">
-          <div class="about-emblem" aria-hidden="true">
-            <img src="assets/favicon.svg" alt="" width="96" height="96">
+        <div class="about-split">
+          <div class="about-split__media">
+            <img data-media="sobreMi" src="assets/placeholders/about-4x5.svg" alt="Rai, creadora de Nido’z 3D" width="800" height="1000" sizes="(max-width: 679px) 100vw, 420px" loading="lazy">
           </div>
 
-          <div class="about-text">
+          <div class="about-split__text">
+            <span class="section-kicker">Sobre mí</span>
+            <h2>La historia detrás de Nido’z 3D</h2>
             <p><strong>Hola, soy Rai.</strong></p>
             <p>
               Soy madre, vivo cerca de Barcelona y en mi casa hay dos cosas que nunca faltan: juguetes por todas partes y táperes que no encuentran su tapa. Nido’z 3D nació ahí, imprimiendo soluciones para mi propia casa.
@@ -249,11 +291,11 @@
       </div>
     </section>
 
-    <!-- 6. PREGUNTAS FRECUENTES -->
-    <section class="section section--alt" id="preguntas">
+    <!-- 9. Preguntas frecuentes en acordeón -->
+    <section class="section" id="preguntas">
       <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Preguntas frecuentes</span>
+        <div class="section-header">
+          <span class="section-kicker">Preguntas frecuentes</span>
           <h2>Dudas habituales antes de encargar</h2>
         </div>
 
@@ -301,58 +343,65 @@
     </section>
   </main>
 
-  <!-- 7. PIE DE PÁGINA -->
+  <!-- Pie ordenado en columnas -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-columns">
         <div class="footer-brand">
           <a class="brand" href="#inicio" aria-label="Nido’z 3D — Volver arriba">
-            <img class="brand__icon" src="assets/favicon.svg" alt="" width="38" height="38">
-            <span class="brand__name">Nido’z <span class="brand__badge">3D</span></span>
+            <img class="brand__icon" src="assets/favicon.svg" alt="" width="34" height="34">
+            <span class="brand__name">Nido’z <span class="brand__suffix">3D</span></span>
           </a>
           <p>Piezas impresas en 3D hechas en casa con cariño para familias con niños pequeños. Martorell y alrededores (Barcelona).</p>
         </div>
 
-        <div class="footer-links">
-          <a class="btn btn--primary" data-wa-link data-wa-text="¡Hola Rai! Te escribo desde la web de Nido'z 3D." href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42Z"/>
-            </svg>
-            <span>WhatsApp · <span data-wa-display>600 000 000</span></span>
-          </a>
+        <div>
+          <p class="footer-col__title">Secciones</p>
+          <ul class="footer-list">
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#que-hago">Qué hago</a></li>
+            <li><a href="#como-encargar">Cómo encargar</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
 
-          <!-- INSTAGRAM: dirección vacía por ahora. Cuando tengas tu perfil, descomenta el enlace <a> de abajo y borra el <span> -->
-          <span class="footer-social-soon" aria-label="Instagram próximamente">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            Instagram (muy pronto)
-          </span>
-          <!--
-          <a class="btn btn--secondary" href="https://instagram.com/nidoz3d" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            <span>@nidoz3d</span>
-          </a>
-          -->
+        <div>
+          <p class="footer-col__title">Contacto</p>
+          <div class="footer-contact-stack">
+            <a class="btn btn--primary btn--sm" data-wa-link data-wa-text="¡Hola Rai! Te escribo desde la web de Nido'z 3D." href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42Z"/>
+              </svg>
+              <span>WhatsApp · <span data-wa-display>600 000 000</span></span>
+            </a>
+
+            <!-- INSTAGRAM: dirección vacía por ahora. Cuando tengas tu perfil, descomenta el enlace <a> de abajo y borra el <span> -->
+            <span class="footer-social-note" aria-label="Instagram próximamente">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              Instagram (muy pronto)
+            </span>
+            <!--
+            <a class="footer-social-note" href="https://instagram.com/nidoz3d" target="_blank" rel="noopener noreferrer">@nidoz3d</a>
+            -->
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-col__title">Legal</p>
+          <ul class="footer-list">
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="privacidad.html">Política de privacidad</a></li>
+          </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>
-          <span>© <span id="year">2026</span> Nido’z 3D</span>
-        </div>
-
-        <nav class="footer-legal-links" aria-label="Enlaces legales">
-          <a href="aviso-legal.html">Aviso legal</a>
-          <a href="privacidad.html">Política de privacidad</a>
-        </nav>
-
+        <span>© <span id="year">2026</span> Nido’z 3D</span>
         <p class="footer-disclaimer">
           Nido’z 3D es un proyecto independiente sin afiliación con Inter IKEA Systems B.V. IKEA® y TROFAST® son marcas registradas de sus respectivos titulares.
         </p>
@@ -361,6 +410,7 @@
   </footer>
 
   <script src="js/config.js" defer></script>
+  <script src="js/media.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/catalogo.js" defer></script>
 </body>

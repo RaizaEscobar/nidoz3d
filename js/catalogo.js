@@ -1,35 +1,41 @@
 /* ==========================================================================
-   Catálogo interactivo de Nido'z 3D (sin frameworks ni dependencias)
-   - Carga /data/productos.json
-   - Rejilla de categorías -> Ventana de categoría (filtros + orden) -> Ficha de producto (carrusel + WhatsApp + compartir)
+   Catálogo editorial de Nido'z 3D (sin frameworks ni dependencias)
+   - Cuadrícula de categorías (imágenes grandes + nombre debajo)
+   - Barra horizontal de filtros + ordenación encima de los productos
+   - Cuadrícula de productos 4/3/2 columnas con ratio 4:5, hover 2ª foto,
+     precio "Desde X €" si existe, muestras de color y marca "Con su nombre"
+   - Ficha de producto en modal con carrusel swipe, WhatsApp y Compartir
    - Hash routing: #productos/<categoria> y #productos/<categoria>/<producto>
-   - Accesible: focus trap, restauración de foco, aria-modal, teclado y swipe
    ========================================================================== */
 (function () {
   'use strict';
 
-  var gridEl = document.getElementById('productos-grid');
-  if (!gridEl) return;
+  var catsGridEl = document.getElementById('categorias-grid');
+  var toolbarEl = document.getElementById('catalogo-toolbar');
+  var productsGridEl = document.getElementById('productos-grid');
+  if (!productsGridEl) return;
 
   var LANG = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
   if (['es', 'ca', 'en', 'it'].indexOf(LANG) === -1) LANG = 'es';
 
-  var BASE = gridEl.getAttribute('data-base-path') || '';
+  var BASE = document.body.getAttribute('data-base-path') || productsGridEl.getAttribute('data-base-path') || '';
+  var MEDIA = window.NIDOZ_MEDIA || {};
 
-  // Textos de interfaz en los 4 idiomas
   var I18N = {
     es: {
-      productsCount: function (n) { return n === 1 ? '1 producto' : n + ' productos'; },
+      productsCount: function (n) { return n === 1 ? '1 pieza' : n + ' piezas'; },
+      priceFrom: function (p) { return 'Desde ' + p; },
       priceOnRequest: 'Precio a consultar',
       comingSoon: 'Próximamente',
-      customizable: 'Personalizable',
+      withName: 'Con su nombre',
       customizableYes: 'Sí, a medida / con nombre',
-      customizableNo: 'Producto estándar',
-      viewCategory: 'Ver productos',
+      customizableNo: 'Pieza estándar',
       close: 'Cerrar',
-      backToCategory: 'Volver a la categoría',
+      backToProducts: 'Volver a productos',
+      filterCategory: 'Categoría',
+      allCategories: 'Todas',
       filterColor: 'Color',
-      filterAllColors: 'Todos los colores',
+      filterAllColors: 'Todos',
       filterCustomizable: 'Personalizable',
       filterAll: 'Todos',
       filterYes: 'Sí',
@@ -37,19 +43,19 @@
       filterCompatible: 'Compatible con',
       filterAllCompatible: 'Cualquiera',
       filterPrice: 'Precio',
-      priceAll: 'Cualquier precio',
+      priceAll: 'Cualquiera',
       priceUnder10: 'Hasta 10 €',
       price10to20: '10 € – 20 €',
       priceOver20: 'Más de 20 €',
       priceConsult: 'A consultar',
-      sortBy: 'Ordenar por',
+      sortBy: 'Ordenar',
       sortFeatured: 'Destacados',
       sortNewest: 'Novedades',
       sortPriceAsc: 'Precio ↑',
       sortPriceDesc: 'Precio ↓',
       sortNameAsc: 'Nombre A–Z',
       clearFilters: 'Limpiar filtros',
-      noResultsTitle: 'Ningún producto encaja con esos filtros',
+      noResultsTitle: 'Ninguna pieza encaja con esos filtros',
       noResultsDesc: 'Prueba a quitar algún filtro o escríbeme y lo diseñamos a medida para tu casa.',
       specsMeasures: 'Medidas',
       specsColors: 'Colores disponibles',
@@ -69,17 +75,19 @@
       loadError: 'No se pudo cargar el catálogo en este momento. Inténtalo de nuevo en unos segundos.'
     },
     ca: {
-      productsCount: function (n) { return n === 1 ? '1 producte' : n + ' productes'; },
+      productsCount: function (n) { return n === 1 ? '1 peça' : n + ' peces'; },
+      priceFrom: function (p) { return 'Des de ' + p; },
       priceOnRequest: 'Preu a consultar',
       comingSoon: 'Ben aviat',
-      customizable: 'Personalitzable',
+      withName: 'Amb el seu nom',
       customizableYes: 'Sí, a mida / amb nom',
-      customizableNo: 'Producte estàndard',
-      viewCategory: 'Veure productes',
+      customizableNo: 'Peça estàndard',
       close: 'Tancar',
-      backToCategory: 'Tornar a la categoria',
+      backToProducts: 'Tornar a productes',
+      filterCategory: 'Categoria',
+      allCategories: 'Totes',
       filterColor: 'Color',
-      filterAllColors: 'Tots els colors',
+      filterAllColors: 'Tots',
       filterCustomizable: 'Personalitzable',
       filterAll: 'Tots',
       filterYes: 'Sí',
@@ -87,19 +95,19 @@
       filterCompatible: 'Compatible amb',
       filterAllCompatible: 'Qualsevol',
       filterPrice: 'Preu',
-      priceAll: 'Qualsevol preu',
+      priceAll: 'Qualsevol',
       priceUnder10: 'Fins a 10 €',
       price10to20: '10 € – 20 €',
       priceOver20: 'Més de 20 €',
       priceConsult: 'A consultar',
-      sortBy: 'Ordenar per',
+      sortBy: 'Ordenar',
       sortFeatured: 'Destacats',
       sortNewest: 'Novetats',
       sortPriceAsc: 'Preu ↑',
       sortPriceDesc: 'Preu ↓',
       sortNameAsc: 'Nom A–Z',
       clearFilters: 'Netejar filtres',
-      noResultsTitle: 'Cap producte coincideix amb aquests filtres',
+      noResultsTitle: 'Cap peça coincideix amb aquests filtres',
       noResultsDesc: 'Prova de treure algun filtre o escriu-me i ho dissenyem a mida per a casa teva.',
       specsMeasures: 'Mides',
       specsColors: 'Colors disponibles',
@@ -119,17 +127,19 @@
       loadError: 'No s’ha pogut carregar el catàleg en aquest moment. Torna-ho a provar d’aquí a uns segons.'
     },
     en: {
-      productsCount: function (n) { return n === 1 ? '1 product' : n + ' products'; },
+      productsCount: function (n) { return n === 1 ? '1 piece' : n + ' pieces'; },
+      priceFrom: function (p) { return 'From ' + p; },
       priceOnRequest: 'Price on request',
       comingSoon: 'Coming soon',
-      customizable: 'Customizable',
+      withName: 'With their name',
       customizableYes: 'Yes, custom size / name',
-      customizableNo: 'Standard item',
-      viewCategory: 'View products',
+      customizableNo: 'Standard piece',
       close: 'Close',
-      backToCategory: 'Back to category',
+      backToProducts: 'Back to products',
+      filterCategory: 'Category',
+      allCategories: 'All',
       filterColor: 'Color',
-      filterAllColors: 'All colors',
+      filterAllColors: 'All',
       filterCustomizable: 'Customizable',
       filterAll: 'All',
       filterYes: 'Yes',
@@ -137,19 +147,19 @@
       filterCompatible: 'Compatible with',
       filterAllCompatible: 'Any',
       filterPrice: 'Price',
-      priceAll: 'Any price',
+      priceAll: 'Any',
       priceUnder10: 'Up to €10',
       price10to20: '€10 – €20',
       priceOver20: 'Over €20',
       priceConsult: 'On request',
-      sortBy: 'Sort by',
+      sortBy: 'Sort',
       sortFeatured: 'Featured',
       sortNewest: 'Newest',
       sortPriceAsc: 'Price ↑',
       sortPriceDesc: 'Price ↓',
       sortNameAsc: 'Name A–Z',
       clearFilters: 'Clear filters',
-      noResultsTitle: 'No products match those filters',
+      noResultsTitle: 'No pieces match those filters',
       noResultsDesc: 'Try clearing a filter or message me and we’ll design it to fit your home.',
       specsMeasures: 'Dimensions',
       specsColors: 'Available colors',
@@ -169,17 +179,19 @@
       loadError: 'Could not load the catalog right now. Please try again in a moment.'
     },
     it: {
-      productsCount: function (n) { return n === 1 ? '1 prodotto' : n + ' prodotti'; },
+      productsCount: function (n) { return n === 1 ? '1 pezzo' : n + ' pezzi'; },
+      priceFrom: function (p) { return 'Da ' + p; },
       priceOnRequest: 'Prezzo su richiesta',
       comingSoon: 'In arrivo',
-      customizable: 'Personalizzabile',
+      withName: 'Con il suo nome',
       customizableYes: 'Sì, su misura / con nome',
-      customizableNo: 'Prodotto standard',
-      viewCategory: 'Vedi prodotti',
+      customizableNo: 'Pezzo standard',
       close: 'Chiudi',
-      backToCategory: 'Torna alla categoria',
+      backToProducts: 'Torna ai prodotti',
+      filterCategory: 'Categoria',
+      allCategories: 'Tutte',
       filterColor: 'Colore',
-      filterAllColors: 'Tutti i colori',
+      filterAllColors: 'Tutti',
       filterCustomizable: 'Personalizzabile',
       filterAll: 'Tutti',
       filterYes: 'Sì',
@@ -187,19 +199,19 @@
       filterCompatible: 'Compatibile con',
       filterAllCompatible: 'Qualsiasi',
       filterPrice: 'Prezzo',
-      priceAll: 'Qualsiasi prezzo',
+      priceAll: 'Qualsiasi',
       priceUnder10: 'Fino a 10 €',
       price10to20: '10 € – 20 €',
       priceOver20: 'Oltre 20 €',
       priceConsult: 'Su richiesta',
-      sortBy: 'Ordina per',
+      sortBy: 'Ordina',
       sortFeatured: 'In evidenza',
       sortNewest: 'Novità',
       sortPriceAsc: 'Prezzo ↑',
       sortPriceDesc: 'Prezzo ↓',
       sortNameAsc: 'Nome A–Z',
       clearFilters: 'Cancella filtri',
-      noResultsTitle: 'Nessun prodotto corrisponde a questi filtri',
+      noResultsTitle: 'Nessun pezzo corrisponde a questi filtri',
       noResultsDesc: 'Prova a rimuovere qualche filtro oppure scrivimi e lo progettiamo su misura per casa tua.',
       specsMeasures: 'Misure',
       specsColors: 'Colori disponibili',
@@ -222,13 +234,12 @@
 
   var t = I18N[LANG];
 
-  // Diccionario de colores conocidos (con muestra visual y traducción)
   var COLOR_MAP = {
     crema: { hex: '#F3E9D8', es: 'Crema', ca: 'Crema', en: 'Cream', it: 'Crema' },
     blanco: { hex: '#FFFFFF', es: 'Blanco', ca: 'Blanc', en: 'White', it: 'Bianco' },
     terracota: { hex: '#C86D51', es: 'Terracota', ca: 'Terracota', en: 'Terracotta', it: 'Terracotta' },
     salvia: { hex: '#7E9A84', es: 'Verde salvia', ca: 'Verd sàlvia', en: 'Sage green', it: 'Verde salvia' },
-    mostaza: { hex: '#EED39B', es: 'Amarillo mantequilla', ca: 'Groc mantega', en: 'Butter yellow', it: 'Giallo burro' },
+    mostaza: { hex: '#EED39B', es: 'Mostaza suave', ca: 'Mostassa suau', en: 'Soft mustard', it: 'Senape tenue' },
     'rosa-palo': { hex: '#E5B8B2', es: 'Rosa palo', ca: 'Rosa pal', en: 'Dusty pink', it: 'Rosa antico' },
     'azul-niebla': { hex: '#9BB5BC', es: 'Azul niebla', ca: 'Blau boira', en: 'Mist blue', it: 'Azzurro polvere' }
   };
@@ -249,22 +260,39 @@
     return entry ? entry.hex : '#D8CFC2';
   }
 
-  function formatPrice(precio) {
-    if (precio === null || typeof precio === 'undefined' || precio === '') {
-      return t.priceOnRequest;
-    }
+  function formatBasePrice(precio) {
     var num = Number(precio);
-    if (isNaN(num)) return t.priceOnRequest;
+    if (isNaN(num)) return '';
     var formatted = Number.isInteger(num)
       ? String(num)
       : num.toFixed(2).replace('.', LANG === 'en' ? '.' : ',');
     return LANG === 'en' ? '€' + formatted : formatted + ' €';
   }
 
+  function formatCardPrice(precio) {
+    if (precio === null || typeof precio === 'undefined' || precio === '') {
+      return t.priceOnRequest;
+    }
+    var base = formatBasePrice(precio);
+    return base ? t.priceFrom(base) : t.priceOnRequest;
+  }
+
   function assetUrl(path) {
     if (!path) return '';
     if (/^https?:\/\//i.test(path) || path.indexOf('/') === 0) return path;
     return BASE + path;
+  }
+
+  function getCategoryImage(cat) {
+    var override = MEDIA.categorias && MEDIA.categorias[cat.id];
+    return assetUrl(override || cat.imagen);
+  }
+
+  function getProductImages(prod) {
+    var override = MEDIA.productos && MEDIA.productos[prod.id];
+    var list = (Array.isArray(override) && override.length) ? override : (prod.imagenes || []);
+    if (!list.length) return [assetUrl('assets/placeholders/neutral-linen-4x5.svg')];
+    return list.map(assetUrl);
   }
 
   function escapeHtml(str) {
@@ -276,10 +304,10 @@
       .replace(/'/g, '&#39;');
   }
 
-  // Estado del catálogo
+  // Estado
   var catalog = { categorias: [], productos: [] };
   var state = {
-    categoryId: null,
+    categoryId: '',
     productId: null,
     filters: { color: '', personalizable: '', compatible: '', precio: '' },
     sort: 'destacados',
@@ -287,69 +315,35 @@
     navDepth: 0
   };
 
-  var lastCategoryTrigger = null;
   var lastProductTrigger = null;
 
-  // Crear contenedores de los 2 modales en el DOM
-  var catBackdrop = document.createElement('div');
-  catBackdrop.className = 'modal-backdrop modal-backdrop--category';
-  catBackdrop.hidden = true;
-  catBackdrop.innerHTML =
-    '<div class="modal-dialog modal-dialog--category" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title" tabindex="-1">' +
-      '<div class="modal-header">' +
-        '<div class="modal-header__text">' +
-          '<h2 class="modal-title" id="cat-modal-title"></h2>' +
-          '<p class="modal-subtitle" id="cat-modal-desc"></p>' +
-        '</div>' +
-        '<button class="modal-close" type="button" id="cat-modal-close" aria-label="' + escapeHtml(t.close) + '">&times;</button>' +
-      '</div>' +
-      '<div class="modal-toolbar" id="cat-modal-toolbar"></div>' +
-      '<div class="modal-body" id="cat-modal-body">' +
-        '<div class="catalog-products-grid" id="cat-products-grid"></div>' +
-      '</div>' +
-    '</div>';
-
+  // Modal de ficha de producto
   var prodBackdrop = document.createElement('div');
   prodBackdrop.className = 'modal-backdrop modal-backdrop--product';
   prodBackdrop.hidden = true;
   prodBackdrop.innerHTML =
     '<div class="modal-dialog modal-dialog--product" role="dialog" aria-modal="true" aria-labelledby="prod-modal-title" tabindex="-1">' +
       '<div class="modal-header modal-header--compact">' +
-        '<button class="modal-back" type="button" id="prod-modal-back">← ' + escapeHtml(t.backToCategory) + '</button>' +
+        '<button class="modal-back" type="button" id="prod-modal-back">← ' + escapeHtml(t.backToProducts) + '</button>' +
         '<button class="modal-close" type="button" id="prod-modal-close" aria-label="' + escapeHtml(t.close) + '">&times;</button>' +
       '</div>' +
       '<div class="modal-body modal-body--product" id="prod-modal-body"></div>' +
     '</div>';
 
-  document.body.appendChild(catBackdrop);
   document.body.appendChild(prodBackdrop);
-
-  var catDialog = catBackdrop.querySelector('.modal-dialog');
-  var catTitleEl = document.getElementById('cat-modal-title');
-  var catDescEl = document.getElementById('cat-modal-desc');
-  var catToolbarEl = document.getElementById('cat-modal-toolbar');
-  var catBodyEl = document.getElementById('cat-modal-body');
-  var catProductsGridEl = document.getElementById('cat-products-grid');
-  var catCloseBtn = document.getElementById('cat-modal-close');
 
   var prodDialog = prodBackdrop.querySelector('.modal-dialog');
   var prodBodyEl = document.getElementById('prod-modal-body');
   var prodBackBtn = document.getElementById('prod-modal-back');
   var prodCloseBtn = document.getElementById('prod-modal-close');
 
-  // Iconos SVG reutilizables
-  var ICON_SPARKLE =
-    '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"></path>' +
-    '</svg>';
-
   var ICON_WHATSAPP =
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
       '<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42Z"/>' +
     '</svg>';
 
   var ICON_SHARE =
-    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<circle cx="18" cy="5" r="3"></circle>' +
       '<circle cx="6" cy="12" r="3"></circle>' +
       '<circle cx="18" cy="19" r="3"></circle>' +
@@ -358,7 +352,7 @@
     '</svg>';
 
   // =========================================================================
-  // Utilidades de accesibilidad: focus trap y bloqueo de scroll
+  // Accesibilidad: focus trap y scroll lock
   // =========================================================================
   function getFocusableElements(container) {
     return Array.prototype.slice.call(
@@ -370,34 +364,18 @@
     });
   }
 
-  function activeModalDialog() {
-    if (!prodBackdrop.hidden) return prodDialog;
-    if (!catBackdrop.hidden) return catDialog;
-    return null;
-  }
-
-  function updateBodyScrollLock() {
-    var anyOpen = !catBackdrop.hidden || !prodBackdrop.hidden;
-    document.body.classList.toggle('modal-open', anyOpen);
-  }
-
   document.addEventListener('keydown', function (event) {
-    var dialog = activeModalDialog();
-    if (!dialog) return;
+    if (prodBackdrop.hidden) return;
 
     if (event.key === 'Escape') {
       event.preventDefault();
-      if (!prodBackdrop.hidden) {
-        requestCloseProduct();
-      } else if (!catBackdrop.hidden) {
-        requestCloseCategory();
-      }
+      requestCloseProduct();
       return;
     }
 
     if (event.key === 'Tab') {
-      var focusables = getFocusableElements(dialog);
-      if (focusables.length === 0) return;
+      var focusables = getFocusableElements(prodDialog);
+      if (!focusables.length) return;
       var first = focusables[0];
       var last = focusables[focusables.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -410,7 +388,7 @@
       return;
     }
 
-    if (!prodBackdrop.hidden && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       var totalSlides = prodDialog.querySelectorAll('.carousel-slide').length;
       if (totalSlides > 1) {
         event.preventDefault();
@@ -420,53 +398,66 @@
   });
 
   // =========================================================================
-  // 1. Renderizar rejilla de categorías en #productos
+  // 1. Cuadrícula de categorías (imágenes grandes con nombre debajo)
   // =========================================================================
   function renderCategories() {
+    if (!catsGridEl) return;
     var cats = catalog.categorias.slice().sort(function (a, b) {
       return (a.orden || 0) - (b.orden || 0);
     });
 
-    var html = cats.map(function (cat) {
-      var count = catalog.productos.filter(function (p) { return p.categoria === cat.id; }).length;
+    catsGridEl.innerHTML = cats.map(function (cat) {
       var name = tr(cat.nombre);
-      var desc = tr(cat.descripcion);
+      var isActive = state.categoryId === cat.id;
       return (
-        '<article class="category-card">' +
-          '<button class="category-card__btn" type="button" data-cat-id="' + escapeHtml(cat.id) + '">' +
-            '<div class="category-card__media">' +
-              '<img src="' + escapeHtml(assetUrl(cat.imagen)) + '" alt="' + escapeHtml(name) + '" width="800" height="600" loading="lazy">' +
-              '<span class="category-card__count">' + escapeHtml(t.productsCount(count)) + '</span>' +
+        '<article class="cat-tile' + (isActive ? ' is-active' : '') + '">' +
+          '<button class="cat-tile__btn" type="button" data-cat-id="' + escapeHtml(cat.id) + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
+            '<div class="cat-tile__media">' +
+              '<img src="' + escapeHtml(getCategoryImage(cat)) + '" alt="' + escapeHtml(name) + '" width="800" height="1000" sizes="(max-width: 679px) 50vw, (max-width: 1023px) 33vw, 20vw" loading="lazy">' +
             '</div>' +
-            '<div class="category-card__body">' +
-              '<h3>' + escapeHtml(name) + '</h3>' +
-              '<p>' + escapeHtml(desc) + '</p>' +
-              '<span class="category-card__cta">' + escapeHtml(t.viewCategory) + ' →</span>' +
-            '</div>' +
+            '<h3 class="cat-tile__name">' + escapeHtml(name) + '</h3>' +
           '</button>' +
         '</article>'
       );
     }).join('');
 
-    gridEl.innerHTML = html;
-
-    gridEl.querySelectorAll('.category-card__btn').forEach(function (btn) {
+    catsGridEl.querySelectorAll('.cat-tile__btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        lastCategoryTrigger = btn;
-        navigateToHash('#productos/' + encodeURIComponent(btn.getAttribute('data-cat-id')));
+        var clickedId = btn.getAttribute('data-cat-id');
+        var nextCat = (state.categoryId === clickedId) ? '' : clickedId;
+        selectCategory(nextCat, true);
       });
     });
   }
 
+  function selectCategory(catId, shouldScroll) {
+    state.categoryId = catId || '';
+    state.filters = { color: '', personalizable: '', compatible: '', precio: '' };
+    renderCategories();
+    renderToolbar();
+    renderProducts();
+
+    var newHash = state.categoryId ? '#productos/' + encodeURIComponent(state.categoryId) : '#productos';
+    if (window.location.hash !== newHash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', newHash);
+    }
+
+    if (shouldScroll && toolbarEl) {
+      toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   // =========================================================================
-  // 2. Ventana de categoría (filtros dinámicos + ordenación + tarjetas)
+  // 2. Barra horizontal de filtros + ordenación
   // =========================================================================
-  function getCategoryProducts(catId) {
-    return catalog.productos.filter(function (p) { return p.categoria === catId; });
+  function getScopedProducts() {
+    if (!state.categoryId) return catalog.productos.slice();
+    return catalog.productos.filter(function (p) { return p.categoria === state.categoryId; });
   }
 
   function hasActiveFilters() {
     return Boolean(
+      state.categoryId ||
       state.filters.color ||
       state.filters.personalizable ||
       state.filters.compatible ||
@@ -474,8 +465,13 @@
     );
   }
 
-  function renderCategoryToolbar(catProducts) {
-    // Determinar qué filtros aplican a esta categoría
+  function renderToolbar() {
+    if (!toolbarEl) return;
+    var scoped = getScopedProducts();
+    var cats = catalog.categorias.slice().sort(function (a, b) {
+      return (a.orden || 0) - (b.orden || 0);
+    });
+
     var colorSet = [];
     var compatSet = [];
     var hasCustomTrue = false;
@@ -483,7 +479,7 @@
     var hasPriced = false;
     var hasNullPrice = false;
 
-    catProducts.forEach(function (p) {
+    scoped.forEach(function (p) {
       (p.colores || []).forEach(function (c) {
         if (colorSet.indexOf(c) === -1) colorSet.push(c);
       });
@@ -496,11 +492,20 @@
       else hasPriced = true;
     });
 
-    var filtersHtml = '';
+    var controlsHtml =
+      '<label class="filter-item">' +
+        '<span>' + escapeHtml(t.filterCategory) + '</span>' +
+        '<select id="filter-category">' +
+          '<option value="">' + escapeHtml(t.allCategories) + '</option>' +
+          cats.map(function (c) {
+            return '<option value="' + escapeHtml(c.id) + '"' + (state.categoryId === c.id ? ' selected' : '') + '>' + escapeHtml(tr(c.nombre)) + '</option>';
+          }).join('') +
+        '</select>' +
+      '</label>';
 
     if (colorSet.length > 1) {
-      filtersHtml +=
-        '<label class="filter-field">' +
+      controlsHtml +=
+        '<label class="filter-item">' +
           '<span>' + escapeHtml(t.filterColor) + '</span>' +
           '<select id="filter-color">' +
             '<option value="">' + escapeHtml(t.filterAllColors) + '</option>' +
@@ -512,8 +517,8 @@
     }
 
     if (hasCustomTrue && hasCustomFalse) {
-      filtersHtml +=
-        '<label class="filter-field">' +
+      controlsHtml +=
+        '<label class="filter-item">' +
           '<span>' + escapeHtml(t.filterCustomizable) + '</span>' +
           '<select id="filter-custom">' +
             '<option value="">' + escapeHtml(t.filterAll) + '</option>' +
@@ -524,8 +529,8 @@
     }
 
     if (compatSet.length > 0) {
-      filtersHtml +=
-        '<label class="filter-field">' +
+      controlsHtml +=
+        '<label class="filter-item">' +
           '<span>' + escapeHtml(t.filterCompatible) + '</span>' +
           '<select id="filter-compat">' +
             '<option value="">' + escapeHtml(t.filterAllCompatible) + '</option>' +
@@ -537,8 +542,8 @@
     }
 
     if (hasPriced) {
-      filtersHtml +=
-        '<label class="filter-field">' +
+      controlsHtml +=
+        '<label class="filter-item">' +
           '<span>' + escapeHtml(t.filterPrice) + '</span>' +
           '<select id="filter-price">' +
             '<option value="">' + escapeHtml(t.priceAll) + '</option>' +
@@ -550,9 +555,8 @@
         '</label>';
     }
 
-    // Ordenar siempre visible
-    filtersHtml +=
-      '<label class="filter-field">' +
+    controlsHtml +=
+      '<label class="filter-item filter-item--sort">' +
         '<span>' + escapeHtml(t.sortBy) + '</span>' +
         '<select id="filter-sort">' +
           '<option value="destacados"' + (state.sort === 'destacados' ? ' selected' : '') + '>' + escapeHtml(t.sortFeatured) + '</option>' +
@@ -563,10 +567,10 @@
         '</select>' +
       '</label>';
 
-    catToolbarEl.innerHTML =
-      '<div class="filters-row">' + filtersHtml + '</div>' +
-      '<div class="toolbar-meta">' +
-        '<span class="toolbar-count" id="cat-results-count" aria-live="polite"></span>' +
+    toolbarEl.innerHTML =
+      '<div class="filter-bar__controls">' + controlsHtml + '</div>' +
+      '<div class="filter-bar__meta">' +
+        '<span class="filter-bar__count" id="cat-results-count" aria-live="polite"></span>' +
         '<button class="btn-clear-filters" type="button" id="btn-clear-filters"' + (hasActiveFilters() ? '' : ' hidden') + '>' + escapeHtml(t.clearFilters) + '</button>' +
       '</div>';
 
@@ -575,25 +579,31 @@
       if (el) el.addEventListener('change', handler);
     };
 
-    bind('filter-color', function (e) { state.filters.color = e.target.value; renderCategoryProducts(); });
-    bind('filter-custom', function (e) { state.filters.personalizable = e.target.value; renderCategoryProducts(); });
-    bind('filter-compat', function (e) { state.filters.compatible = e.target.value; renderCategoryProducts(); });
-    bind('filter-price', function (e) { state.filters.precio = e.target.value; renderCategoryProducts(); });
-    bind('filter-sort', function (e) { state.sort = e.target.value; renderCategoryProducts(); });
+    bind('filter-category', function (e) { selectCategory(e.target.value, false); });
+    bind('filter-color', function (e) { state.filters.color = e.target.value; renderProducts(); });
+    bind('filter-custom', function (e) { state.filters.personalizable = e.target.value; renderProducts(); });
+    bind('filter-compat', function (e) { state.filters.compatible = e.target.value; renderProducts(); });
+    bind('filter-price', function (e) { state.filters.precio = e.target.value; renderProducts(); });
+    bind('filter-sort', function (e) { state.sort = e.target.value; renderProducts(); });
 
     var clearBtn = document.getElementById('btn-clear-filters');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', resetFiltersAndRender);
+    if (clearBtn) clearBtn.addEventListener('click', resetAllFilters);
+  }
+
+  function resetAllFilters() {
+    state.categoryId = '';
+    state.filters = { color: '', personalizable: '', compatible: '', precio: '' };
+    renderCategories();
+    renderToolbar();
+    renderProducts();
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '#productos');
     }
   }
 
-  function resetFiltersAndRender() {
-    state.filters = { color: '', personalizable: '', compatible: '', precio: '' };
-    var catProducts = getCategoryProducts(state.categoryId);
-    renderCategoryToolbar(catProducts);
-    renderCategoryProducts();
-  }
-
+  // =========================================================================
+  // 3. Cuadrícula de productos (4 desktop / 3 tablet / 2 móvil, 4:5)
+  // =========================================================================
   function filterAndSortProducts(list) {
     var filtered = list.filter(function (p) {
       if (state.filters.color && (p.colores || []).indexOf(state.filters.color) === -1) return false;
@@ -642,9 +652,8 @@
     return filtered;
   }
 
-  function renderCategoryProducts() {
-    var catProducts = getCategoryProducts(state.categoryId);
-    var visible = filterAndSortProducts(catProducts);
+  function renderProducts() {
+    var visible = filterAndSortProducts(getScopedProducts());
 
     var countEl = document.getElementById('cat-results-count');
     if (countEl) countEl.textContent = t.productsCount(visible.length);
@@ -653,37 +662,43 @@
     if (clearBtn) clearBtn.hidden = !hasActiveFilters();
 
     if (visible.length === 0) {
-      catProductsGridEl.innerHTML =
+      productsGridEl.innerHTML =
         '<div class="empty-state">' +
           '<p class="empty-state__title">' + escapeHtml(t.noResultsTitle) + '</p>' +
           '<p class="empty-state__desc">' + escapeHtml(t.noResultsDesc) + '</p>' +
           '<button class="btn btn--secondary" type="button" id="empty-clear-btn">' + escapeHtml(t.clearFilters) + '</button>' +
         '</div>';
       var emptyBtn = document.getElementById('empty-clear-btn');
-      if (emptyBtn) emptyBtn.addEventListener('click', resetFiltersAndRender);
+      if (emptyBtn) emptyBtn.addEventListener('click', resetAllFilters);
       return;
     }
 
-    catProductsGridEl.innerHTML = visible.map(function (p) {
+    productsGridEl.innerHTML = visible.map(function (p) {
       var name = tr(p.nombre);
-      var shortDesc = tr(p.descripcion_corta);
-      var cover = (p.imagenes && p.imagenes[0]) ? assetUrl(p.imagenes[0]) : '';
-      var priceStr = formatPrice(p.precio);
+      var imgs = getProductImages(p);
+      var primaryImg = imgs[0];
+      var secondaryImg = imgs.length > 1 ? imgs[1] : '';
+      var priceStr = formatCardPrice(p.precio);
       var isConsult = p.precio === null || typeof p.precio === 'undefined';
 
+      var swatchesHtml = (p.colores || []).map(function (c) {
+        return '<span class="swatch-dot" style="background-color:' + escapeHtml(colorHex(c)) + ';" title="' + escapeHtml(colorLabel(c)) + '"></span>';
+      }).join('');
+
       return (
-        '<article class="cat-product-card">' +
-          '<button class="cat-product-card__btn" type="button" data-prod-id="' + escapeHtml(p.id) + '">' +
-            '<div class="cat-product-card__media">' +
-              '<img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(name) + '" width="800" height="600" loading="lazy">' +
-              (p.ejemplo ? '<span class="ribbon-soon">' + escapeHtml(t.comingSoon) + '</span>' : '') +
-              (p.personalizable ? '<span class="badge-custom" title="' + escapeHtml(t.customizable) + '">' + ICON_SPARKLE + '<span>' + escapeHtml(t.customizable) + '</span></span>' : '') +
+        '<article class="shop-card' + (secondaryImg ? ' has-alt-img' : '') + '">' +
+          '<button class="shop-card__btn" type="button" data-cat-id="' + escapeHtml(p.categoria) + '" data-prod-id="' + escapeHtml(p.id) + '">' +
+            '<div class="shop-card__media">' +
+              '<img class="shop-card__img shop-card__img--primary" src="' + escapeHtml(primaryImg) + '" alt="' + escapeHtml(name) + '" width="800" height="1000" sizes="(max-width: 679px) 50vw, (max-width: 1023px) 33vw, 25vw" loading="lazy">' +
+              (secondaryImg ? '<img class="shop-card__img shop-card__img--secondary" src="' + escapeHtml(secondaryImg) + '" alt="" width="800" height="1000" sizes="(max-width: 679px) 50vw, (max-width: 1023px) 33vw, 25vw" loading="lazy" aria-hidden="true">' : '') +
+              (p.ejemplo ? '<span class="shop-card__soon">' + escapeHtml(t.comingSoon) + '</span>' : '') +
             '</div>' +
-            '<div class="cat-product-card__body">' +
-              '<h3>' + escapeHtml(name) + '</h3>' +
-              '<p class="cat-product-card__desc">' + escapeHtml(shortDesc) + '</p>' +
-              '<div class="cat-product-card__footer">' +
-                '<span class="cat-product-card__price' + (isConsult ? ' is-consult' : '') + '">' + escapeHtml(priceStr) + '</span>' +
+            '<div class="shop-card__info">' +
+              '<h3 class="shop-card__name">' + escapeHtml(name) + '</h3>' +
+              '<p class="shop-card__price' + (isConsult ? ' is-consult' : '') + '">' + escapeHtml(priceStr) + '</p>' +
+              '<div class="shop-card__meta">' +
+                (swatchesHtml ? '<div class="shop-card__swatches" aria-label="' + escapeHtml(t.specsColors) + '">' + swatchesHtml + '</div>' : '') +
+                (p.personalizable ? '<span class="shop-card__custom">' + escapeHtml(t.withName) + '</span>' : '') +
               '</div>' +
             '</div>' +
           '</button>' +
@@ -691,54 +706,18 @@
       );
     }).join('');
 
-    catProductsGridEl.querySelectorAll('.cat-product-card__btn').forEach(function (btn) {
+    productsGridEl.querySelectorAll('.shop-card__btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         lastProductTrigger = btn;
-        var prodId = btn.getAttribute('data-prod-id');
-        navigateToHash('#productos/' + encodeURIComponent(state.categoryId) + '/' + encodeURIComponent(prodId));
+        var cId = btn.getAttribute('data-cat-id');
+        var pId = btn.getAttribute('data-prod-id');
+        navigateToHash('#productos/' + encodeURIComponent(cId) + '/' + encodeURIComponent(pId));
       });
     });
   }
 
-  function openCategoryModal(catId, preserveFilters) {
-    var cat = catalog.categorias.find(function (c) { return c.id === catId; });
-    if (!cat) return false;
-
-    var isSameCat = state.categoryId === catId && !catBackdrop.hidden;
-    state.categoryId = catId;
-
-    if (!isSameCat || !preserveFilters) {
-      state.filters = { color: '', personalizable: '', compatible: '', precio: '' };
-      state.sort = 'destacados';
-      catTitleEl.textContent = tr(cat.nombre);
-      catDescEl.textContent = tr(cat.descripcion);
-      var catProducts = getCategoryProducts(catId);
-      renderCategoryToolbar(catProducts);
-      renderCategoryProducts();
-      catBodyEl.scrollTop = 0;
-    }
-
-    catBackdrop.hidden = false;
-    updateBodyScrollLock();
-
-    if (!state.productId) {
-      catDialog.focus();
-    }
-    return true;
-  }
-
-  function closeCategoryModal() {
-    if (catBackdrop.hidden) return;
-    catBackdrop.hidden = true;
-    state.categoryId = null;
-    updateBodyScrollLock();
-    if (lastCategoryTrigger && document.body.contains(lastCategoryTrigger)) {
-      lastCategoryTrigger.focus();
-    }
-  }
-
   // =========================================================================
-  // 3. Ficha de producto (carrusel con swipe + detalles + WhatsApp + compartir)
+  // 4. Ficha de producto (carrusel swipe + detalles + WhatsApp + compartir)
   // =========================================================================
   function goToSlide(index, total) {
     if (total <= 1) return;
@@ -759,26 +738,23 @@
 
   function openProductModal(catId, prodId) {
     var prod = catalog.productos.find(function (p) {
-      return p.id === prodId && p.categoria === catId;
+      return p.id === prodId && (!catId || p.categoria === catId);
     });
     if (!prod) return false;
 
-    // Asegurar que la categoría está abierta debajo sin resetear filtros si ya lo estaba
-    openCategoryModal(catId, true);
-
-    state.productId = prodId;
+    state.productId = prod.id;
     state.slideIndex = 0;
 
     var name = tr(prod.nombre);
     var desc = tr(prod.descripcion);
-    var priceStr = formatPrice(prod.precio);
+    var priceStr = formatCardPrice(prod.precio);
     var isConsult = prod.precio === null || typeof prod.precio === 'undefined';
-    var images = (prod.imagenes && prod.imagenes.length) ? prod.imagenes : ['assets/placeholders/prod-detalle.svg'];
+    var images = getProductImages(prod);
 
-    var slidesHtml = images.map(function (imgPath, idx) {
+    var slidesHtml = images.map(function (imgUrl, idx) {
       return (
         '<div class="carousel-slide">' +
-          '<img src="' + escapeHtml(assetUrl(imgPath)) + '" alt="' + escapeHtml(name + ' — ' + t.photoOf(idx + 1, images.length)) + '" width="800" height="600" loading="lazy">' +
+          '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(name + ' — ' + t.photoOf(idx + 1, images.length)) + '" width="800" height="1000" loading="lazy">' +
         '</div>'
       );
     }).join('');
@@ -815,7 +791,7 @@
       '<div class="product-detail">' +
         '<div class="product-detail__gallery">' +
           '<div class="carousel" id="product-carousel">' +
-            (prod.ejemplo ? '<span class="ribbon-soon">' + escapeHtml(t.comingSoon) + '</span>' : '') +
+            (prod.ejemplo ? '<span class="shop-card__soon">' + escapeHtml(t.comingSoon) + '</span>' : '') +
             '<div class="carousel-viewport">' +
               '<div class="carousel-track">' + slidesHtml + '</div>' +
             '</div>' +
@@ -846,7 +822,6 @@
         '</div>' +
       '</div>';
 
-    // Controles del carrusel + swipe táctil
     if (images.length > 1) {
       var prevBtn = prodBodyEl.querySelector('.carousel-nav--prev');
       var nextBtn = prodBodyEl.querySelector('.carousel-nav--next');
@@ -879,7 +854,6 @@
       }
     }
 
-    // Botón compartir (Web Share API con fallback a portapapeles)
     var shareBtn = document.getElementById('btn-share-product');
     var shareLabel = document.getElementById('share-btn-label');
     if (shareBtn) {
@@ -890,7 +864,7 @@
             title: name + ' — Nido’z 3D',
             text: tr(prod.descripcion_corta),
             url: urlToShare
-          }).catch(function () { /* cancelado por el usuario */ });
+          }).catch(function () {});
           return;
         }
         var showCopied = function () {
@@ -916,7 +890,7 @@
 
     prodBackdrop.hidden = false;
     prodBodyEl.scrollTop = 0;
-    updateBodyScrollLock();
+    document.body.classList.add('modal-open');
     prodDialog.focus();
     return true;
   }
@@ -925,16 +899,14 @@
     if (prodBackdrop.hidden) return;
     prodBackdrop.hidden = true;
     state.productId = null;
-    updateBodyScrollLock();
+    document.body.classList.remove('modal-open');
     if (lastProductTrigger && document.body.contains(lastProductTrigger)) {
       lastProductTrigger.focus();
-    } else if (!catBackdrop.hidden) {
-      catDialog.focus();
     }
   }
 
   // =========================================================================
-  // 4. Navegación por hash (#productos/<cat> y #productos/<cat>/<prod>)
+  // 5. Navegación por hash (#productos/<cat> y #productos/<cat>/<prod>)
   // =========================================================================
   function navigateToHash(newHash) {
     if (window.location.hash === newHash) {
@@ -950,7 +922,7 @@
       state.navDepth -= 1;
       window.history.back();
     } else {
-      var target = '#productos/' + encodeURIComponent(state.categoryId || '');
+      var target = state.categoryId ? '#productos/' + encodeURIComponent(state.categoryId) : '#productos';
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', target);
         syncFromHash();
@@ -960,27 +932,11 @@
     }
   }
 
-  function requestCloseCategory() {
-    if (state.navDepth > 0) {
-      state.navDepth -= 1;
-      window.history.back();
-    } else {
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', '#productos');
-        syncFromHash();
-      } else {
-        window.location.hash = '#productos';
-      }
-    }
-  }
-
   function syncFromHash() {
     var raw = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
 
-    // Compatibilidad con anclas antiguas (#galeria, #gallery, #galleria)
     if (raw === 'galeria' || raw === 'gallery' || raw === 'galleria') {
       closeProductModal();
-      closeCategoryModal();
       var sec = document.getElementById('productos');
       if (sec) sec.scrollIntoView();
       return;
@@ -988,34 +944,34 @@
 
     if (raw.indexOf('productos/') === 0) {
       var parts = raw.split('/').filter(Boolean);
-      var catId = parts[1] || null;
-      var prodId = parts[2] || null;
+      var catId = parts[1] || '';
+      var prodId = parts[2] || '';
+
+      var validCat = catalog.categorias.some(function (c) { return c.id === catId; });
+      if (validCat && state.categoryId !== catId) {
+        state.categoryId = catId;
+        state.filters = { color: '', personalizable: '', compatible: '', precio: '' };
+        renderCategories();
+        renderToolbar();
+        renderProducts();
+      }
 
       if (catId && prodId) {
         if (!openProductModal(catId, prodId)) {
           closeProductModal();
-          if (!openCategoryModal(catId, true)) closeCategoryModal();
         }
         return;
       }
 
-      if (catId) {
-        closeProductModal();
-        if (!openCategoryModal(catId, true)) closeCategoryModal();
-        return;
+      closeProductModal();
+      if (validCat && toolbarEl) {
+        toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+      return;
     }
 
-    // Cualquier otro hash o vacío: cerrar ambos modales
     closeProductModal();
-    closeCategoryModal();
   }
-
-  // Eventos de cierre por botón y fondo
-  catCloseBtn.addEventListener('click', requestCloseCategory);
-  catBackdrop.addEventListener('click', function (e) {
-    if (e.target === catBackdrop) requestCloseCategory();
-  });
 
   prodCloseBtn.addEventListener('click', requestCloseProduct);
   prodBackBtn.addEventListener('click', requestCloseProduct);
@@ -1026,7 +982,7 @@
   window.addEventListener('hashchange', syncFromHash);
 
   // =========================================================================
-  // 5. Carga inicial de /data/productos.json
+  // 6. Carga inicial de /data/productos.json
   // =========================================================================
   fetch(assetUrl('data/productos.json'))
     .then(function (res) {
@@ -1037,9 +993,11 @@
       catalog.categorias = Array.isArray(data.categorias) ? data.categorias : [];
       catalog.productos = Array.isArray(data.productos) ? data.productos : [];
       renderCategories();
+      renderToolbar();
+      renderProducts();
       syncFromHash();
     })
     .catch(function () {
-      gridEl.innerHTML = '<p class="catalog-error">' + escapeHtml(t.loadError) + '</p>';
+      productsGridEl.innerHTML = '<p class="catalog-error">' + escapeHtml(t.loadError) + '</p>';
     });
 })();

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="1000" fill="#EFE9E0"/>
+  <path d="M140 920 L140 420 A260 260 0 0 1 660 420 L660 920 Z" fill="#E6DDD1" fill-opacity="0.7"/>
+</svg>

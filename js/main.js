@@ -8,7 +8,30 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // 2. Enlaces de WhatsApp desde /js/config.js (en toda la web y los 4 idiomas)
+  // 2. Rutas de fotos centralizadas desde /js/media.js
+  var media = window.NIDOZ_MEDIA || {};
+  var basePath = document.body.getAttribute('data-base-path') || '';
+
+  var resolveMediaKey = function (key) {
+    var parts = key.split('.');
+    var cur = media;
+    for (var i = 0; i < parts.length; i++) {
+      if (!cur || typeof cur !== 'object') return '';
+      cur = cur[parts[i]];
+    }
+    if (typeof cur !== 'string' || !cur) return '';
+    if (/^https?:\/\//i.test(cur) || cur.indexOf('/') === 0) return cur;
+    return basePath + cur;
+  };
+
+  document.querySelectorAll('[data-media]').forEach(function (el) {
+    var src = resolveMediaKey(el.getAttribute('data-media'));
+    if (src) {
+      el.setAttribute('src', src);
+    }
+  });
+
+  // 3. Enlaces de WhatsApp desde /js/config.js (en toda la web y los 4 idiomas)
   var cfg = window.NIDOZ_CONFIG || {};
   if (cfg.WHATSAPP_NUMBER) {
     document.querySelectorAll('[data-wa-link]').forEach(function (link) {
@@ -27,7 +50,7 @@
     });
   }
 
-  // 3. Menú móvil accesible
+  // 4. Menú móvil accesible
   var menuToggle = document.querySelector('.menu-toggle');
   var siteNav = document.getElementById('site-nav');
 
