@@ -1,55 +1,21 @@
 {
   "categorias": [
     {
-      "id": "cocina",
+      "id": "cumpleanos",
       "nombre": {
-        "es": "Orden en la cocina",
-        "ca": "Ordre a la cuina",
-        "en": "Kitchen organization",
-        "it": "Ordine in cucina"
+        "es": "Cumpleaños",
+        "ca": "Aniversaris",
+        "en": "Birthdays",
+        "it": "Compleanni"
       },
       "descripcion": {
-        "es": "Soportes y organizadores para tapas, especias y cajones sin caos.",
-        "ca": "Suports i organitzadors per a tapes, espècies i calaixos sense caos.",
-        "en": "Holders and organizers for lids, spices, and clutter-free drawers.",
-        "it": "Supporti e organizer per coperchi, spezie e cassetti senza caos."
+        "es": "Soportes y adornos de tarta con su nombre.",
+        "ca": "Suports i guarniments de pastís amb el seu nom.",
+        "en": "Cake stands and toppers with their name.",
+        "it": "Alzatine e decorazioni per torta con il suo nome."
       },
-      "imagen": "assets/placeholders/cat-cocina.svg",
+      "imagen": "assets/placeholders/neutral-clay-4x5.svg",
       "orden": 1
-    },
-    {
-      "id": "armario",
-      "nombre": {
-        "es": "Armario y ropa",
-        "ca": "Armari i roba",
-        "en": "Closet & clothes",
-        "it": "Armadio e vestiti"
-      },
-      "descripcion": {
-        "es": "Separadores por talla, ganchos y piezas prácticas para el armario infantil.",
-        "ca": "Separadors per talla, ganxos i peces pràctiques per a l’armari infantil.",
-        "en": "Size dividers, hooks, and handy pieces for kids’ closets.",
-        "it": "Divisori per taglia, ganci e soluzioni pratiche per l’armadio dei piccoli."
-      },
-      "imagen": "assets/placeholders/cat-armario.svg",
-      "orden": 2
-    },
-    {
-      "id": "juguetes-trofast",
-      "nombre": {
-        "es": "Juguetes y TROFAST",
-        "ca": "Joguines i TROFAST",
-        "en": "Toys & TROFAST",
-        "it": "Giochi e TROFAST"
-      },
-      "descripcion": {
-        "es": "Topes, divisores y accesorios compatibles con IKEA® TROFAST® para ordenar juguetes.",
-        "ca": "Topalls, divisors i accessoris compatibles amb IKEA® TROFAST® per ordenar joguines.",
-        "en": "Stoppers, dividers, and accessories compatible with IKEA® TROFAST® for tidy toys.",
-        "it": "Fermi, divisori e accessori compatibili con IKEA® TROFAST® per riordinare i giochi."
-      },
-      "imagen": "assets/placeholders/cat-trofast.svg",
-      "orden": 3
     },
     {
       "id": "letras",
@@ -60,628 +26,384 @@
         "it": "Lettere e nomi"
       },
       "descripcion": {
-        "es": "Nombres con temática, iniciales en relieve y letreros para su habitación.",
-        "ca": "Noms amb temàtica, inicials en relleu i rètols per a la seva habitació.",
-        "en": "Themed names, raised initials, and door signs for their room.",
-        "it": "Nomi a tema, iniziali in rilievo e targhette per la loro cameretta."
+        "es": "Letras decoradas, iniciales y placas de puerta.",
+        "ca": "Lletres decorades, inicials i plaques de porta.",
+        "en": "Decorated letters, initials and door signs.",
+        "it": "Lettere decorate, iniziali e targhe per porta."
       },
-      "imagen": "assets/placeholders/cat-letras.svg",
-      "orden": 4
+      "imagen": "assets/placeholders/neutral-sand-4x5.svg",
+      "orden": 2
+    },
+    {
+      "id": "regalos",
+      "nombre": {
+        "es": "Regalos y decoración",
+        "ca": "Regals i decoració",
+        "en": "Gifts & decor",
+        "it": "Regali e decorazione"
+      },
+      "descripcion": {
+        "es": "Jarrones y macetas para regalar o para casa.",
+        "ca": "Gerros i testos per regalar o per a casa.",
+        "en": "Vases and planters to give or to keep.",
+        "it": "Vasi e portavasi da regalare o per casa."
+      },
+      "imagen": "assets/placeholders/neutral-linen-4x5.svg",
+      "orden": 3
     },
     {
       "id": "etiquetas",
       "nombre": {
-        "es": "Etiquetas con pictogramas",
-        "ca": "Etiquetes amb pictogrames",
+        "es": "Etiquetas con pictograma",
+        "ca": "Etiquetes amb pictograma",
         "en": "Pictogram labels",
-        "it": "Etichette con pittogrammi"
+        "it": "Etichette con pittogramma"
       },
       "descripcion": {
-        "es": "Etiquetas visuales en castellano, catalán y otros idiomas para fomentar su autonomía.",
-        "ca": "Etiquetes visuals en català, castellà i altres idiomes per fomentar la seva autonomia.",
-        "en": "Visual labels in Spanish, Catalan, and more to help little ones tidy up.",
-        "it": "Etichette visive in spagnolo, catalano e italiano per aiutare i piccoli a riordinare."
+        "es": "Para que sepan dónde va cada cosa.",
+        "ca": "Perquè sàpiguen on va cada cosa.",
+        "en": "So they know where everything goes.",
+        "it": "Così sanno dove va ogni cosa."
       },
-      "imagen": "assets/placeholders/cat-etiquetas.svg",
-      "orden": 5
+      "imagen": "assets/placeholders/neutral-sage-4x5.svg",
+      "orden": 4
     }
   ],
   "productos": [
     {
-      "id": "organizador-tapas-taperes",
-      "categoria": "cocina",
+      "id": "soporte-tarta-nombre",
+      "categoria": "cumpleanos",
       "nombre": {
-        "es": "Organizador de tapas de táper",
-        "ca": "Organitzador de tapes de tàper",
-        "en": "Tupperware lid organizer",
-        "it": "Organizer per coperchi"
+        "es": "Soporte de tarta con nombre",
+        "ca": "Suport de pastís amb nom",
+        "en": "Personalized cake stand",
+        "it": "Alzatina per torta con nome"
       },
       "descripcion_corta": {
-        "es": "Base con ranuras ajustables para tener todas las tapas en vertical.",
-        "ca": "Base amb ranures ajustables per tenir totes les tapes en vertical.",
-        "en": "Adjustable slotted rack to keep every lid neatly upright.",
-        "it": "Base con fessure regolabili per tenere tutti i coperchi in verticale."
+        "es": "Con su nombre y una figura que puedes cambiar cada año.",
+        "ca": "Amb el seu nom i una figura que pots canviar cada any.",
+        "en": "With their name and a figure you can swap every year.",
+        "it": "Con il suo nome e una figura che puoi cambiare ogni anno."
       },
       "descripcion": {
-        "es": "Adiós a la avalancha de tapas al abrir el cajón. Este soporte modular mantiene las tapas en vertical y se puede adaptar al ancho exacto de tu armario o cajón. Impreso en PLA (no apto para contacto directo con alimentos ni lavavajillas).",
-        "ca": "Adéu a l’allau de tapes en obrir el calaix. Aquest suport modular manté les tapes en vertical i es pot adaptar a l’amplada exacta del teu armari o calaix. Imprès en PLA (no apte per a contacte directe amb aliments ni rentaplats).",
-        "en": "Say goodbye to the lid avalanche every time you open the drawer. This modular rack keeps lids upright and can be sized to fit your exact drawer or cabinet. Printed in PLA (not food-safe or dishwasher-safe).",
-        "it": "Addio alla valanga di coperchi ogni volta che apri il cassetto. Questo supporto modulare tiene i coperchi in verticale e può essere adattato alla misura del tuo mobile. Stampato in PLA (non adatto al contatto diretto con alimenti né alla lavastoviglie)."
+        "es": "Un soporte para la tarta con su nombre y una figura del tema que elijas. El soporte se guarda y cada cumpleaños cambias solo la figura. La tarta se coloca siempre sobre una base apta para alimentos, nunca directamente sobre la pieza. Las figuras son decorativas, no son un juguete.",
+        "ca": "Un suport per al pastís amb el seu nom i una figura del tema que triïs. El suport es guarda i cada aniversari canvies només la figura. El pastís es col·loca sempre sobre una base apta per a aliments, mai directament sobre la peça. Les figures són decoratives, no són una joguina.",
+        "en": "A cake stand with their name and a figure in the theme you choose. Keep the stand and swap only the figure each birthday. The cake always sits on a food-safe base, never directly on the piece. Figures are decorative and are not toys.",
+        "it": "Un’alzatina con il suo nome e una figura del tema che scegli tu. L’alzatina si conserva e a ogni compleanno cambi solo la figura. La torta va sempre appoggiata su una base adatta agli alimenti, mai direttamente sul pezzo. Le figure sono decorative, non sono giocattoli."
       },
       "imagenes": [
-        "assets/placeholders/cat-cocina.svg",
-        "assets/placeholders/prod-detalle.svg",
-        "assets/placeholders/prod-escala.svg"
+        "assets/placeholders/neutral-clay-4x5.svg",
+        "assets/placeholders/neutral-linen-4x5.svg"
       ],
-      "precio": 14,
-      "medidas": { "ancho": 220, "alto": 95, "fondo": 160 },
-      "colores": ["crema", "salvia", "terracota", "blanco"],
+      "precio": 35,
+      "medidas": null,
+      "colores": [
+        "crema",
+        "blanco",
+        "rosa-palo",
+        "azul-niebla",
+        "salvia"
+      ],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 10,
-      "marcas": ["destacado"],
-      "fecha_alta": "2026-11-01",
-      "ejemplo": true
+      "plazo_dias": 5,
+      "marcas": [
+        "destacado"
+      ],
+      "fecha_alta": "2026-12-25",
+      "ejemplo": false
     },
     {
-      "id": "organizador-especias",
-      "categoria": "cocina",
+      "id": "letra-decorada",
+      "categoria": "letras",
       "nombre": {
-        "es": "Escalonador para botes de especias",
-        "ca": "Esglaonat per a pots d’espècies",
-        "en": "Tiered spice jar organizer",
-        "it": "Scaletta porta spezie"
+        "es": "Letra decorada con nombre y figura",
+        "ca": "Lletra decorada amb nom i figura",
+        "en": "Decorated letter with name and figure",
+        "it": "Lettera decorata con nome e figura"
       },
       "descripcion_corta": {
-        "es": "Dos alturas para ver todos los botes de un vistazo en el armario.",
-        "ca": "Dues altures per veure tots els pots d’un cop d’ull a l’armari.",
-        "en": "Two-tier shelf riser so you can spot every spice jar at a glance.",
-        "it": "Due livelli per vedere tutti i barattoli a colpo d’occhio in dispensa."
+        "es": "Inicial grande en acabado madera, con nombre, detalles y figura.",
+        "ca": "Inicial gran amb acabat fusta, amb nom, detalls i figura.",
+        "en": "Large wood-finish initial with name, details and figure.",
+        "it": "Iniziale grande effetto legno, con nome, dettagli e figura."
       },
       "descripcion": {
-        "es": "Diseñado para aprovechar el fondo del armario de la cocina sin perder de vista ningún bote. Ligero, fácil de limpiar con un paño húmedo y disponible a medida si tu balda tiene un ancho especial.",
-        "ca": "Dissenyat per aprofitar el fons de l’armari de la cuina sense perdre de vista cap pot. Lleuger, fàcil de netejar amb un drap humit i disponible a mida si la teva prestatgeria té una amplada especial.",
-        "en": "Designed to make the most of deep kitchen cabinets so no jar gets lost at the back. Lightweight, easy to wipe clean with a damp cloth, and available in custom widths.",
-        "it": "Pensato per sfruttare la profondità del pensile senza perdere di vista nessun barattolo. Leggero, facile da pulire con un panno umido e realizzabile su misura."
+        "es": "Una inicial grande en acabado madera con su nombre en relieve, nubes o estrellas y una figura del tema que elijas. Para la estantería, un nacimiento o la mesa de cumpleaños. Pieza decorativa, no es un juguete.",
+        "ca": "Una inicial gran amb acabat fusta amb el seu nom en relleu, núvols o estrelles i una figura del tema que triïs. Per a la prestatgeria, un naixement o la taula d’aniversari. Peça decorativa, no és una joguina.",
+        "en": "A large wood-finish initial with their name in relief, clouds or stars, and a figure in the theme you choose. For a shelf, a new baby or the birthday table. Decorative piece, not a toy.",
+        "it": "Una grande iniziale effetto legno con il suo nome in rilievo, nuvole o stelle e una figura del tema che scegli tu. Per la mensola, una nascita o il tavolo del compleanno. Pezzo decorativo, non è un giocattolo."
       },
       "imagenes": [
-        "assets/placeholders/cat-cocina.svg",
-        "assets/placeholders/prod-escala.svg"
+        "assets/placeholders/neutral-sand-4x5.svg",
+        "assets/placeholders/neutral-clay-4x5.svg"
       ],
-      "precio": 16,
-      "medidas": { "ancho": 240, "alto": 75, "fondo": 150 },
-      "colores": ["crema", "blanco", "salvia"],
+      "precio": 25,
+      "medidas": null,
+      "colores": [
+        "madera",
+        "rosa-palo",
+        "azul-niebla",
+        "salvia",
+        "mostaza"
+      ],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 10,
-      "marcas": ["novedad"],
-      "fecha_alta": "2026-11-12",
-      "ejemplo": true
-    },
-    {
-      "id": "separador-modular-cajon",
-      "categoria": "cocina",
-      "nombre": {
-        "es": "Separador modular para cajón de cocina",
-        "ca": "Separador modular per a calaix de cuina",
-        "en": "Modular kitchen drawer divider",
-        "it": "Divisorio modulare per cassetto cucina"
-      },
-      "descripcion_corta": {
-        "es": "Cajitas encajables para pinzas, gomas, pajitas y pequeños utensilios.",
-        "ca": "Caixetes encaixables per a pinces, gomes, palletes i petits estris.",
-        "en": "Interlocking trays for clips, rubber bands, and small kitchen bits.",
-        "it": "Vaschette componibili per mollette, elastici e piccoli utensili."
-      },
-      "descripcion": {
-        "es": "Set de módulos que encajan entre sí para mantener ordenado ese cajón donde siempre acaba todo mezclado. Lo hacemos según las medidas de tu cajón; escríbeme con el ancho y fondo para calcular el precio.",
-        "ca": "Set de mòduls que encaixen entre si per mantenir ordenat aquell calaix on sempre acaba tot barrejat. El fem segons les mides del teu calaix; escriu-me amb l’amplada i el fons per calcular el preu.",
-        "en": "Interlocking tray modules to tame the catch-all kitchen drawer. Made to match your exact drawer dimensions—message me your measurements for a quote.",
-        "it": "Set di moduli ad incastro per mettere ordine nel cassetto dove finisce sempre tutto. Realizzato sulle misure del tuo cassetto: scrivimi le dimensioni per un preventivo."
-      },
-      "imagenes": [
-        "assets/placeholders/prod-escala.svg",
-        "assets/placeholders/cat-cocina.svg"
+      "plazo_dias": 5,
+      "marcas": [
+        "destacado"
       ],
-      "precio": null,
-      "medidas": { "ancho": 180, "alto": 50, "fondo": 180 },
-      "colores": ["crema", "salvia", "blanco"],
-      "personalizable": true,
-      "compatible": [],
-      "plazo_dias": 12,
-      "marcas": [],
-      "fecha_alta": "2026-10-28",
-      "ejemplo": true
+      "fecha_alta": "2026-12-25",
+      "ejemplo": false
     },
     {
-      "id": "separadores-talla-armario",
-      "categoria": "armario",
+      "id": "jarron-decorativo",
+      "categoria": "regalos",
       "nombre": {
-        "es": "Separadores de talla para barra de armario",
-        "ca": "Separadors de talla per a barra d’armari",
-        "en": "Closet rod size dividers",
-        "it": "Divisori per taglia da appendere in armadio"
+        "es": "Jarrón decorativo para flor seca",
+        "ca": "Gerro decoratiu per a flor seca",
+        "en": "Decorative vase for dried flowers",
+        "it": "Vaso decorativo per fiori secchi"
       },
       "descripcion_corta": {
-        "es": "Pack de 6 separadores con la edad o talla en relieve para la ropa del peque.",
-        "ca": "Pack de 6 separadors amb l’edat o talla en relleu per a la roba del petit.",
-        "en": "Set of 6 raised-text dividers by age or size for kids’ clothes.",
-        "it": "Set da 6 divisori con età o taglia in rilievo per i vestiti dei bimbi."
+        "es": "Impreso en una sola pieza, con nombre o fecha si quieres.",
+        "ca": "Imprès en una sola peça, amb nom o data si vols.",
+        "en": "Printed in one piece, with a name or date if you like.",
+        "it": "Stampato in un unico pezzo, con nome o data se vuoi."
       },
       "descripcion": {
-        "es": "Ideales para organizar la ropa que ya le queda bien y la que le servirá la temporada que viene. Se colocan directamente en la barra estándar del armario y puedes elegir las tallas y los colores suaves que más te gusten.",
-        "ca": "Ideals per organitzar la roba que ja li va bé i la que li servirà la temporada vinent. Es col·loquen directament a la barra estàndard de l’armari i pots triar les talles i els colors suaus que més t’agradin.",
-        "en": "Great for keeping current outfits separate from next season’s sizes. Clips right onto standard closet rods, with your choice of ages/sizes and soft colors.",
-        "it": "Perfetti per separare i vestiti che indossa ora da quelli della prossima stagione. Si agganciano direttamente all’asta dell’armadio e puoi scegliere taglie e colori."
+        "es": "Un jarrón con textura impreso en una sola pieza. Puedes añadir un nombre o una fecha para regalarlo. Pensado para flor seca o artificial, no para agua.",
+        "ca": "Un gerro amb textura imprès en una sola peça. Hi pots afegir un nom o una data per regalar-lo. Pensat per a flor seca o artificial, no per a aigua.",
+        "en": "A textured vase printed in one piece. Add a name or a date to make it a gift. Made for dried or artificial flowers, not for water.",
+        "it": "Un vaso con texture stampato in un unico pezzo. Puoi aggiungere un nome o una data per regalarlo. Pensato per fiori secchi o artificiali, non per l’acqua."
       },
       "imagenes": [
-        "assets/placeholders/cat-armario.svg",
-        "assets/placeholders/prod-detalle.svg"
-      ],
-      "precio": 15,
-      "medidas": { "ancho": 90, "alto": 150, "fondo": 5 },
-      "colores": ["crema", "terracota", "salvia", "mostaza"],
-      "personalizable": true,
-      "compatible": [],
-      "plazo_dias": 7,
-      "marcas": ["destacado"],
-      "fecha_alta": "2026-11-05",
-      "ejemplo": true
-    },
-    {
-      "id": "ganchos-mochila-puerta",
-      "categoria": "armario",
-      "nombre": {
-        "es": "Ganchos suaves para mochila y chaqueta",
-        "ca": "Ganxos suaus per a motxilla i jaqueta",
-        "en": "Rounded hooks for backpacks & jackets",
-        "it": "Ganci arrotondati per zaino e giacca"
-      },
-      "descripcion_corta": {
-        "es": "Colgadores redondeados sin esquinas vivas, pensados a su altura.",
-        "ca": "Penjadors arrodonits sense cantonades vives, pensats a la seva alçada.",
-        "en": "Smooth, rounded hooks with no sharp edges—designed at kid height.",
-        "it": "Appendiabiti arrotondati senza spigoli vivi, pensati alla loro altezza."
-      },
-      "descripcion": {
-        "es": "Pack de 2 colgadores de formas suaves para la puerta del armario o la pared de la entrada. Perfectos para que puedan colgar solos su mochila del cole o la chaqueta sin enganchones.",
-        "ca": "Pack de 2 penjadors de formes suaus per a la porta de l’armari o la paret de l’entrada. Perfectes perquè puguin penjar sols la motxilla de l’escola o la jaqueta.",
-        "en": "Set of 2 softly rounded hooks for a closet door or entryway wall. Ideal for helping kids hang up their own school backpack or jacket.",
-        "it": "Coppia di ganci dalle forme morbide per l’anta dell’armadio o l’ingresso. Ideali per far appendere da soli zaino e giacchetta."
-      },
-      "imagenes": [
-        "assets/placeholders/cat-armario.svg",
-        "assets/placeholders/prod-escala.svg"
-      ],
-      "precio": 9,
-      "medidas": { "ancho": 42, "alto": 90, "fondo": 55 },
-      "colores": ["terracota", "salvia", "mostaza", "crema"],
-      "personalizable": false,
-      "compatible": [],
-      "plazo_dias": 7,
-      "marcas": ["novedad"],
-      "fecha_alta": "2026-11-15",
-      "ejemplo": true
-    },
-    {
-      "id": "caja-calcetines-modular",
-      "categoria": "armario",
-      "nombre": {
-        "es": "Bandeja divisora para calcetines y bodies",
-        "ca": "Safata divisòria per a mitjons i bòdis",
-        "en": "Sock & onesie drawer divider tray",
-        "it": "Vassoio divisorio per calzini e body"
-      },
-      "descripcion_corta": {
-        "es": "Compartimentos ligeros para que los calcetines pequeños no desaparezcan.",
-        "ca": "Compartiments lleugers perquè els mitjons petits no desapareguin.",
-        "en": "Lightweight compartments so tiny socks stop disappearing in drawers.",
-        "it": "Scomparti leggeri perché i calzini piccoli non spariscano più nel cassetto."
-      },
-      "descripcion": {
-        "es": "Organizador con 6 compartimentos pensado para cajones de cómoda infantil. Se puede combinar con varios módulos según el tamaño del cajón.",
-        "ca": "Organitzador amb 6 compartiments pensat per a calaixos de còmoda infantil. Es pot combinar amb diversos mòduls segons la mida del calaix.",
-        "en": "Six-compartment organizer designed for nursery dresser drawers. Combine multiple units to match your drawer size.",
-        "it": "Organizer a 6 scomparti pensato per i cassetti della cassettiera dei bambini. Combinabile con più moduli."
-      },
-      "imagenes": [
-        "assets/placeholders/prod-detalle.svg",
-        "assets/placeholders/cat-armario.svg"
+        "assets/placeholders/neutral-linen-4x5.svg",
+        "assets/placeholders/neutral-sand-4x5.svg"
       ],
       "precio": 18,
-      "medidas": { "ancho": 240, "alto": 65, "fondo": 180 },
-      "colores": ["crema", "blanco", "salvia"],
+      "medidas": null,
+      "colores": [
+        "terracota",
+        "crema",
+        "salvia",
+        "blanco",
+        "mostaza"
+      ],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 10,
-      "marcas": [],
-      "fecha_alta": "2026-10-20",
-      "ejemplo": true
-    },
-    {
-      "id": "topes-trofast",
-      "categoria": "juguetes-trofast",
-      "nombre": {
-        "es": "Topes anticaída para cajas TROFAST",
-        "ca": "Topalls anticaiguda per a caixes TROFAST",
-        "en": "Anti-drop stoppers for TROFAST bins",
-        "it": "Fermi anticaduta per contenitori TROFAST"
-      },
-      "descripcion_corta": {
-        "es": "Pack de 6 topes compatibles con IKEA® TROFAST® para que las cajas no se salgan del todo.",
-        "ca": "Pack de 6 topalls compatibles amb IKEA® TROFAST® perquè les caixes no surtin del tot.",
-        "en": "Set of 6 stoppers compatible with IKEA® TROFAST® so bins don’t tumble out.",
-        "it": "Set da 6 fermi compatibili con IKEA® TROFAST® per evitare che i contenitori cadano."
-      },
-      "descripcion": {
-        "es": "Se colocan en las guías en segundos y evitan que las cajas caigan sobre los pies cuando tiran con ganas para sacar un juguete. Producto estándar (admite devolución en 14 días). Compatible con IKEA® TROFAST®.",
-        "ca": "Es col·loquen a les guies en segons i eviten que les caixes caiguin sobre els peus quan estiren amb ganes per treure una joguina. Producte estàndard (admet devolució en 14 dies). Compatible amb IKEA® TROFAST®.",
-        "en": "Snaps onto the rails in seconds to keep bins from falling onto little feet when kids pull too hard. Standard item (eligible for 14-day return). Compatible with IKEA® TROFAST®.",
-        "it": "Si applicano sulle guide in pochi secondi ed evitano che i contenitori cadano sui piedi quando tirano con entusiasmo. Prodotto standard (reso entro 14 giorni). Compatibile con IKEA® TROFAST®."
-      },
-      "imagenes": [
-        "assets/placeholders/cat-trofast.svg",
-        "assets/placeholders/prod-detalle.svg"
+      "plazo_dias": 3,
+      "marcas": [
+        "destacado"
       ],
-      "precio": 8,
-      "medidas": { "ancho": 24, "alto": 18, "fondo": 16 },
-      "colores": ["blanco", "crema", "terracota", "salvia"],
-      "personalizable": false,
-      "compatible": ["IKEA® TROFAST®"],
-      "plazo_dias": 7,
-      "marcas": ["destacado"],
-      "fecha_alta": "2026-11-10",
-      "ejemplo": true
+      "fecha_alta": "2026-12-25",
+      "ejemplo": false
     },
     {
-      "id": "separador-caja-trofast",
-      "categoria": "juguetes-trofast",
+      "id": "adorno-tarta-nombre",
+      "categoria": "cumpleanos",
       "nombre": {
-        "es": "Separador interior para caja TROFAST",
-        "ca": "Separador interior per a caixa TROFAST",
-        "en": "Inner divider for TROFAST bin",
-        "it": "Divisorio interno per contenitore TROFAST"
+        "es": "Topper de tarta con nombre y edad",
+        "ca": "Topper de pastís amb nom i edat",
+        "en": "Cake topper with name and age",
+        "it": "Topper per torta con nome ed età"
       },
       "descripcion_corta": {
-        "es": "Divide una caja en 2 o 3 zonas para no mezclar piezas pequeñas y coches.",
-        "ca": "Divideix una caixa en 2 o 3 zones per no barrejar peces petites i cotxes.",
-        "en": "Splits one bin into 2 or 3 sections so small pieces stay sorted.",
-        "it": "Divide un contenitore in 2 o 3 zone per non mescolare piccoli pezzi e macchinine."
+        "es": "El adorno que va encima de la tarta, a juego con el soporte.",
+        "ca": "El guarniment que va a sobre del pastís, a joc amb el suport.",
+        "en": "The decoration on top of the cake, matching the stand.",
+        "it": "La decorazione sopra la torta, abbinata all’alzatina."
       },
       "descripcion": {
-        "es": "Encaja a presión dentro de la caja baja o mediana compatible con IKEA® TROFAST®. Perfecto para separar construcciones, animalitos, ceras o piezas pequeñas sin tener que comprar más cajas.",
-        "ca": "Encaixa a pressió dins la caixa baixa o mitjana compatible amb IKEA® TROFAST®. Perfecte per separar construccions, animalets, ceres o peces petites sense haver de comprar més caixes.",
-        "en": "Snug-fit divider for shallow or medium bins compatible with IKEA® TROFAST®. Great for keeping blocks, figurines, and crayons separate without adding more bins.",
-        "it": "Si inserisce a pressione nei contenitori bassi o medi compatibili con IKEA® TROFAST®. Ideale per separare costruzioni, animaletti e colori."
+        "es": "Su nombre y su edad para coronar la tarta, en los colores de la fiesta. Se pincha con palitos aptos para alimentos. Combínalo con el soporte de tarta del mismo tema.",
+        "ca": "El seu nom i la seva edat per coronar el pastís, en els colors de la festa. Es clava amb palets aptes per a aliments. Combina’l amb el suport de pastís del mateix tema.",
+        "en": "Their name and age to top the cake, in the party colors. It goes in with food-safe sticks. Pair it with the cake stand in the same theme.",
+        "it": "Il suo nome e la sua età per decorare la torta, nei colori della festa. Si fissa con bastoncini adatti agli alimenti. Abbinalo all’alzatina dello stesso tema."
       },
       "imagenes": [
-        "assets/placeholders/cat-trofast.svg",
-        "assets/placeholders/prod-escala.svg"
+        "assets/placeholders/neutral-clay-4x5.svg",
+        "assets/placeholders/neutral-sand-4x5.svg"
+      ],
+      "precio": 14,
+      "medidas": null,
+      "colores": [
+        "blanco",
+        "rosa-palo",
+        "azul-niebla",
+        "mostaza",
+        "salvia"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 3,
+      "marcas": [
+        "destacado"
+      ],
+      "fecha_alta": "2026-12-25",
+      "ejemplo": false
+    },
+    {
+      "id": "inicial-nombre",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Inicial con nombre",
+        "ca": "Inicial amb nom",
+        "en": "Initial with name",
+        "it": "Iniziale con nome"
+      },
+      "descripcion_corta": {
+        "es": "Su inicial con el nombre en relieve, en dos colores.",
+        "ca": "La seva inicial amb el nom en relleu, en dos colors.",
+        "en": "Their initial with the name in relief, in two colors.",
+        "it": "La sua iniziale con il nome in rilievo, in due colori."
+      },
+      "descripcion": {
+        "es": "La versión sencilla: su inicial con el nombre en relieve. Eliges el color de la letra y el del nombre.",
+        "ca": "La versió senzilla: la seva inicial amb el nom en relleu. Tries el color de la lletra i el del nom.",
+        "en": "The simple version: their initial with the name in relief. You choose the color of the letter and of the name.",
+        "it": "La versione semplice: la sua iniziale con il nome in rilievo. Scegli il colore della lettera e quello del nome."
+      },
+      "imagenes": [
+        "assets/placeholders/neutral-sand-4x5.svg",
+        "assets/placeholders/neutral-linen-4x5.svg"
+      ],
+      "precio": 10,
+      "medidas": null,
+      "colores": [
+        "madera",
+        "terracota",
+        "salvia",
+        "rosa-palo",
+        "azul-niebla"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 3,
+      "marcas": [],
+      "fecha_alta": "2026-12-25",
+      "ejemplo": false
+    },
+    {
+      "id": "placa-puerta",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Placa de puerta con nombre",
+        "ca": "Placa de porta amb nom",
+        "en": "Door sign with name",
+        "it": "Targa per porta con nome"
+      },
+      "descripcion_corta": {
+        "es": "Para la puerta de su habitación, con el tema que le guste.",
+        "ca": "Per a la porta de la seva habitació, amb el tema que li agradi.",
+        "en": "For their bedroom door, in the theme they love.",
+        "it": "Per la porta della sua cameretta, con il tema che preferisce."
+      },
+      "descripcion": {
+        "es": "Una placa ligera con su nombre y un detalle del tema que elijas. También para dos o más hermanos en la misma placa.",
+        "ca": "Una placa lleugera amb el seu nom i un detall del tema que triïs. També per a dos o més germans a la mateixa placa.",
+        "en": "A light sign with their name and a detail in the theme you choose. Also available for siblings on the same sign.",
+        "it": "Una targa leggera con il suo nome e un dettaglio del tema che scegli tu. Anche per due o più fratelli sulla stessa targa."
+      },
+      "imagenes": [
+        "assets/placeholders/neutral-linen-4x5.svg",
+        "assets/placeholders/neutral-clay-4x5.svg"
       ],
       "precio": 12,
-      "medidas": { "ancho": 275, "alto": 90, "fondo": 6 },
-      "colores": ["crema", "salvia", "mostaza", "blanco"],
-      "personalizable": false,
-      "compatible": ["IKEA® TROFAST®"],
-      "plazo_dias": 7,
-      "marcas": ["destacado", "novedad"],
-      "fecha_alta": "2026-11-16",
-      "ejemplo": true
-    },
-    {
-      "id": "soporte-etiqueta-clip-trofast",
-      "categoria": "juguetes-trofast",
-      "nombre": {
-        "es": "Soporte de etiqueta con clip para TROFAST",
-        "ca": "Suport d’etiqueta amb clip per a TROFAST",
-        "en": "Clip-on label holder for TROFAST",
-        "it": "Porta etichette a clip per TROFAST"
-      },
-      "descripcion_corta": {
-        "es": "Se engancha al borde de la caja sin pegamento; cambia la etiqueta cuando crezcan.",
-        "ca": "S’enganxa a la vora de la caixa sense cola; canvia l’etiqueta quan creixin.",
-        "en": "Clips onto the bin rim with no glue—swap labels as they grow.",
-        "it": "Si aggancia al bordo senza colla: cambia l’etichetta man mano che crescono."
-      },
-      "descripcion": {
-        "es": "Pack de 4 clips frontales compatibles con IKEA® TROFAST® con placa intercambiable (puede incluir pictograma y texto en castellano o catalán). Sin adhesivos que dejen marca en la caja.",
-        "ca": "Pack de 4 clips frontals compatibles amb IKEA® TROFAST® amb placa intercanviable (pot incloure pictograma i text en català o castellà). Sense adhesius que deixin marca a la caixa.",
-        "en": "Set of 4 front clips compatible with IKEA® TROFAST® with swappable plates (can include pictogram and text in Spanish or Catalan). Zero sticky residue.",
-        "it": "Set da 4 clip frontali compatibili con IKEA® TROFAST® con targhetta intercambiabile (con pittogramma e testo). Niente colla né residui."
-      },
-      "imagenes": [
-        "assets/placeholders/cat-etiquetas.svg",
-        "assets/placeholders/cat-trofast.svg"
+      "medidas": null,
+      "colores": [
+        "madera",
+        "blanco",
+        "rosa-palo",
+        "azul-niebla",
+        "salvia"
       ],
-      "precio": 13,
-      "medidas": { "ancho": 95, "alto": 45, "fondo": 22 },
-      "colores": ["crema", "terracota", "salvia", "mostaza"],
-      "personalizable": true,
-      "compatible": ["IKEA® TROFAST®"],
-      "plazo_dias": 10,
-      "marcas": ["novedad"],
-      "fecha_alta": "2026-11-14",
-      "ejemplo": true
-    },
-    {
-      "id": "bandeja-piezas-pequenas",
-      "categoria": "juguetes-trofast",
-      "nombre": {
-        "es": "Bandeja de juego para mesa o suelo",
-        "ca": "Safata de joc per a taula o terra",
-        "en": "Play tray for table or floor",
-        "it": "Vassoio gioco da tavolo o pavimento"
-      },
-      "descripcion_corta": {
-        "es": "Bandeja con borde suave para puzles, plastilina o piezas pequeñas.",
-        "ca": "Safata amb vora suau per a puzles, plastilina o peces petites.",
-        "en": "Soft-rim tray for puzzles, playdough, or tiny building pieces.",
-        "it": "Vassoio con bordo morbido per puzzle, pasta modellabile o piccoli pezzi."
-      },
-      "descripcion": {
-        "es": "Mantiene contenidas las piezas mientras juegan y se guarda en un segundo. Se puede personalizar con su nombre en el borde.",
-        "ca": "Manté contingudes les peces mentre juguen i es guarda en un segon. Es pot personalitzar amb el seu nom a la vora.",
-        "en": "Keeps small pieces contained during playtime and stores away in seconds. Can be personalized with their name along the rim.",
-        "it": "Tiene in ordine i pezzi piccoli mentre giocano e si ripone in un attimo. Personalizzabile con il loro nome sul bordo."
-      },
-      "imagenes": [
-        "assets/placeholders/prod-escala.svg",
-        "assets/placeholders/cat-trofast.svg"
-      ],
-      "precio": 22,
-      "medidas": { "ancho": 250, "alto": 28, "fondo": 200 },
-      "colores": ["salvia", "crema", "terracota"],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 12,
+      "plazo_dias": 3,
       "marcas": [],
-      "fecha_alta": "2026-10-18",
-      "ejemplo": true
+      "fecha_alta": "2026-12-25",
+      "ejemplo": false
     },
     {
-      "id": "nombre-estanteria-tematico",
-      "categoria": "letras",
+      "id": "maceta-profes",
+      "categoria": "regalos",
       "nombre": {
-        "es": "Nombre 3D para estantería con temática",
-        "ca": "Nom 3D per a prestatgeria amb temàtica",
-        "en": "Themed 3D shelf name",
-        "it": "Nome 3D a tema per mensola"
+        "es": "Maceta para profes con los nombres de la clase",
+        "ca": "Test per a profes amb els noms de la classe",
+        "en": "Teacher planter with the class names",
+        "it": "Portavaso per maestre con i nomi della classe"
       },
       "descripcion_corta": {
-        "es": "Letras con base estable y detalles de estrellas, dinosaurios, flores o arcoíris.",
-        "ca": "Lletres amb base estable i detalls d’estrelles, dinosaures, flors o arc de Sant Martí.",
-        "en": "Freestanding letters with stars, dinos, flowers, or rainbow details.",
-        "it": "Lettere con base stabile e dettagli di stelle, dinosauri, fiori o arcobaleni."
+        "es": "El regalo de fin de curso de toda la clase.",
+        "ca": "El regal de final de curs de tota la classe.",
+        "en": "An end-of-year gift from the whole class.",
+        "it": "Il regalo di fine anno di tutta la classe."
       },
       "descripcion": {
-        "es": "Diseñamos juntos el nombre de tu peque con los colores de su habitación y un pequeño detalle temático (estrellas, nubes, animales, flores…). Se sostiene solo sobre cualquier estantería o cómoda. El precio depende del número de letras.",
-        "ca": "Dissenyem junts el nom del teu petit amb els colors de la seva habitació i un petit detall temàtic (estrelles, núvols, animals, flors…). S’aguanta sol sobre qualsevol prestatgeria o còmoda. El preu depèn del nombre de lletres.",
-        "en": "We design your child’s name together in their room’s colors with a sweet themed accent (stars, clouds, animals, flowers…). Stands on its own on any shelf or dresser. Price depends on the number of letters.",
-        "it": "Progettiamo insieme il nome del tuo bimbo con i colori della cameretta e un piccolo dettaglio a tema (stelle, nuvole, animaletti, fiori…). Sta in piedi da solo su mensole e cassettiere. Il prezzo varia in base alle lettere."
+        "es": "Una maceta con el nombre de la profe o el profe y los de todos los niños de la clase. Es un cubremaceta de interior: la planta va dentro con su propio tiesto.",
+        "ca": "Un test amb el nom de la mestra o el mestre i els de tots els nens de la classe. És un cobretest d’interior: la planta hi va a dins amb el seu propi test.",
+        "en": "A planter with the teacher’s name and the names of every child in the class. It is an indoor cover pot: the plant goes inside in its own pot.",
+        "it": "Un portavaso con il nome della maestra o del maestro e quelli di tutti i bambini della classe. È un coprivaso da interno: la pianta va dentro con il proprio vaso."
       },
       "imagenes": [
-        "assets/placeholders/cat-letras.svg",
-        "assets/placeholders/prod-detalle.svg",
-        "assets/placeholders/prod-escala.svg"
+        "assets/placeholders/neutral-sage-4x5.svg",
+        "assets/placeholders/neutral-linen-4x5.svg"
       ],
-      "precio": null,
-      "medidas": { "ancho": 240, "alto": 95, "fondo": 22 },
-      "colores": ["terracota", "salvia", "mostaza", "crema", "rosa-palo"],
+      "precio": 18,
+      "medidas": null,
+      "colores": [
+        "terracota",
+        "crema",
+        "salvia",
+        "blanco"
+      ],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 12,
-      "marcas": ["destacado"],
-      "fecha_alta": "2026-11-08",
-      "ejemplo": true
-    },
-    {
-      "id": "inicial-decorativa-relieve",
-      "categoria": "letras",
-      "nombre": {
-        "es": "Inicial decorativa bicolor",
-        "ca": "Inicial decorativa bicolor",
-        "en": "Two-tone decorative initial",
-        "it": "Iniziale decorativa bicolore"
-      },
-      "descripcion_corta": {
-        "es": "Letra grande en dos colores suaves con efecto relieve para estantería o mesita.",
-        "ca": "Lletra gran en dos colors suaus amb efecte relleu per a prestatgeria o tauleta.",
-        "en": "Chunky two-tone letter with raised relief for a shelf or nightstand.",
-        "it": "Lettera grande in due colori tenui con effetto rilievo per mensola o comodino."
-      },
-      "descripcion": {
-        "es": "Un detalle bonito y sencillo para regalar en un nacimiento, cumpleaños o para dar un toque cálido a su rincón de lectura. Disponible en cualquier letra y combinación de nuestra paleta suave.",
-        "ca": "Un detall bonic i senzill per regalar en un naixement, aniversari o per donar un toc càlid al seu racó de lectura. Disponible en qualsevol lletra i combinació de la nostra paleta suau.",
-        "en": "A sweet, simple gift for a newborn, birthday, or reading nook. Available in any letter and color pairing from our warm palette.",
-        "it": "Un pensiero semplice e caldo per una nascita, un compleanno o il loro angolo lettura. Disponibile in qualsiasi lettera e abbinamento di colori."
-      },
-      "imagenes": [
-        "assets/placeholders/cat-letras.svg",
-        "assets/placeholders/prod-escala.svg"
-      ],
-      "precio": 11,
-      "medidas": { "ancho": 110, "alto": 130, "fondo": 20 },
-      "colores": ["terracota", "salvia", "mostaza", "rosa-palo", "crema"],
-      "personalizable": true,
-      "compatible": [],
-      "plazo_dias": 7,
-      "marcas": ["novedad"],
-      "fecha_alta": "2026-11-17",
-      "ejemplo": true
-    },
-    {
-      "id": "letrero-puerta-infantil",
-      "categoria": "letras",
-      "nombre": {
-        "es": "Letrero ligero con nombre para puerta",
-        "ca": "Rètol lleuger amb nom per a porta",
-        "en": "Lightweight name door sign",
-        "it": "Targhetta leggera con nome per porta"
-      },
-      "descripcion_corta": {
-        "es": "Placa ligera con su nombre en relieve para colocar en la puerta de su cuarto.",
-        "ca": "Placa lleugera amb el seu nom en relleu per col·locar a la porta de la seva habitació.",
-        "en": "Lightweight raised-name plaque for their bedroom door.",
-        "it": "Targhetta leggera con nome in rilievo per la porta della cameretta."
-      },
-      "descripcion": {
-        "es": "Pesa poquísimo, así que se coloca fácilmente con cinta de doble cara removible sin dañar la puerta. Personalizable con nombre, colores y un pequeño icono (estrella, nube, luna o flor).",
-        "ca": "Pesa molt poc, així que es col·loca fàcilment amb cinta de doble cara removible sense malmetre la porta. Personalitzable amb nom, colors i una petita icona (estrella, núvol, lluna o flor).",
-        "en": "Feather-light so it mounts easily with removable double-sided tape without damaging the door. Personalize with their name, colors, and a small icon.",
-        "it": "Leggerissima, si fissa facilmente con biadesivo rimovibile senza rovinare la porta. Personalizzabile con nome, colori e una piccola icona."
-      },
-      "imagenes": [
-        "assets/placeholders/prod-detalle.svg",
-        "assets/placeholders/cat-letras.svg"
-      ],
-      "precio": 14,
-      "medidas": { "ancho": 180, "alto": 75, "fondo": 6 },
-      "colores": ["crema", "terracota", "salvia", "mostaza"],
-      "personalizable": true,
-      "compatible": [],
-      "plazo_dias": 10,
+      "plazo_dias": 5,
       "marcas": [],
-      "fecha_alta": "2026-10-25",
-      "ejemplo": true
+      "fecha_alta": "2026-12-25",
+      "ejemplo": false
     },
     {
-      "id": "pack-etiquetas-juguetes",
+      "id": "etiquetas-pictograma",
       "categoria": "etiquetas",
       "nombre": {
-        "es": "Pack de 6 etiquetas con pictograma para juguetes",
-        "ca": "Pack de 6 etiquetes amb pictograma per a joguines",
-        "en": "Set of 6 toy pictogram labels",
-        "it": "Set da 6 etichette con pittogramma per giochi"
+        "es": "Pack de etiquetas con pictograma",
+        "ca": "Pack d’etiquetes amb pictograma",
+        "en": "Pictogram label pack",
+        "it": "Set di etichette con pittogramma"
       },
       "descripcion_corta": {
-        "es": "Dibujo en relieve + palabra en castellano o catalán para recoger jugando.",
-        "ca": "Dibuix en relleu + paraula en català o castellà per recollir jugant.",
-        "en": "Raised icon + word in Spanish, Catalan, or English to make tidying fun.",
-        "it": "Disegno in rilievo + parola in spagnolo, catalano o italiano per riordinare giocando."
+        "es": "Dibujo y texto para cajas, cajones y armarios.",
+        "ca": "Dibuix i text per a caixes, calaixos i armaris.",
+        "en": "Picture and text for boxes, drawers and closets.",
+        "it": "Disegno e testo per scatole, cassetti e armadi."
       },
       "descripcion": {
-        "es": "Elige 6 categorías (bloques, cuentos, coches, muñecos, pinturas, puzles…) y el idioma que prefieras. El pictograma ayuda incluso a los más pequeños que todavía no leen a saber dónde guardar cada juguete.",
-        "ca": "Tria 6 categories (blocs, contes, cotxes, ninots, pintures, puzles…) i l’idioma que prefereixis. El pictograma ajuda fins i tot els més petits que encara no llegeixen a saber on desar cada joguina.",
-        "en": "Pick 6 categories (blocks, books, cars, dolls, crayons, puzzles…) and your preferred language. The clear pictogram helps even pre-readers know where each toy belongs.",
-        "it": "Scegli 6 categorie (costruzioni, libri, macchinine, bambole, colori, puzzle…) e la lingua che preferisci. Il pittogramma aiuta anche i più piccoli a capire dove riporre tutto."
+        "es": "Etiquetas con dibujo y texto para que los peques sepan dónde va cada cosa. Eliges los dibujos y el idioma, y puedes añadir su nombre.",
+        "ca": "Etiquetes amb dibuix i text perquè els petits sàpiguen on va cada cosa. Tries els dibuixos i l’idioma, i hi pots afegir el seu nom.",
+        "en": "Labels with a picture and text so little ones know where everything goes. You choose the pictures and the language, and you can add their name.",
+        "it": "Etichette con disegno e testo perché i piccoli sappiano dove va ogni cosa. Scegli i disegni e la lingua, e puoi aggiungere il suo nome."
       },
       "imagenes": [
-        "assets/placeholders/cat-etiquetas.svg",
-        "assets/placeholders/prod-detalle.svg"
+        "assets/placeholders/neutral-sage-4x5.svg",
+        "assets/placeholders/neutral-sand-4x5.svg"
       ],
-      "precio": 16,
-      "medidas": { "ancho": 95, "alto": 38, "fondo": 4 },
-      "colores": ["crema", "salvia", "terracota", "mostaza"],
-      "personalizable": true,
-      "compatible": ["IKEA® TROFAST®"],
-      "plazo_dias": 7,
-      "marcas": ["destacado"],
-      "fecha_alta": "2026-11-04",
-      "ejemplo": true
-    },
-    {
-      "id": "pack-etiquetas-ropa",
-      "categoria": "etiquetas",
-      "nombre": {
-        "es": "Pack de 6 etiquetas para cajones de ropa",
-        "ca": "Pack de 6 etiquetes per a calaixos de roba",
-        "en": "Set of 6 clothes drawer labels",
-        "it": "Set da 6 etichette per cassetti vestiti"
-      },
-      "descripcion_corta": {
-        "es": "Camisetas, pantalones, pijamas, calcetines… para que se vistan con autonomía.",
-        "ca": "Samarretes, pantalons, pijames, mitjons… perquè es vesteixin amb autonomia.",
-        "en": "T-shirts, pants, pajamas, socks… to encourage independent dressing.",
-        "it": "Magliette, pantaloni, pigiami, calzini… per vestirsi in autonomia."
-      },
-      "descripcion": {
-        "es": "Etiquetas con pictograma de cada prenda y el texto en el idioma que elijas (castellano, catalán, italiano o inglés). Perfectas para cómodas Montessori o cajoneras infantiles.",
-        "ca": "Etiquetes amb pictograma de cada peça i el text en l’idioma que triïs (català, castellà, italià o anglès). Perfectes per a còmodes Montessori o calaixeres infantils.",
-        "en": "Labels with a clear clothing pictogram and text in your chosen language. Ideal for Montessori dressers and kids’ chests of drawers.",
-        "it": "Etichette con pittogramma per ogni capo e testo nella lingua che preferisci. Perfette per cassettiere Montessori."
-      },
-      "imagenes": [
-        "assets/placeholders/cat-etiquetas.svg",
-        "assets/placeholders/prod-escala.svg"
+      "precio": 10,
+      "medidas": null,
+      "colores": [
+        "crema",
+        "terracota",
+        "salvia",
+        "mostaza",
+        "blanco"
       ],
-      "precio": 16,
-      "medidas": { "ancho": 95, "alto": 38, "fondo": 4 },
-      "colores": ["crema", "terracota", "salvia", "blanco"],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 7,
-      "marcas": ["novedad"],
-      "fecha_alta": "2026-11-13",
-      "ejemplo": true
-    },
-    {
-      "id": "etiquetas-despensa-cocina",
-      "categoria": "etiquetas",
-      "nombre": {
-        "es": "Etiquetas en relieve para cestas y despensa",
-        "ca": "Etiquetes en relleu per a cistelles i rebost",
-        "en": "Raised labels for baskets & pantry",
-        "it": "Etichette in rilievo per cesti e dispensa"
-      },
-      "descripcion_corta": {
-        "es": "Pack de 6 etiquetas con tipografía limpia para cajas, cestas o estantes.",
-        "ca": "Pack de 6 etiquetes amb tipografia neta per a caixes, cistelles o prestatges.",
-        "en": "Set of 6 clean-type labels for storage baskets, bins, or shelves.",
-        "it": "Set da 6 etichette dal design pulito per cesti, scatole o scaffali."
-      },
-      "descripcion": {
-        "es": "Con dos pequeños orificios para atar con cordel a cestas de tela o mimbre, o en versión lisa para pegar. Tú eliges las palabras y la combinación de colores.",
-        "ca": "Amb dos petits forats per lligar amb cordill a cistelles de tela o vímet, o en versió llisa per enganxar. Tu tries les paraules i la combinació de colors.",
-        "en": "Available with two small holes to tie onto fabric or wicker baskets, or flat-backed for smooth bins. Choose your own words and color palette.",
-        "it": "Con due piccoli fori per legarle con uno spago ai cesti in tessuto o vimini, oppure lisce. Scegli tu le parole e i colori."
-      },
-      "imagenes": [
-        "assets/placeholders/prod-detalle.svg",
-        "assets/placeholders/cat-etiquetas.svg"
-      ],
-      "precio": 14,
-      "medidas": { "ancho": 90, "alto": 34, "fondo": 4 },
-      "colores": ["crema", "salvia", "blanco", "terracota"],
-      "personalizable": true,
-      "compatible": [],
-      "plazo_dias": 7,
+      "plazo_dias": 3,
       "marcas": [],
-      "fecha_alta": "2026-10-30",
-      "ejemplo": true
-    },
-    {
-      "id": "etiqueta-suelta-medida",
-      "categoria": "etiquetas",
-      "nombre": {
-        "es": "Etiqueta individual personalizada",
-        "ca": "Etiqueta individual personalitzada",
-        "en": "Single custom label",
-        "it": "Etichetta singola personalizzata"
-      },
-      "descripcion_corta": {
-        "es": "Para completar un pack o crear una etiqueta única con el pictograma que necesites.",
-        "ca": "Per completar un pack o crear una etiqueta única amb el pictograma que necessitis.",
-        "en": "Add to an existing set or create a one-off label with any pictogram.",
-        "it": "Per completare un set o creare un’etichetta unica con il pittogramma che ti serve."
-      },
-      "descripcion": {
-        "es": "¿Te falta una caja concreta o quieres un pictograma especial? La diseñamos a medida en el idioma y color que quieras.",
-        "ca": "Et falta una caixa concreta o vols un pictograma especial? La dissenyem a mida en l’idioma i el color que vulguis.",
-        "en": "Missing one specific bin or want a custom pictogram? We’ll design it to match your language and colors.",
-        "it": "Ti manca una scatola specifica o vuoi un pittogramma particolare? La disegniamo su misura nella lingua e nel colore che preferisci."
-      },
-      "imagenes": [
-        "assets/placeholders/cat-etiquetas.svg"
-      ],
-      "precio": 3.5,
-      "medidas": { "ancho": 95, "alto": 38, "fondo": 4 },
-      "colores": ["crema", "salvia", "terracota", "mostaza", "blanco"],
-      "personalizable": true,
-      "compatible": ["IKEA® TROFAST®"],
-      "plazo_dias": 7,
-      "marcas": [],
-      "fecha_alta": "2026-10-15",
-      "ejemplo": true
+      "fecha_alta": "2026-12-25",
+      "ejemplo": false
     }
   ]
 }

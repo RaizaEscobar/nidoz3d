@@ -1458,7 +1458,7 @@ h3 {
   }
 
   .cat-tiles-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--space-5);
   }
 
@@ -1547,11 +1547,6 @@ h3 {
   .hero-full {
     align-items: center;
     min-height: 540px;
-  }
-
-  .cat-tiles-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: var(--space-4);
   }
 
   .filter-bar {

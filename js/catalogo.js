@@ -62,7 +62,7 @@
       specsCustomizable: 'Personalización',
       specsCompatible: 'Compatible con',
       specsLeadTime: 'Plazo estimado',
-      readyInDays: function (d) { return 'Listo en ~' + d + ' días'; },
+      readyInDays: function (d) { return 'Listo en un máximo de ' + d + ' días laborables'; },
       orderWhatsApp: 'Pedir por WhatsApp',
       share: 'Compartir',
       linkCopied: '¡Enlace copiado!',
@@ -114,7 +114,7 @@
       specsCustomizable: 'Personalització',
       specsCompatible: 'Compatible amb',
       specsLeadTime: 'Termini estimat',
-      readyInDays: function (d) { return 'Llest en ~' + d + ' dies'; },
+      readyInDays: function (d) { return 'Llest en un màxim de ' + d + ' dies laborables'; },
       orderWhatsApp: 'Demanar per WhatsApp',
       share: 'Compartir',
       linkCopied: 'Enllaç copiat!',
@@ -166,7 +166,7 @@
       specsCustomizable: 'Customization',
       specsCompatible: 'Compatible with',
       specsLeadTime: 'Estimated time',
-      readyInDays: function (d) { return 'Ready in ~' + d + ' days'; },
+      readyInDays: function (d) { return 'Ready within ' + d + ' working days'; },
       orderWhatsApp: 'Order via WhatsApp',
       share: 'Share',
       linkCopied: 'Link copied!',
@@ -218,7 +218,7 @@
       specsCustomizable: 'Personalizzazione',
       specsCompatible: 'Compatibile con',
       specsLeadTime: 'Tempi stimati',
-      readyInDays: function (d) { return 'Pronto in ~' + d + ' giorni'; },
+      readyInDays: function (d) { return 'Pronto entro ' + d + ' giorni lavorativi'; },
       orderWhatsApp: 'Ordina su WhatsApp',
       share: 'Condividi',
       linkCopied: 'Link copiato!',
@@ -235,6 +235,7 @@
   var t = I18N[LANG];
 
   var COLOR_MAP = {
+    madera: { hex: '#C9A27A', es: 'Madera', ca: 'Fusta', en: 'Wood', it: 'Legno' },
     crema: { hex: '#F3E9D8', es: 'Crema', ca: 'Crema', en: 'Cream', it: 'Crema' },
     blanco: { hex: '#FFFFFF', es: 'Blanco', ca: 'Blanc', en: 'White', it: 'Bianco' },
     terracota: { hex: '#C86D51', es: 'Terracota', ca: 'Terracota', en: 'Terracotta', it: 'Terracotta' },
