@@ -72,7 +72,36 @@
       waMessage: function (name, url) {
         return '¡Hola! Me interesa «' + name + '» (' + url + '). ¿Me das más info?';
       },
-      loadError: 'No se pudo cargar el catálogo en este momento. Inténtalo de nuevo en unos segundos.'
+      loadError: 'No se pudo cargar el catálogo en este momento. Inténtalo de nuevo en unos segundos.',
+      custPreviewNote: 'Vista orientativa hecha con el modelo 3D. El color y el acabado reales pueden variar un poco.',
+      custNameLabel: 'Nombre',
+      custNamePlaceholder: 'Ej. Zoe',
+      custNameRequired: 'Escribe un nombre para continuar.',
+      custInvalidChars: function (chars) { return 'No podemos usar: ' + chars; },
+      custLongNamePrompt: '¿Más de 10 letras?',
+      custLongNameLink: 'Escríbenos y lo vemos',
+      custLongNameWa: '¡Hola! Quiero un soporte de tarta con un nombre de más de 10 letras. ¿Lo vemos?',
+      custFigureLegend: 'Figura',
+      custFigures: { unicornio: 'Unicornio', castillo: 'Castillo', dragon: 'Dragón', otra: 'Otra figura' },
+      custOtherFigureLabel: '¿Qué figura te gustaría?',
+      custOtherFigurePlaceholder: 'Ej. dinosaurio, estrella, mariposa…',
+      custOtherFigureNote: 'Te enviamos el diseño y el precio antes de empezar.',
+      custColorLegend: 'Color',
+      custColors: { rosa: 'Rosa', azul: 'Azul', verde: 'Verde', blanco: 'Blanco' },
+      custDateLabel: '¿Para cuándo lo necesitas? (opcional)',
+      custDateHint: 'Solo sirve para avisarte si no llegamos a tiempo.',
+      custDatePast: 'Esa fecha ya ha pasado.',
+      custDateTight: 'Vamos justos: escríbenos y te decimos si llegamos.',
+      custDateNone: 'sin fecha',
+      custMoreViews: 'Más vistas',
+      custViewsNote: 'Imágenes ambientadas a partir del modelo 3D.',
+      custZoom: 'Ampliar imagen',
+      custClose: 'Cerrar',
+      custPrev: 'Anterior',
+      custNext: 'Siguiente',
+      custWaMessage: function (nombre, figura, color, fecha, precio, url) {
+        return '¡Hola! Quiero un soporte de tarta con el nombre ' + nombre + ', figura ' + figura + ', color ' + color + '. Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ¿Me confirmas el diseño? ' + url;
+      }
     },
     ca: {
       productsCount: function (n) { return n === 1 ? '1 peça' : n + ' peces'; },
@@ -124,7 +153,36 @@
       waMessage: function (name, url) {
         return 'Hola! M’interessa «' + name + '» (' + url + '). Em pots donar més info?';
       },
-      loadError: 'No s’ha pogut carregar el catàleg en aquest moment. Torna-ho a provar d’aquí a uns segons.'
+      loadError: 'No s’ha pogut carregar el catàleg en aquest moment. Torna-ho a provar d’aquí a uns segons.',
+      custPreviewNote: 'Vista orientativa feta amb el model 3D. El color i l’acabat reals poden variar una mica.',
+      custNameLabel: 'Nom',
+      custNamePlaceholder: 'Ex. Zoe',
+      custNameRequired: 'Escriu un nom per continuar.',
+      custInvalidChars: function (chars) { return 'No podem fer servir: ' + chars; },
+      custLongNamePrompt: 'Més de 10 lletres?',
+      custLongNameLink: 'Escriu-nos i ho mirem',
+      custLongNameWa: 'Hola! Vull un suport de pastís amb un nom de més de 10 lletres. Ho mirem?',
+      custFigureLegend: 'Figura',
+      custFigures: { unicornio: 'Unicorn', castillo: 'Castell', dragon: 'Drac', otra: 'Una altra figura' },
+      custOtherFigureLabel: 'Quina figura t’agradaria?',
+      custOtherFigurePlaceholder: 'Ex. dinosaure, estrella, papallona…',
+      custOtherFigureNote: 'T’enviem el disseny i el preu abans de començar.',
+      custColorLegend: 'Color',
+      custColors: { rosa: 'Rosa', azul: 'Blau', verde: 'Verd', blanco: 'Blanc' },
+      custDateLabel: 'Per a quan ho necessites? (opcional)',
+      custDateHint: 'Només serveix per avisar-te si no hi arribem a temps.',
+      custDatePast: 'Aquesta data ja ha passat.',
+      custDateTight: 'Anem justos: escriu-nos i et diem si hi arribem.',
+      custDateNone: 'sense data',
+      custMoreViews: 'Més vistes',
+      custViewsNote: 'Imatges ambientades a partir del model 3D.',
+      custZoom: 'Amplia la imatge',
+      custClose: 'Tanca',
+      custPrev: 'Anterior',
+      custNext: 'Següent',
+      custWaMessage: function (nombre, figura, color, fecha, precio, url) {
+        return 'Hola! Vull un suport de pastís amb el nom ' + nombre + ', figura ' + figura + ', color ' + color + '. Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. Em confirmes el disseny? ' + url;
+      }
     },
     en: {
       productsCount: function (n) { return n === 1 ? '1 piece' : n + ' pieces'; },
@@ -176,7 +234,36 @@
       waMessage: function (name, url) {
         return 'Hi! I’m interested in "' + name + '" (' + url + '). Could you tell me more?';
       },
-      loadError: 'Could not load the catalog right now. Please try again in a moment.'
+      loadError: 'Could not load the catalog right now. Please try again in a moment.',
+      custPreviewNote: 'Preview made with the 3D model. Actual color and finish may vary slightly.',
+      custNameLabel: 'Name',
+      custNamePlaceholder: 'e.g. Zoe',
+      custNameRequired: 'Please enter a name to continue.',
+      custInvalidChars: function (chars) { return 'Unsupported characters: ' + chars; },
+      custLongNamePrompt: 'Over 10 letters?',
+      custLongNameLink: 'Message us and we’ll work it out',
+      custLongNameWa: 'Hi! I would like a cake stand with a name longer than 10 letters. Can we look at it?',
+      custFigureLegend: 'Figure',
+      custFigures: { unicornio: 'Unicorn', castillo: 'Castle', dragon: 'Dragon', otra: 'Other figure' },
+      custOtherFigureLabel: 'Which figure would you like?',
+      custOtherFigurePlaceholder: 'e.g. dinosaur, star, butterfly…',
+      custOtherFigureNote: 'We’ll send you the design and price before getting started.',
+      custColorLegend: 'Color',
+      custColors: { rosa: 'Pink', azul: 'Blue', verde: 'Green', blanco: 'White' },
+      custDateLabel: 'When do you need it? (optional)',
+      custDateHint: 'Only used to warn you if we can’t make it in time.',
+      custDatePast: 'That date has already passed.',
+      custDateTight: 'Tight timeline: message us and we’ll let you know if we can make it.',
+      custDateNone: 'no date',
+      custMoreViews: 'More views',
+      custViewsNote: 'Styled images based on the 3D model.',
+      custZoom: 'Enlarge image',
+      custClose: 'Close',
+      custPrev: 'Previous',
+      custNext: 'Next',
+      custWaMessage: function (nombre, figura, color, fecha, precio, url) {
+        return 'Hi! I’d like a cake stand with the name ' + nombre + ', figure ' + figura + ', color ' + color + '. Needed by: ' + fecha + '. Website price: ' + precio + '. Could you confirm the design? ' + url;
+      }
     },
     it: {
       productsCount: function (n) { return n === 1 ? '1 pezzo' : n + ' pezzi'; },
@@ -228,7 +315,36 @@
       waMessage: function (name, url) {
         return 'Ciao! Mi interessa «' + name + '» (' + url + '). Mi dai qualche info in più?';
       },
-      loadError: 'Impossibile caricare il catalogo al momento. Riprova tra qualche secondo.'
+      loadError: 'Impossibile caricare il catalogo al momento. Riprova tra qualche secondo.',
+      custPreviewNote: 'Anteprima realizzata con il modello 3D. Il colore e la finitura reali possono variare leggermente.',
+      custNameLabel: 'Nome',
+      custNamePlaceholder: 'Es. Zoe',
+      custNameRequired: 'Scrivi un nome per continuare.',
+      custInvalidChars: function (chars) { return 'Non possiamo usare: ' + chars; },
+      custLongNamePrompt: 'Più di 10 lettere?',
+      custLongNameLink: 'Scrivici e vediamo insieme',
+      custLongNameWa: 'Ciao! Vorrei un’alzatina per torta con un nome di più di 10 lettere. Possiamo vederlo insieme?',
+      custFigureLegend: 'Figura',
+      custFigures: { unicornio: 'Unicorno', castillo: 'Castello', dragon: 'Drago', otra: 'Altra figura' },
+      custOtherFigureLabel: 'Quale figura vorresti?',
+      custOtherFigurePlaceholder: 'Es. dinosauro, stella, farfalla…',
+      custOtherFigureNote: 'Ti inviamo il progetto e il prezzo prima di iniziare.',
+      custColorLegend: 'Colore',
+      custColors: { rosa: 'Rosa', azul: 'Azzurro', verde: 'Verde', blanco: 'Bianco' },
+      custDateLabel: 'Per quando ti serve? (opzionale)',
+      custDateHint: 'Serve solo ad avvisarti se non arriviamo in tempo.',
+      custDatePast: 'Questa data è già passata.',
+      custDateTight: 'Tempi stretti: scrivici e ti diciamo se riusciamo ad arrivare.',
+      custDateNone: 'nessuna data',
+      custMoreViews: 'Altre viste',
+      custViewsNote: 'Immagini ambientate a partire dal modello 3D.',
+      custZoom: 'Ingrandisci l’immagine',
+      custClose: 'Chiudi',
+      custPrev: 'Precedente',
+      custNext: 'Successiva',
+      custWaMessage: function (nombre, figura, color, fecha, precio, url) {
+        return 'Ciao! Vorrei un’alzatina per torta con il nome ' + nombre + ', figura ' + figura + ', colore ' + color + '. Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. Mi confermi il progetto? ' + url;
+      }
     }
   };
 
@@ -737,6 +853,477 @@
     }
   }
 
+  var customizerDataCache = null;
+  var customizerDataPromise = null;
+  var customizerPreloaded = false;
+
+  var CUST_FIGURES = ['unicornio', 'castillo', 'dragon', 'otra'];
+  var CUST_VALID_PREVIEW_FIGURES = ['unicornio', 'castillo', 'dragon'];
+  var CUST_COLORS = [
+    { id: 'rosa', hex: '#eeb0bb' },
+    { id: 'azul', hex: '#a5c8e4' },
+    { id: 'verde', hex: '#b0d9bb' },
+    { id: 'blanco', hex: '#f7f5f2' }
+  ];
+
+  function loadCustomizerData() {
+    if (customizerDataCache) return Promise.resolve(customizerDataCache);
+    if (customizerDataPromise) return customizerDataPromise;
+    var dataPath = (MEDIA.personalizador && MEDIA.personalizador.datos) || 'assets/personalizador/nombre-posicion.json';
+    customizerDataPromise = fetch(assetUrl(dataPath))
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        customizerDataCache = json;
+        return json;
+      });
+    return customizerDataPromise;
+  }
+
+  function getCustomizerImage(color, figure) {
+    var key = color + '-' + figure;
+    var map = MEDIA.personalizador && MEDIA.personalizador.imagenes;
+    var rel = (map && map[key]) || ('assets/personalizador/soporte-' + color + '-' + figure + '.webp');
+    return assetUrl(rel);
+  }
+
+  function scheduleCustomizerPreload(excludeKey) {
+    if (customizerPreloaded) return;
+    customizerPreloaded = true;
+    var run = function () {
+      CUST_COLORS.forEach(function (c) {
+        CUST_VALID_PREVIEW_FIGURES.forEach(function (f) {
+          var k = c.id + '-' + f;
+          if (k === excludeKey) return;
+          var img = new Image();
+          img.decoding = 'async';
+          img.src = getCustomizerImage(c.id, f);
+        });
+      });
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(run, { timeout: 2500 });
+    } else {
+      window.setTimeout(run, 1500);
+    }
+  }
+
+  function countWorkingDaysFromTomorrow(dateStr) {
+    if (!dateStr) return null;
+    var parts = dateStr.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    var target = new Date(parts[0], parts[1] - 1, parts[2]);
+    var now = new Date();
+    var cur = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    cur.setDate(cur.getDate() + 1);
+    if (target < cur) return 0;
+    var count = 0;
+    while (cur <= target) {
+      var day = cur.getDay();
+      if (day !== 0 && day !== 6) count += 1;
+      cur.setDate(cur.getDate() + 1);
+    }
+    return count;
+  }
+
+  function todayIso() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  // Visor de imagen ampliada: <dialog> nativo por encima de la ficha
+  function openImageViewer(images, start, label) {
+    var index = start;
+    var many = images.length > 1;
+    var dlg = document.createElement('dialog');
+    dlg.className = 'img-viewer';
+    dlg.setAttribute('aria-label', label);
+    dlg.innerHTML =
+      '<img class="img-viewer__img" alt="">' +
+      '<button class="img-viewer__btn img-viewer__close" type="button" aria-label="' + escapeHtml(t.custClose) + '">×</button>' +
+      (many
+        ? '<button class="img-viewer__btn img-viewer__prev" type="button" aria-label="' + escapeHtml(t.custPrev) + '">‹</button>' +
+          '<button class="img-viewer__btn img-viewer__next" type="button" aria-label="' + escapeHtml(t.custNext) + '">›</button>'
+        : '');
+    var img = dlg.querySelector('img');
+    function show(i) {
+      index = (i + images.length) % images.length;
+      img.src = images[index];
+      img.alt = label + ' — ' + (index + 1) + '/' + images.length;
+    }
+    dlg.querySelector('.img-viewer__close').addEventListener('click', function () { dlg.close(); });
+    if (many) {
+      dlg.querySelector('.img-viewer__prev').addEventListener('click', function () { show(index - 1); });
+      dlg.querySelector('.img-viewer__next').addEventListener('click', function () { show(index + 1); });
+    }
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    // Sin propagar: Escape y Tab no deben llegar a la ficha que queda debajo
+    dlg.addEventListener('keydown', function (e) {
+      e.stopPropagation();
+      if (many && e.key === 'ArrowLeft') show(index - 1);
+      if (many && e.key === 'ArrowRight') show(index + 1);
+    });
+    dlg.addEventListener('close', function () { dlg.remove(); });
+    document.body.appendChild(dlg);
+    show(start);
+    dlg.showModal();
+  }
+
+  function formatDisplayDate(dateStr) {
+    if (!dateStr) return t.custDateNone;
+    var parts = dateStr.split('-');
+    if (parts.length !== 3) return dateStr;
+    return parts[2] + '/' + parts[1] + '/' + parts[0];
+  }
+
+  function updateCustomizerUrl(nombre, figura, color) {
+    if (!window.history || !window.history.replaceState) return;
+    var params = new URLSearchParams(window.location.search);
+    if (nombre) params.set('nombre', nombre);
+    else params.delete('nombre');
+    params.set('figura', figura);
+    params.set('color', color);
+    var qs = params.toString();
+    var next = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+    window.history.replaceState(null, '', next);
+  }
+
+  function clearCustomizerUrlParams() {
+    if (!window.history || !window.history.replaceState) return;
+    var params = new URLSearchParams(window.location.search);
+    if (!params.has('nombre') && !params.has('figura') && !params.has('color')) return;
+    params.delete('nombre');
+    params.delete('figura');
+    params.delete('color');
+    var qs = params.toString();
+    var next = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+    window.history.replaceState(null, '', next);
+  }
+
+  function mountSvgSafely(container, svgMarkup) {
+    while (container.firstChild) container.removeChild(container.firstChild);
+    if (!svgMarkup) return;
+    var parsed = new DOMParser().parseFromString(svgMarkup, 'image/svg+xml');
+    var svgNode = parsed.documentElement;
+    if (svgNode && svgNode.nodeName.toLowerCase() === 'svg') {
+      container.appendChild(document.importNode(svgNode, true));
+    }
+  }
+
+  function openCakeStandCustomizer(prod) {
+    var name = tr(prod.nombre);
+    var desc = tr(prod.descripcion);
+    var basePrice = formatBasePrice(prod.precio);
+    var waNumber = (window.NIDOZ_CONFIG && window.NIDOZ_CONFIG.WHATSAPP_NUMBER) || '34600000000';
+    var longNameWaHref = 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(t.custLongNameWa);
+
+    // Leer y validar parámetros de la URL (?nombre=...&figura=...&color=...)
+    var urlParams = new URLSearchParams(window.location.search);
+    var rawColor = (urlParams.get('color') || '').toLowerCase();
+    var initColor = CUST_COLORS.some(function (c) { return c.id === rawColor; }) ? rawColor : 'rosa';
+
+    var rawFigure = (urlParams.get('figura') || '').toLowerCase();
+    var initFigure = CUST_FIGURES.indexOf(rawFigure) !== -1 ? rawFigure : 'unicornio';
+
+    var initName = urlParams.has('nombre') ? String(urlParams.get('nombre') || '').slice(0, 10) : 'Zoe';
+
+    var cState = {
+      nombre: initName,
+      figura: initFigure,
+      lastPreviewFigure: CUST_VALID_PREVIEW_FIGURES.indexOf(initFigure) !== -1 ? initFigure : 'unicornio',
+      otraFigura: '',
+      color: initColor,
+      fecha: ''
+    };
+
+    var figureRadiosHtml = CUST_FIGURES.map(function (f) {
+      return (
+        '<label class="cust-radio">' +
+          '<input type="radio" name="cust-figura" value="' + escapeHtml(f) + '"' + (cState.figura === f ? ' checked' : '') + '>' +
+          '<span>' + escapeHtml(t.custFigures[f]) + '</span>' +
+        '</label>'
+      );
+    }).join('');
+
+    var colorRadiosHtml = CUST_COLORS.map(function (c) {
+      return (
+        '<label class="cust-radio cust-radio--color">' +
+          '<input type="radio" name="cust-color" value="' + escapeHtml(c.id) + '"' + (cState.color === c.id ? ' checked' : '') + '>' +
+          '<span class="cust-swatch" style="background-color:' + escapeHtml(c.hex) + ';" aria-hidden="true"></span>' +
+          '<span>' + escapeHtml(t.custColors[c.id]) + '</span>' +
+        '</label>'
+      );
+    }).join('');
+
+    var moreViews = getProductImages(prod);
+    var moreViewsHtml = moreViews.length
+      ? '<div class="cust-views">' +
+          '<p class="cust-views__title">' + escapeHtml(t.custMoreViews) + '</p>' +
+          '<div class="cust-views__grid">' +
+            moreViews.map(function (src, idx) {
+              return '<button class="cust-views__btn" type="button" data-view="' + idx + '" aria-label="' + escapeHtml(t.custZoom + ' ' + (idx + 1)) + '">' +
+                '<img src="' + escapeHtml(src) + '" alt="" width="400" height="500" loading="lazy"></button>';
+            }).join('') +
+          '</div>' +
+          '<p class="cust-hint cust-views__note">' + escapeHtml(t.custViewsNote) + '</p>' +
+        '</div>'
+      : '';
+
+    prodBodyEl.innerHTML =
+      '<div class="customizer">' +
+        '<div class="customizer__preview-col">' +
+          '<div class="customizer__stage">' +
+            '<img class="customizer__img" id="cust-img" src="' + escapeHtml(getCustomizerImage(cState.color, cState.lastPreviewFigure)) + '" alt="" width="1000" height="1250">' +
+            '<div class="customizer__svg" id="cust-svg-layer"></div>' +
+          '</div>' +
+          '<p class="customizer__disclaimer">' + escapeHtml(t.custPreviewNote) + '</p>' +
+        '</div>' +
+        '<form class="customizer__form" id="cust-form" novalidate>' +
+          '<div class="customizer__head">' +
+            '<h2 class="product-detail__title" id="prod-modal-title">' + escapeHtml(name) + '</h2>' +
+            '<p class="product-detail__price" id="cust-price"></p>' +
+            '<p class="product-detail__desc">' + escapeHtml(desc) + '</p>' +
+          '</div>' +
+          '<div class="cust-field">' +
+            '<div class="cust-field__top">' +
+              '<label class="cust-label" for="cust-name">' + escapeHtml(t.custNameLabel) + ' <span aria-hidden="true">*</span></label>' +
+              '<span class="cust-counter" id="cust-counter">0/10</span>' +
+            '</div>' +
+            '<input class="cust-input" type="text" id="cust-name" maxlength="10" required autocomplete="off" placeholder="' + escapeHtml(t.custNamePlaceholder) + '" aria-describedby="cust-name-error cust-long-name">' +
+            '<p class="cust-error" id="cust-name-error" aria-live="polite"></p>' +
+            '<p class="cust-hint" id="cust-long-name">' + escapeHtml(t.custLongNamePrompt) + ' <a href="' + escapeHtml(longNameWaHref) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t.custLongNameLink) + '</a></p>' +
+          '</div>' +
+          '<fieldset class="cust-fieldset">' +
+            '<legend class="cust-label">' + escapeHtml(t.custFigureLegend) + '</legend>' +
+            '<div class="cust-options">' + figureRadiosHtml + '</div>' +
+            '<div class="cust-other-wrap" id="cust-other-wrap" hidden>' +
+              '<label class="cust-label cust-label--sub" for="cust-other-figure">' + escapeHtml(t.custOtherFigureLabel) + '</label>' +
+              '<input class="cust-input" type="text" id="cust-other-figure" maxlength="60" autocomplete="off" placeholder="' + escapeHtml(t.custOtherFigurePlaceholder) + '">' +
+              '<p class="cust-note" id="cust-other-note">' + escapeHtml(t.custOtherFigureNote) + '</p>' +
+            '</div>' +
+          '</fieldset>' +
+          '<fieldset class="cust-fieldset">' +
+            '<legend class="cust-label">' + escapeHtml(t.custColorLegend) + '</legend>' +
+            '<div class="cust-options">' + colorRadiosHtml + '</div>' +
+          '</fieldset>' +
+          '<div class="cust-field">' +
+            '<label class="cust-label" for="cust-date">' + escapeHtml(t.custDateLabel) + '</label>' +
+            '<input class="cust-input cust-input--date" type="date" id="cust-date" aria-describedby="cust-date-hint">' +
+            '<p class="cust-hint" id="cust-date-hint">' + escapeHtml(t.readyInDays(prod.plazo_dias || 5) + '. ' + t.custDateHint) + '</p>' +
+            '<p class="cust-warning" id="cust-date-warning" aria-live="polite"></p>' +
+          '</div>' +
+          '<div class="product-detail__actions">' +
+            '<a class="btn btn--primary" id="cust-wa-btn" href="#" target="_blank" rel="noopener noreferrer">' +
+              ICON_WHATSAPP +
+              '<span>' + escapeHtml(t.orderWhatsApp) + '</span>' +
+            '</a>' +
+            '<button class="btn btn--secondary" type="button" id="btn-share-product">' +
+              ICON_SHARE +
+              '<span id="share-btn-label">' + escapeHtml(t.share) + '</span>' +
+            '</button>' +
+          '</div>' +
+          moreViewsHtml +
+        '</form>' +
+      '</div>';
+
+    var imgEl = document.getElementById('cust-img');
+    var svgLayerEl = document.getElementById('cust-svg-layer');
+    var nameInput = document.getElementById('cust-name');
+    var counterEl = document.getElementById('cust-counter');
+    var nameErrorEl = document.getElementById('cust-name-error');
+    var otherWrapEl = document.getElementById('cust-other-wrap');
+    var otherInputEl = document.getElementById('cust-other-figure');
+    var dateInputEl = document.getElementById('cust-date');
+    var dateWarningEl = document.getElementById('cust-date-warning');
+    var priceEl = document.getElementById('cust-price');
+    var waBtn = document.getElementById('cust-wa-btn');
+    var formEl = document.getElementById('cust-form');
+
+    // Insertar valor inicial del usuario de forma segura (nunca innerHTML)
+    nameInput.value = cState.nombre;
+
+    var customizerDatos = null;
+
+    function getCurrentPriceLabel() {
+      if (!basePrice) return t.priceOnRequest;
+      return cState.figura === 'otra' ? t.priceFrom(basePrice) : basePrice;
+    }
+
+    function updateCustomizerUI() {
+      var raw = nameInput.value;
+      cState.nombre = raw;
+      counterEl.textContent = raw.length + '/10';
+
+      // Imagen y alt
+      var previewSrc = getCustomizerImage(cState.color, cState.lastPreviewFigure);
+      if (imgEl.getAttribute('src') !== previewSrc) {
+        imgEl.setAttribute('src', previewSrc);
+      }
+      imgEl.alt = name + ' — ' + t.custColors[cState.color] + ', ' + t.custFigures[cState.lastPreviewFigure];
+
+      // Otra figura
+      var isOther = cState.figura === 'otra';
+      otherWrapEl.hidden = !isOther;
+
+      // Precio
+      var priceLabel = getCurrentPriceLabel();
+      priceEl.textContent = priceLabel;
+
+      // SVG y validación de caracteres con capaNombre
+      var limpioName = '';
+      if (customizerDatos && typeof window.capaNombre === 'function') {
+        var result = window.capaNombre(customizerDatos, raw, cState.color);
+        limpioName = result.limpio;
+        mountSvgSafely(svgLayerEl, result.svg);
+
+        var normalizedUpper = raw.normalize('NFC').toLocaleUpperCase('es').trim();
+        var unsupported = [];
+        Array.from(normalizedUpper).forEach(function (ch) {
+          if (ch !== ' ' && !customizerDatos.letras.glifos[ch] && unsupported.indexOf(ch) === -1) {
+            unsupported.push(ch);
+          }
+        });
+
+        if (unsupported.length > 0 && result.limpio !== normalizedUpper) {
+          nameErrorEl.textContent = t.custInvalidChars(unsupported.join(' '));
+        } else {
+          nameErrorEl.textContent = '';
+        }
+      } else {
+        limpioName = raw.trim().toLocaleUpperCase('es');
+      }
+
+      // Fecha cumpleaños (días laborables lunes a viernes desde mañana)
+      var workingDays = countWorkingDaysFromTomorrow(cState.fecha);
+      var requiredDays = (prod.plazo_dias || 5) + 2;
+      if (cState.fecha && cState.fecha < todayIso()) {
+        dateWarningEl.textContent = t.custDatePast;
+      } else if (workingDays !== null && workingDays < requiredDays) {
+        dateWarningEl.textContent = t.custDateTight;
+      } else {
+        dateWarningEl.textContent = '';
+      }
+
+      // Actualizar URL compartible
+      updateCustomizerUrl(raw.trim(), cState.figura, cState.color);
+
+      // Enlace WhatsApp
+      var figuraText = isOther
+        ? (cState.otraFigura.trim() ? t.custFigures.otra + ' (' + cState.otraFigura.trim() + ')' : t.custFigures.otra)
+        : t.custFigures[cState.figura];
+      var colorText = t.custColors[cState.color];
+      var fechaText = formatDisplayDate(cState.fecha);
+      var nombreParaMsg = limpioName || raw.trim() || '…';
+      var msg = t.custWaMessage(nombreParaMsg, figuraText, colorText, fechaText, priceLabel, window.location.href);
+      waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg));
+    }
+
+    formEl.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    dateInputEl.min = todayIso();
+
+    formEl.querySelectorAll('[data-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openImageViewer(moreViews, Number(btn.getAttribute('data-view')), name);
+      });
+    });
+
+    nameInput.addEventListener('input', updateCustomizerUI);
+    otherInputEl.addEventListener('input', function () {
+      cState.otraFigura = otherInputEl.value;
+      updateCustomizerUI();
+    });
+    dateInputEl.addEventListener('change', function () {
+      cState.fecha = dateInputEl.value;
+      updateCustomizerUI();
+    });
+
+    formEl.querySelectorAll('input[name="cust-figura"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        cState.figura = radio.value;
+        if (CUST_VALID_PREVIEW_FIGURES.indexOf(radio.value) !== -1) {
+          cState.lastPreviewFigure = radio.value;
+        }
+        updateCustomizerUI();
+        if (radio.value === 'otra') {
+          otherInputEl.focus();
+        }
+      });
+    });
+
+    formEl.querySelectorAll('input[name="cust-color"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        cState.color = radio.value;
+        updateCustomizerUI();
+      });
+    });
+
+    waBtn.addEventListener('click', function (e) {
+      var usable = customizerDatos && typeof window.capaNombre === 'function'
+        ? window.capaNombre(customizerDatos, nameInput.value, cState.color).limpio
+        : nameInput.value.trim();
+      if (!usable) {
+        e.preventDefault();
+        nameErrorEl.textContent = t.custNameRequired;
+        nameInput.focus();
+      }
+    });
+
+    // Compartir
+    var shareBtn = document.getElementById('btn-share-product');
+    var shareLabel = document.getElementById('share-btn-label');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        var urlToShare = window.location.href;
+        if (navigator.share) {
+          navigator.share({
+            title: name + ' — Nido’z 3D',
+            text: tr(prod.descripcion_corta),
+            url: urlToShare
+          }).catch(function () {});
+          return;
+        }
+        var showCopied = function () {
+          if (!shareLabel) return;
+          shareLabel.textContent = t.linkCopied;
+          window.setTimeout(function () {
+            shareLabel.textContent = t.share;
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlToShare).then(showCopied).catch(showCopied);
+        } else {
+          var tmp = document.createElement('input');
+          tmp.value = urlToShare;
+          document.body.appendChild(tmp);
+          tmp.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(tmp);
+          showCopied();
+        }
+      });
+    }
+
+    prodDialog.classList.add('modal-dialog--customizer');
+    prodBackdrop.hidden = false;
+    prodBodyEl.scrollTop = 0;
+    document.body.classList.add('modal-open');
+    updateCustomizerUI();
+    prodDialog.focus();
+
+    loadCustomizerData().then(function (datos) {
+      customizerDatos = datos;
+      updateCustomizerUI();
+      scheduleCustomizerPreload(cState.color + '-' + cState.lastPreviewFigure);
+    }).catch(function () {});
+
+    return true;
+  }
+
   function openProductModal(catId, prodId) {
     var prod = catalog.productos.find(function (p) {
       return p.id === prodId && (!catId || p.categoria === catId);
@@ -745,6 +1332,12 @@
 
     state.productId = prod.id;
     state.slideIndex = 0;
+
+    if (prod.id === 'soporte-tarta-nombre') {
+      return openCakeStandCustomizer(prod);
+    }
+
+    prodDialog.classList.remove('modal-dialog--customizer');
 
     var name = tr(prod.nombre);
     var desc = tr(prod.descripcion);
@@ -899,7 +1492,9 @@
   function closeProductModal() {
     if (prodBackdrop.hidden) return;
     prodBackdrop.hidden = true;
+    prodDialog.classList.remove('modal-dialog--customizer');
     state.productId = null;
+    clearCustomizerUrlParams();
     document.body.classList.remove('modal-open');
     if (lastProductTrigger && document.body.contains(lastProductTrigger)) {
       lastProductTrigger.focus();

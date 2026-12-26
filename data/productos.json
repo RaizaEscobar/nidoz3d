@@ -92,17 +92,17 @@
         "it": "Un’alzatina con il suo nome e una figura del tema che scegli tu. L’alzatina si conserva e a ogni compleanno cambi solo la figura. La torta va sempre appoggiata su una base adatta agli alimenti, mai direttamente sul pezzo. Le figure sono decorative, non sono giocattoli."
       },
       "imagenes": [
-        "assets/placeholders/neutral-clay-4x5.svg",
-        "assets/placeholders/neutral-linen-4x5.svg"
+        "assets/fotos/Stand/cumple-zoe.webp",
+        "assets/fotos/Stand/cumple-figuras.webp",
+        "assets/fotos/Stand/unicornio-detalle.webp"
       ],
-      "precio": 35,
+      "precio": 45,
       "medidas": null,
       "colores": [
-        "crema",
-        "blanco",
         "rosa-palo",
         "azul-niebla",
-        "salvia"
+        "salvia",
+        "blanco"
       ],
       "personalizable": true,
       "compatible": [],

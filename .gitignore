@@ -5,3 +5,6 @@ desktop.ini
 .idea/
 .netlify
 
+
+# Originales de Gemini (pesan mucho; la web usa las versiones .webp)
+assets/fotos/**/*.jpeg
