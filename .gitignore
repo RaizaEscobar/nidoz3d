@@ -8,3 +8,6 @@ desktop.ini
 
 # Originales de Gemini (pesan mucho; la web usa las versiones .webp)
 assets/fotos/**/*.jpeg
+
+# Archivos para imprimir (no se suben a la web)
+/Imprimir/
