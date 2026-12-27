@@ -993,10 +993,8 @@
   function clearCustomizerUrlParams() {
     if (!window.history || !window.history.replaceState) return;
     var params = new URLSearchParams(window.location.search);
-    if (!params.has('nombre') && !params.has('figura') && !params.has('color')) return;
-    params.delete('nombre');
-    params.delete('figura');
-    params.delete('color');
+    if (!params.has('nombre') && !params.has('figura') && !params.has('color') && !params.has('letra')) return;
+    ['nombre', 'figura', 'color', 'letra', 'tam', 'nube'].forEach(function (k) { params.delete(k); });
     var qs = params.toString();
     var next = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
     window.history.replaceState(null, '', next);
@@ -1324,6 +1322,227 @@
     return true;
   }
 
+  // ---- Nube con nombre: simulador exacto (misma geometría que el archivo de impresión) ----
+  var nubeLib = null, nubeVista = null, nube3d = null;
+  var NUBE_GROSOR = { 150: 10, 200: 12, 250: 14 };
+  function cierraNubeVista() { if (nubeVista) { try { nubeVista.destruye(); } catch (e) {} nubeVista = null; } }
+  function loadScriptOnce(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    });
+  }
+  function loadNubeLib() {
+    if (nubeLib) return nubeLib;
+    var base = assetUrl('assets/nube/');
+    nubeLib = Promise.all([loadScriptOnce(base + 'catalogo-nube.js'), loadScriptOnce(base + 'opentype.min.js'), loadScriptOnce(base + 'nube-geo.js')])
+      .then(function () { return import(new URL(base + 'manifold.js', document.baseURI).href); })
+      .then(function (m) { return m.default(); })
+      .then(function (M) {
+        M.setup();
+        var css = window.NUBE.fuentes.map(function (f) { return '@font-face{font-family:"nube-' + f + '";src:url(' + base + 'fonts/' + f + '.ttf);font-display:swap}'; }).join('');
+        var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+        return { M: M, base: base, fonts: {} };
+      });
+    nubeLib.catch(function () { nubeLib = null; });
+    return nubeLib;
+  }
+  function nubeFont(lib, id) {
+    if (lib.fonts[id]) return Promise.resolve(lib.fonts[id]);
+    return fetch(lib.base + 'fonts/' + id + '.ttf').then(function (r) { return r.arrayBuffer(); }).then(function (b) { lib.fonts[id] = window.opentype.parse(b); return lib.fonts[id]; });
+  }
+
+  function openNubeCustomizer(prod) {
+    cierraNubeVista();
+    var name = tr(prod.nombre);
+    var desc = tr(prod.descripcion);
+    var waNumber = (window.NIDOZ_CONFIG && window.NIDOZ_CONFIG.WHATSAPP_NUMBER) || '34600000000';
+    var urlParams = new URLSearchParams(window.location.search);
+    var precios = prod.precios || {};
+    var nState = {
+      nombre: urlParams.has('nombre') ? String(urlParams.get('nombre') || '').slice(0, 10) : 'Martina',
+      fuente: urlParams.get('letra') || 'pacifico',
+      tam: Number(urlParams.get('tam')) || 200,
+      marco: urlParams.get('nube') || 'madera',
+      color: urlParams.get('color') || 'beige',
+      fecha: ''
+    };
+
+    prodBodyEl.innerHTML =
+      '<div class="customizer">' +
+        '<div class="customizer__preview-col">' +
+          '<div class="customizer__stage nube-stage" id="nube-stage"><p class="nube-wait">…</p></div><p class="nube-medida" id="nube-medida"></p>' +
+          '<p class="customizer__disclaimer" id="nube-note"></p>' +
+        '</div>' +
+        '<form class="customizer__form" id="cust-form" novalidate>' +
+          '<div class="customizer__head">' +
+            '<h2 class="product-detail__title" id="prod-modal-title">' + escapeHtml(name) + '</h2>' +
+            '<p class="product-detail__price" id="cust-price"></p>' +
+            '<p class="product-detail__desc">' + escapeHtml(desc) + '</p>' +
+          '</div>' +
+          '<div class="cust-field">' +
+            '<div class="cust-field__top">' +
+              '<label class="cust-label" for="cust-name">' + escapeHtml(t.custNameLabel) + ' <span aria-hidden="true">*</span></label>' +
+              '<span class="cust-counter" id="cust-counter">0/10</span>' +
+            '</div>' +
+            '<input class="cust-input" type="text" id="cust-name" maxlength="10" required autocomplete="off" placeholder="' + escapeHtml(t.custNamePlaceholder) + '" aria-describedby="cust-name-error">' +
+            '<p class="cust-error" id="cust-name-error" aria-live="polite"></p>' +
+          '</div>' +
+          '<fieldset class="cust-fieldset"><legend class="cust-label" id="nube-l-fuente"></legend><div class="cust-options nube-fuentes" id="nube-fuentes"></div></fieldset>' +
+          '<fieldset class="cust-fieldset"><legend class="cust-label" id="nube-l-tam"></legend><div class="cust-options" id="nube-tams"></div></fieldset>' +
+          '<fieldset class="cust-fieldset"><legend class="cust-label"><span id="nube-l-marco"></span>: <span class="nube-cname" id="nube-n-marco"></span></legend><div class="nube-sw" id="nube-marco"></div></fieldset>' +
+          '<fieldset class="cust-fieldset"><legend class="cust-label"><span id="nube-l-color"></span>: <span class="nube-cname" id="nube-n-color"></span></legend><div class="nube-sw" id="nube-color"></div></fieldset>' +
+          '<div class="cust-field">' +
+            '<label class="cust-label" for="cust-date">' + escapeHtml(t.custDateLabel) + '</label>' +
+            '<input class="cust-input cust-input--date" type="date" id="cust-date" aria-describedby="cust-date-hint">' +
+            '<p class="cust-hint" id="cust-date-hint">' + escapeHtml(t.readyInDays(prod.plazo_dias || 5) + '. ' + t.custDateHint) + '</p>' +
+            '<p class="cust-warning" id="cust-date-warning" aria-live="polite"></p>' +
+          '</div>' +
+          '<div class="product-detail__actions">' +
+            '<a class="btn btn--primary" id="cust-wa-btn" href="#" target="_blank" rel="noopener noreferrer">' + ICON_WHATSAPP + '<span>' + escapeHtml(t.orderWhatsApp) + '</span></a>' +
+            '<button class="btn btn--secondary" type="button" id="btn-share-product">' + ICON_SHARE + '<span id="share-btn-label">' + escapeHtml(t.share) + '</span></button>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+
+    var $ = function (id) { return document.getElementById(id); };
+    var nameInput = $('cust-name'), stage = $('nube-stage'), waBtn = $('cust-wa-btn');
+    nameInput.value = nState.nombre;
+    var lib = null, NT = null, tmr = 0, ultimo = null, seq = 0;
+
+    function cInfo(id) { return window.NUBE.colores.filter(function (c) { return c.id === id; })[0] || window.NUBE.colores[0]; }
+    function cName(id) { var c = cInfo(id); return c[LANG] || c.es; }
+    function priceLabel() { var p = precios[String(nState.tam)]; return p ? formatBasePrice(p) : t.priceOnRequest; }
+
+    function pintaOpciones() {
+      var N = window.NUBE, vis = escapeHtml(nState.nombre.trim() || 'Nombre');
+      $('nube-fuentes').innerHTML = N.fuentes.map(function (f, i) {
+        return '<label class="cust-radio nube-fu"><input type="radio" name="nube-fuente" value="' + f + '"' + (f === nState.fuente ? ' checked' : '') + '><span style="font-family:\'nube-' + f + '\'" aria-label="' + escapeHtml(NT.fuente + ' ' + (i + 1)) + '">' + vis + '</span></label>';
+      }).join('');
+      $('nube-tams').innerHTML = N.tamanos.map(function (w) {
+        return '<label class="cust-radio"><input type="radio" name="nube-tam" value="' + w + '"' + (w === nState.tam ? ' checked' : '') + '><span>' + (w / 10) + ' cm</span></label>';
+      }).join('');
+      ['marco', 'color'].forEach(function (k) {
+        $('nube-' + k).innerHTML = N.colores.map(function (c) {
+          return '<label class="nube-dot" title="' + escapeHtml(c[LANG] || c.es) + '"><input type="radio" name="nube-' + k + '" value="' + c.id + '"' + (c.id === nState[k] ? ' checked' : '') + ' aria-label="' + escapeHtml(c[LANG] || c.es) + '"><span style="background:' + c.hex + '"></span></label>';
+        }).join('');
+      });
+    }
+
+    function escena(r) {
+      // pared, balda y la nube de pie encima, a escala real respecto a la balda
+      var b = r.marco.bounds(), w = b.max[0] - b.min[0], h = b.max[1] - b.min[1];
+      var W = 400, H = 500, esc = 300 / 250, cx = W / 2, by = 360;
+      var X = function (x) { return (cx + x * esc).toFixed(1); }, Y = function (y) { return (by - (y - b.min[1]) * esc).toFixed(1); };
+      var d = function (cs) { return cs.toPolygons().map(function (c) { return 'M' + c.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join('L') + 'Z'; }).join(''); };
+      var cm = cInfo(nState.marco).hex, cn = cInfo(nState.color).hex;
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(name + ' — ' + nState.nombre) + '">' +
+        '<defs><linearGradient id="nw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6dc"/><stop offset="1" stop-color="#e4d8cb"/></linearGradient>' +
+        '<filter id="ns" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="5" dy="4" stdDeviation="4" flood-color="#5a4636" flood-opacity=".28"/></filter></defs>' +
+        '<rect width="' + W + '" height="' + H + '" fill="url(#nw)"/>' +
+        '<rect x="0" y="' + by + '" width="' + W + '" height="16" fill="#c9a983"/><rect x="0" y="' + (by + 16) + '" width="' + W + '" height="6" fill="#a98763"/>' +
+        '<rect x="0" y="' + (by + 22) + '" width="' + W + '" height="' + (H - by - 22) + '" fill="#d9ccbd"/>' +
+        '<g filter="url(#ns)"><path fill-rule="evenodd" fill="' + cm + '" d="' + d(r.marco) + '"/><path fill-rule="evenodd" fill="' + cn + '" d="' + d(r.nombre) + '"/></g>' +
+        '<text x="' + (W - 12) + '" y="' + (H - 14) + '" text-anchor="end" font-size="13" fill="#7a6a5c" font-family="system-ui,sans-serif">' + escapeHtml(NT.medida((w / 10).toFixed(1), (h / 10).toFixed(1))) + '</text>' +
+        '</svg>';
+    }
+
+    function dibuja() {
+      if (!lib) return;
+      var my = ++seq, nom = nState.nombre.trim();
+      if (!nom) { ultimo = null; return; }
+      nubeFont(lib, nState.fuente).then(function (font) {
+        if (my !== seq) return;
+        var falta = [];
+        Array.from(nom).forEach(function (ch) { if (ch !== ' ' && font.charToGlyph(ch).index === 0 && falta.indexOf(ch) === -1) falta.push(ch); });
+        $('cust-name-error').textContent = falta.length ? NT.falta(falta.join(' ')) : '';
+        try {
+          ultimo = window.NubeGeo.build(lib.M, font, { nombre: nom, ancho: nState.tam });
+          var ib = ultimo.info; $('nube-medida').textContent = NT.medida((ib.ancho / 10).toFixed(1), (ib.alto / 10).toFixed(1));
+          if (nubeVista) nubeVista.actualiza(ultimo, cInfo(nState.marco).hex, cInfo(nState.color).hex, NUBE_GROSOR[nState.tam] || 12);
+          else mountSvgSafely(stage, escena(ultimo));
+        } catch (e) { }
+      });
+    }
+
+    function actualiza() {
+      nState.nombre = nameInput.value;
+      $('cust-counter').textContent = nState.nombre.length + '/10';
+      $('cust-price').textContent = priceLabel();
+      if (NT) {
+        $('nube-n-marco').textContent = cName(nState.marco);
+        $('nube-n-color').textContent = cName(nState.color);
+        var vis = nState.nombre.trim() || 'Nombre';
+        document.querySelectorAll('#nube-fuentes .nube-fu span').forEach(function (sp) { sp.textContent = vis; });
+      }
+      // fecha
+      var wd = countWorkingDaysFromTomorrow(nState.fecha), req = (prod.plazo_dias || 5) + 2, warn = $('cust-date-warning');
+      warn.textContent = nState.fecha && nState.fecha < todayIso() ? t.custDatePast : (wd !== null && wd < req ? t.custDateTight : '');
+      // URL compartible
+      if (window.history && window.history.replaceState) {
+        var ps = new URLSearchParams(window.location.search), nom = nState.nombre.trim();
+        if (nom) ps.set('nombre', nom); else ps.delete('nombre');
+        ps.set('letra', nState.fuente); ps.set('tam', nState.tam); ps.set('nube', nState.marco); ps.set('color', nState.color);
+        window.history.replaceState(null, '', window.location.pathname + '?' + ps.toString() + window.location.hash);
+      }
+      if (NT) {
+        var n = window.NUBE.fuentes.indexOf(nState.fuente) + 1;
+        var msg = NT.wa(nState.nombre.trim() || '…', String(n), (nState.tam / 10) + ' cm', cName(nState.marco), cName(nState.color), formatDisplayDate(nState.fecha), priceLabel(), window.location.href);
+        waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg));
+      }
+      clearTimeout(tmr); tmr = setTimeout(dibuja, 90);
+    }
+
+    $('cust-form').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('cust-form').addEventListener('change', function (e) {
+      var el = e.target;
+      if (el.name === 'nube-fuente') nState.fuente = el.value;
+      else if (el.name === 'nube-tam') nState.tam = Number(el.value);
+      else if (el.name === 'nube-marco') nState.marco = el.value;
+      else if (el.name === 'nube-color') nState.color = el.value;
+      else if (el.id === 'cust-date') nState.fecha = el.value;
+      actualiza();
+    });
+    nameInput.addEventListener('input', actualiza);
+    $('cust-date').min = todayIso();
+    waBtn.addEventListener('click', function (e) {
+      if (!nameInput.value.trim()) { e.preventDefault(); $('cust-name-error').textContent = t.custNameRequired; nameInput.focus(); }
+    });
+    var shareBtn = $('btn-share-product'), shareLabel = $('share-btn-label');
+    shareBtn.addEventListener('click', function () {
+      var u = window.location.href;
+      if (navigator.share) { navigator.share({ title: name + ' — Nido’z 3D', text: tr(prod.descripcion_corta), url: u }).catch(function () {}); return; }
+      var ok = function () { shareLabel.textContent = t.linkCopied; setTimeout(function () { shareLabel.textContent = t.share; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok).catch(ok); else ok();
+    });
+
+    prodDialog.classList.add('modal-dialog--customizer');
+    prodBackdrop.hidden = false;
+    prodBodyEl.scrollTop = 0;
+    document.body.classList.add('modal-open');
+    actualiza();
+    prodDialog.focus();
+
+    loadNubeLib().then(function (L) {
+      lib = L; var N = window.NUBE; NT = N.textos[LANG] || N.textos.es;
+      if (N.fuentes.indexOf(nState.fuente) === -1) nState.fuente = N.fuentes[0];
+      if (N.tamanos.indexOf(nState.tam) === -1) nState.tam = 200;
+      if (!N.colores.some(function (c) { return c.id === nState.marco; })) nState.marco = 'madera';
+      if (!N.colores.some(function (c) { return c.id === nState.color; })) nState.color = 'beige';
+      $('nube-l-fuente').textContent = NT.fuente; $('nube-l-tam').textContent = NT.tamano;
+      $('nube-l-marco').textContent = NT.marco; $('nube-l-color').textContent = NT.nombre;
+      $('nube-note').textContent = NT.exacta;
+      pintaOpciones();
+      var arranca = function () { actualiza(); };
+      (nube3d || (nube3d = import(new URL(L.base + 'nube-3d.js', document.baseURI).href))).then(function (m3) {
+        if (!document.body.contains(stage)) return;
+        while (stage.firstChild) stage.removeChild(stage.firstChild);
+        try { nubeVista = m3.crearVista(stage); } catch (e) { nubeVista = null; }
+        arranca();
+      }).catch(function () { nube3d = null; arranca(); });
+    }).catch(function () { stage.innerHTML = ''; });
+    return true;
+  }
+
   function openProductModal(catId, prodId) {
     var prod = catalog.productos.find(function (p) {
       return p.id === prodId && (!catId || p.categoria === catId);
@@ -1335,6 +1554,9 @@
 
     if (prod.id === 'soporte-tarta-nombre') {
       return openCakeStandCustomizer(prod);
+    }
+    if (prod.id === 'nube-nombre') {
+      return openNubeCustomizer(prod);
     }
 
     prodDialog.classList.remove('modal-dialog--customizer');
@@ -1491,6 +1713,7 @@
 
   function closeProductModal() {
     if (prodBackdrop.hidden) return;
+    cierraNubeVista();
     prodBackdrop.hidden = true;
     prodDialog.classList.remove('modal-dialog--customizer');
     state.productId = null;

@@ -114,6 +114,42 @@
       "ejemplo": false
     },
     {
+      "id": "nube-nombre",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Nube con nombre",
+        "ca": "Núvol amb nom",
+        "en": "Cloud with name",
+        "it": "Nuvola con nome"
+      },
+      "descripcion_corta": {
+        "es": "Una nube con su nombre en letra caligráfica, de pie o en la pared.",
+        "ca": "Un núvol amb el seu nom en lletra cal·ligràfica, dret o a la paret.",
+        "en": "A cloud with their name in script lettering, standing or on the wall.",
+        "it": "Una nuvola con il suo nome in corsivo, in piedi o alla parete."
+      },
+      "descripcion": {
+        "es": "El contorno de una nube con su nombre dentro, en letra caligráfica. Se sostiene sola en una balda o se pega a la pared con tiras adhesivas. Eliges la letra, el tamaño y los dos colores, y aquí ves exactamente cómo queda.",
+        "ca": "El contorn d’un núvol amb el seu nom a dins, en lletra cal·ligràfica. Se sosté sol en un prestatge o s’enganxa a la paret amb tires adhesives. Tries la lletra, la mida i els dos colors, i aquí veus exactament com queda.",
+        "en": "A cloud outline with their name inside in script lettering. It stands on its own on a shelf or goes on the wall with adhesive strips. You choose the lettering, size and both colors, and see exactly how it will look.",
+        "it": "Il contorno di una nuvola con il suo nome dentro, in corsivo. Sta in piedi da sola su una mensola o si attacca alla parete con strisce adesive. Scegli la scritta, la misura e i due colori, e vedi esattamente come viene."
+      },
+      "imagenes": [
+        "assets/fotos/Nube/nube-eleonora.webp",
+        "assets/fotos/Nube/nube-martina.webp"
+      ],
+      "precio": null,
+      "precios": {},
+      "medidas": null,
+      "colores": [],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 3,
+      "marcas": [],
+      "fecha_alta": "2026-12-27",
+      "ejemplo": false
+    },
+    {
       "id": "letra-decorada",
       "categoria": "letras",
       "nombre": {
