@@ -35,9 +35,17 @@ export function crearVista(contenedor) {
   // pared, balda
   var pared = new THREE.Mesh(new THREE.PlaneGeometry(2000, 1200), new THREE.MeshStandardMaterial({ color: srgb('#eee5db'), roughness: 1 }));
   pared.position.set(0, 300, -70); pared.receiveShadow = true; escena.add(pared);
-  var balda = new THREE.Mesh(new THREE.BoxGeometry(1600, 22, 1000), new THREE.MeshStandardMaterial({ color: srgb('#cfae86'), roughness: 0.8 }));
-  balda.position.set(0, -11, 430); balda.receiveShadow = true; balda.castShadow = true; escena.add(balda);
-
+  // balda flotante: tablero de 2,2 cm, 22 cm de fondo, con el canto delantero a la vista
+  var madera = new THREE.MeshStandardMaterial({ color: srgb('#d2b28b'), roughness: 0.75 });
+  var balda = new THREE.Mesh(new THREE.BoxGeometry(900, 22, 220), madera);
+  balda.position.set(0, -11, 40); balda.receiveShadow = true; escena.add(balda);
+  var canto = new THREE.Mesh(new THREE.BoxGeometry(900, 22, 2), new THREE.MeshStandardMaterial({ color: srgb('#c19f77'), roughness: 0.8 }));
+  canto.position.set(0, -11, 151); escena.add(canto);
+  // sombra suave de la balda sobre la pared (degradado, sin sombra dura)
+  var cv = document.createElement('canvas'); cv.width = 4; cv.height = 64; var cx = cv.getContext('2d'), gr = cx.createLinearGradient(0, 0, 0, 64);
+  gr.addColorStop(0, 'rgba(90,70,50,0.35)'); gr.addColorStop(1, 'rgba(90,70,50,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 4, 64);
+  var som = new THREE.Mesh(new THREE.PlaneGeometry(900, 90), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+  som.position.set(0, -67, -69.5); escena.add(som);
   escena.add(new THREE.HemisphereLight(0xfff6ec, 0xb89a7c, 1.25));
   var sol = new THREE.DirectionalLight(0xfff3e6, 2.3);
   sol.position.set(-260, 420, 360); sol.castShadow = true;
@@ -47,12 +55,12 @@ export function crearVista(contenedor) {
   var relleno = new THREE.DirectionalLight(0xf2f4ff, 0.6); relleno.position.set(320, 120, 260); escena.add(relleno);
 
   var camara = new THREE.PerspectiveCamera(30, W / H, 10, 5000);
-  camara.position.set(65, 210, 650);
+  camara.position.set(70, 120, 640);
   var controles = new OrbitControls(camara, renderer.domElement);
-  controles.target.set(0, 38, 10);
+  controles.target.set(0, 30, 20);
   controles.enablePan = false; controles.enableDamping = true; controles.dampingFactor = 0.08;
   controles.minAzimuthAngle = -0.5; controles.maxAzimuthAngle = 0.5;
-  controles.minPolarAngle = 1.0; controles.maxPolarAngle = 1.5;
+  controles.minPolarAngle = 1.15; controles.maxPolarAngle = 1.6;
   controles.minDistance = 360; controles.maxDistance = 760;
   controles.update();
 
