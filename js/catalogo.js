@@ -82,7 +82,7 @@
       custLongNameLink: 'Escríbenos y lo vemos',
       custLongNameWa: '¡Hola! Quiero un soporte de tarta con un nombre de más de 10 letras. ¿Lo vemos?',
       custFigureLegend: 'Figura',
-      custFigures: { unicornio: 'Unicornio', castillo: 'Castillo', dragon: 'Dragón', otra: 'Otra figura' },
+      custFigures: { unicornio: 'Unicornio', castillo: 'Castillo', dragon: 'Dragón', osito: 'Osito', leon: 'León', balon: 'Balón', otra: 'Otra figura' },
       custOtherFigureLabel: '¿Qué figura te gustaría?',
       custOtherFigurePlaceholder: 'Ej. dinosaurio, estrella, mariposa…',
       custOtherFigureNote: 'Te enviamos el diseño y el precio antes de empezar.',
@@ -163,7 +163,7 @@
       custLongNameLink: 'Escriu-nos i ho mirem',
       custLongNameWa: 'Hola! Vull un suport de pastís amb un nom de més de 10 lletres. Ho mirem?',
       custFigureLegend: 'Figura',
-      custFigures: { unicornio: 'Unicorn', castillo: 'Castell', dragon: 'Drac', otra: 'Una altra figura' },
+      custFigures: { unicornio: 'Unicorn', castillo: 'Castell', dragon: 'Drac', osito: 'Osset', leon: 'Lleó', balon: 'Pilota', otra: 'Una altra figura' },
       custOtherFigureLabel: 'Quina figura t’agradaria?',
       custOtherFigurePlaceholder: 'Ex. dinosaure, estrella, papallona…',
       custOtherFigureNote: 'T’enviem el disseny i el preu abans de començar.',
@@ -244,7 +244,7 @@
       custLongNameLink: 'Message us and we’ll work it out',
       custLongNameWa: 'Hi! I would like a cake stand with a name longer than 10 letters. Can we look at it?',
       custFigureLegend: 'Figure',
-      custFigures: { unicornio: 'Unicorn', castillo: 'Castle', dragon: 'Dragon', otra: 'Other figure' },
+      custFigures: { unicornio: 'Unicorn', castillo: 'Castle', dragon: 'Dragon', osito: 'Teddy bear', leon: 'Lion', balon: 'Football', otra: 'Other figure' },
       custOtherFigureLabel: 'Which figure would you like?',
       custOtherFigurePlaceholder: 'e.g. dinosaur, star, butterfly…',
       custOtherFigureNote: 'We’ll send you the design and price before getting started.',
@@ -325,7 +325,7 @@
       custLongNameLink: 'Scrivici e vediamo insieme',
       custLongNameWa: 'Ciao! Vorrei un’alzatina per torta con un nome di più di 10 lettere. Possiamo vederlo insieme?',
       custFigureLegend: 'Figura',
-      custFigures: { unicornio: 'Unicorno', castillo: 'Castello', dragon: 'Drago', otra: 'Altra figura' },
+      custFigures: { unicornio: 'Unicorno', castillo: 'Castello', dragon: 'Drago', osito: 'Orsetto', leon: 'Leone', balon: 'Pallone', otra: 'Altra figura' },
       custOtherFigureLabel: 'Quale figura vorresti?',
       custOtherFigurePlaceholder: 'Es. dinosauro, stella, farfalla…',
       custOtherFigureNote: 'Ti inviamo il progetto e il prezzo prima di iniziare.',
@@ -857,8 +857,8 @@
   var customizerDataPromise = null;
   var customizerPreloaded = false;
 
-  var CUST_FIGURES = ['unicornio', 'castillo', 'dragon', 'otra'];
-  var CUST_VALID_PREVIEW_FIGURES = ['unicornio', 'castillo', 'dragon'];
+  var CUST_FIGURES = ['unicornio', 'castillo', 'dragon', 'osito', 'leon', 'balon', 'otra'];
+  var CUST_VALID_PREVIEW_FIGURES = ['unicornio', 'castillo', 'dragon', 'osito', 'leon', 'balon'];
   var CUST_COLORS = [
     { id: 'rosa', hex: '#eeb0bb' },
     { id: 'azul', hex: '#a5c8e4' },
