@@ -15,3 +15,29 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Caché larga para librerías 3D y tipografías que no cambian (acelera carga en móvil)
+[[headers]]
+  for = "/assets/nube/manifold.wasm"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/nube/manifold.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/nube/opentype.min.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/nube/three/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/nube/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

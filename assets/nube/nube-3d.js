@@ -18,8 +18,9 @@ function geometria(cs, alto) {
 
 export function crearVista(contenedor) {
   var W = contenedor.clientWidth || 300, H = contenedor.clientHeight || 375;
+  var esMovil = (window.innerWidth || W) < 680;
   var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, esMovil ? 1.5 : 2));
   renderer.setSize(W, H);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -49,7 +50,8 @@ export function crearVista(contenedor) {
   escena.add(new THREE.HemisphereLight(0xfff6ec, 0xb89a7c, 1.25));
   var sol = new THREE.DirectionalLight(0xfff3e6, 2.3);
   sol.position.set(-260, 420, 360); sol.castShadow = true;
-  sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 6; sol.shadow.bias = -0.0004;
+  var shadowSize = esMovil ? 1024 : 2048;
+  sol.shadow.mapSize.set(shadowSize, shadowSize); sol.shadow.radius = esMovil ? 4 : 6; sol.shadow.bias = -0.0004;
   var sc = sol.shadow.camera; sc.left = -260; sc.right = 260; sc.top = 260; sc.bottom = -60; sc.near = 50; sc.far = 1400;
   escena.add(sol); escena.add(sol.target);
   var relleno = new THREE.DirectionalLight(0xf2f4ff, 0.6); relleno.position.set(320, 120, 260); escena.add(relleno);

@@ -1343,20 +1343,39 @@
     nubeCat.catch(function () { nubeCat = null; });
     return nubeCat;
   }
-  function loadNubeLib() {
+  var nubeFontBufs = {};
+  function prefetchNubeFont(base, id) {
+    if (!id) return Promise.resolve(null);
+    if (nubeFontBufs[id]) return nubeFontBufs[id];
+    nubeFontBufs[id] = fetch(base + 'fonts/' + id + '.ttf').then(function (r) { return r.arrayBuffer(); });
+    nubeFontBufs[id].catch(function () { delete nubeFontBufs[id]; });
+    return nubeFontBufs[id];
+  }
+  function loadNubeLib(fuenteInicial) {
+    var base = assetUrl('assets/nube/');
+    if (fuenteInicial) prefetchNubeFont(base, fuenteInicial);
     if (nubeLib) return nubeLib;
-    nubeLib = loadNubeCatalogo().then(function (base) {
-      return Promise.all([loadScriptOnce(base + 'opentype.min.js'), loadScriptOnce(base + 'nube-geo.js')])
-        .then(function () { return import(new URL(base + 'manifold.js', document.baseURI).href); })
-        .then(function (m) { return m.default(); })
-        .then(function (M) { M.setup(); return { M: M, base: base, fonts: {} }; });
+    var pManifold = import(new URL(base + 'manifold.js', document.baseURI).href)
+      .then(function (m) { return m.default(); })
+      .then(function (M) { M.setup(); return M; });
+    if (!nube3d) {
+      nube3d = import(new URL(base + 'nube-3d.js', document.baseURI).href);
+      nube3d.catch(function () { nube3d = null; });
+    }
+    nubeLib = Promise.all([
+      loadNubeCatalogo(),
+      loadScriptOnce(base + 'opentype.min.js'),
+      loadScriptOnce(base + 'nube-geo.js'),
+      pManifold
+    ]).then(function (res) {
+      return { M: res[3], base: base, fonts: {} };
     });
     nubeLib.catch(function () { nubeLib = null; });
     return nubeLib;
   }
   function nubeFont(lib, id) {
     if (lib.fonts[id]) return Promise.resolve(lib.fonts[id]);
-    return fetch(lib.base + 'fonts/' + id + '.ttf').then(function (r) { return r.arrayBuffer(); }).then(function (b) { lib.fonts[id] = window.opentype.parse(b); return lib.fonts[id]; });
+    return prefetchNubeFont(lib.base, id).then(function (b) { lib.fonts[id] = window.opentype.parse(b); return lib.fonts[id]; });
   }
 
   function renderCarouselHtml(images, name, isExample) {
@@ -1532,7 +1551,7 @@
       waitP.textContent = (NT && NT.cargando) ? NT.cargando : '…';
       stage.appendChild(waitP);
 
-      loadNubeLib().then(function (L) {
+      loadNubeLib(nState.fuente).then(function (L) {
         lib = L;
         return (nube3d || (nube3d = import(new URL(L.base + 'nube-3d.js', document.baseURI).href))).then(function (m3) {
           cargando3d = false;
@@ -1691,6 +1710,15 @@
       actualiza();
       if (tieneParams) {
         mostrar3D();
+      } else {
+        var ahorroDatos = navigator.connection && navigator.connection.saveData;
+        if (!ahorroDatos) {
+          var precarga = function () {
+            if (document.body.contains(stage)) loadNubeLib(nState.fuente);
+          };
+          if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(precarga, { timeout: 1500 });
+          else window.setTimeout(precarga, 900);
+        }
       }
     }).catch(function () {});
     return true;
