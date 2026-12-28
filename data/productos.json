@@ -162,16 +162,16 @@
         "it": "Lettera decorata con nome e figura"
       },
       "descripcion_corta": {
-        "es": "Inicial grande en acabado madera, con nombre, detalles y figura.",
-        "ca": "Inicial gran amb acabat fusta, amb nom, detalls i figura.",
-        "en": "Large wood-finish initial with name, details and figure.",
-        "it": "Iniziale grande effetto legno, con nome, dettagli e figura."
+        "es": "Inicial grande con su nombre, nubes, estrellas y un osito.",
+        "ca": "Inicial gran amb el seu nom, núvols, estrelles i un osset.",
+        "en": "Large initial with their name, clouds, stars and a teddy bear.",
+        "it": "Iniziale grande con il suo nome, nuvole, stelle e un orsetto."
       },
       "descripcion": {
-        "es": "Una inicial grande en acabado madera con su nombre en relieve, nubes o estrellas y una figura del tema que elijas. Para la estantería, un nacimiento o la mesa de cumpleaños. Pieza decorativa, no es un juguete.",
-        "ca": "Una inicial gran amb acabat fusta amb el seu nom en relleu, núvols o estrelles i una figura del tema que triïs. Per a la prestatgeria, un naixement o la taula d’aniversari. Peça decorativa, no és una joguina.",
-        "en": "A large wood-finish initial with their name in relief, clouds or stars, and a figure in the theme you choose. For a shelf, a new baby or the birthday table. Decorative piece, not a toy.",
-        "it": "Una grande iniziale effetto legno con il suo nome in rilievo, nuvole o stelle e una figura del tema che scegli tu. Per la mensola, una nascita o il tavolo del compleanno. Pezzo decorativo, non è un giocattolo."
+        "es": "Una inicial grande en el color que elijas, también en acabado madera, con su nombre en blanco atravesándola, nubes, estrellas y una luna en relieve, y un osito abrazando un corazón sentado en la base. Mide unos 20 × 25 cm. Para la estantería, un nacimiento o la mesa de cumpleaños. Pieza decorativa, no es un juguete.",
+        "ca": "Una inicial gran del color que triïs, també amb acabat fusta, amb el seu nom en blanc travessant-la, núvols, estrelles i una lluna en relleu, i un osset abraçant un cor assegut a la base. Fa uns 20 × 25 cm. Per a la prestatgeria, un naixement o la taula d’aniversari. Peça decorativa, no és una joguina.",
+        "en": "A large initial in the color you choose, also in a wood finish, with their name in white running across it, clouds, stars and a moon in relief, and a teddy bear hugging a heart sitting on the base. About 20 × 25 cm. For a shelf, a new baby or the birthday table. Decorative piece, not a toy.",
+        "it": "Una grande iniziale nel colore che scegli, anche effetto legno, con il suo nome in bianco che la attraversa, nuvole, stelle e una luna in rilievo, e un orsetto che abbraccia un cuore seduto sulla base. Misura circa 20 × 25 cm. Per la mensola, una nascita o il tavolo del compleanno. Pezzo decorativo, non è un giocattolo."
       },
       "imagenes": ["assets/fotos/Letra/letra-zoe.webp", "assets/fotos/Letra/letra-martina.webp", "assets/fotos/Letra/letra-leo.webp", "assets/fotos/Letra/letra-vera.webp"],
       "precio": 25,

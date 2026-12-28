@@ -1724,6 +1724,214 @@
     return true;
   }
 
+  // ---------- Letra decorada con nombre y osito ----------
+  var LETRA_T = {
+    es: { color: 'Color de la letra', inicial: function (l) { return 'La letra grande es la inicial del nombre: ' + l + '. Las nubes, las estrellas y el nombre van en blanco.'; }, ver3d: 'Ver con tu nombre en 3D', verFotos: 'Ver fotos', cargando: 'Preparando la vista…', exacta: 'Vista exacta: la letra, el nombre y los adornos son los que se imprimen. El osito y el color real pueden variar un poco.', medida: function (a, b) { return a + ' × ' + b + ' cm'; }, noLetra: 'El nombre tiene que empezar por una letra.',
+      wa: function (n, l, c, fecha, precio, url) { return '¡Hola! Quiero una letra decorada ' + l + ' con el nombre ' + n + ', letra en ' + c + '. Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ¿Me confirmas el diseño? ' + url; } },
+    ca: { color: 'Color de la lletra', inicial: function (l) { return 'La lletra gran és la inicial del nom: ' + l + '. Els núvols, les estrelles i el nom van en blanc.'; }, ver3d: 'Veure amb el teu nom en 3D', verFotos: 'Veure fotos', cargando: 'Preparant la vista…', exacta: 'Vista exacta: la lletra, el nom i els adorns són els que s’imprimeixen. L’osset i el color real poden variar una mica.', medida: function (a, b) { return a + ' × ' + b + ' cm'; }, noLetra: 'El nom ha de començar per una lletra.',
+      wa: function (n, l, c, fecha, precio, url) { return 'Hola! Vull una lletra decorada ' + l + ' amb el nom ' + n + ', lletra en ' + c + '. Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. Em confirmes el disseny? ' + url; } },
+    en: { color: 'Letter color', inicial: function (l) { return 'The big letter is the initial of the name: ' + l + '. Clouds, stars and the name are white.'; }, ver3d: 'See it with your name in 3D', verFotos: 'See photos', cargando: 'Preparing the preview…', exacta: 'Exact preview: the letter, name and decorations are what gets printed. The teddy bear and actual color may vary slightly.', medida: function (a, b) { return a + ' × ' + b + ' cm'; }, noLetra: 'The name must start with a letter.',
+      wa: function (n, l, c, fecha, precio, url) { return 'Hi! I’d like a decorated letter ' + l + ' with the name ' + n + ', letter in ' + c + '. Needed by: ' + fecha + '. Website price: ' + precio + '. Could you confirm the design? ' + url; } },
+    it: { color: 'Colore della lettera', inicial: function (l) { return 'La lettera grande è l’iniziale del nome: ' + l + '. Nuvole, stelle e nome sono bianchi.'; }, ver3d: 'Guardala con il tuo nome in 3D', verFotos: 'Vedi le foto', cargando: 'Preparo l’anteprima…', exacta: 'Anteprima esatta: lettera, nome e decorazioni sono quelli che si stampano. L’orsetto e il colore reale possono variare un po’.', medida: function (a, b) { return a + ' × ' + b + ' cm'; }, noLetra: 'Il nome deve iniziare con una lettera.',
+      wa: function (n, l, c, fecha, precio, url) { return 'Ciao! Vorrei una lettera decorata ' + l + ' con il nome ' + n + ', lettera ' + c + '. Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. Mi confermi il progetto? ' + url; } }
+  };
+  var letraLib = null, letra3d = null;
+  function loadLetraLib() {
+    if (letraLib) return letraLib;
+    var base = assetUrl('assets/letra/'), nb = assetUrl('assets/nube/');
+    var fuente = function (u) { return fetch(u).then(function (r) { return r.arrayBuffer(); }); };
+    var pManifold = import(new URL(nb + 'manifold.js', document.baseURI).href)
+      .then(function (m) { return m.default(); })
+      .then(function (M) { M.setup(); return M; });
+    if (!letra3d) { letra3d = import(new URL(base + 'letra-3d.js', document.baseURI).href); letra3d.catch(function () { letra3d = null; }); }
+    letraLib = Promise.all([
+      loadScriptOnce(nb + 'opentype.min.js'),
+      loadScriptOnce(base + 'letra-geo.js'),
+      pManifold, fuente(base + 'fredoka700.ttf'), fuente(nb + 'fonts/pacifico.ttf')
+    ]).then(function (r) {
+      return { M: r[2], base: base, fLetra: window.opentype.parse(r[3]), fNombre: window.opentype.parse(r[4]) };
+    });
+    letraLib.catch(function () { letraLib = null; });
+    return letraLib;
+  }
+  function inicialDe(nom) {
+    var c = Array.from(nom.trim())[0] || '';
+    return c.toLocaleUpperCase() !== c.toLocaleLowerCase() ? c.toLocaleUpperCase() : '';
+  }
+
+  function openLetraCustomizer(prod) {
+    var AUTO_PASAR_A_3D = true;
+    cierraNubeVista();
+    var name = tr(prod.nombre), desc = tr(prod.descripcion), images = getProductImages(prod);
+    var waNumber = (window.NIDOZ_CONFIG && window.NIDOZ_CONFIG.WHATSAPP_NUMBER) || '34600000000';
+    var urlParams = new URLSearchParams(window.location.search);
+    var tieneParams = urlParams.has('nombre') || urlParams.has('color');
+    var LT = LETRA_T[LANG] || LETRA_T.es;
+    var lState = { nombre: urlParams.has('nombre') ? String(urlParams.get('nombre') || '').slice(0, 10) : 'Martina', color: urlParams.get('color') || 'lavanda', fecha: '' };
+
+    prodBodyEl.innerHTML =
+      '<div class="customizer">' +
+        '<div class="customizer__preview-col">' +
+          '<div class="nube-gallery-wrap" id="nube-gallery-wrap"' + (tieneParams ? ' hidden' : '') + '>' + renderCarouselHtml(images, name, prod.ejemplo) + '</div>' +
+          '<div class="nube-3d-wrap" id="nube-3d-wrap"' + (tieneParams ? '' : ' hidden') + '>' +
+            '<div class="customizer__stage nube-stage" id="nube-stage"><p class="nube-wait">…</p></div>' +
+            '<p class="nube-medida" id="nube-medida"></p>' +
+            '<p class="customizer__disclaimer">' + escapeHtml(LT.exacta) + '</p>' +
+          '</div>' +
+          '<div class="nube-mode-bar"><button class="btn btn--primary btn--sm nube-toggle-btn" type="button" id="nube-toggle-3d">' + escapeHtml(LT.ver3d) + '</button></div>' +
+        '</div>' +
+        '<form class="customizer__form" id="cust-form" novalidate>' +
+          '<div class="customizer__head">' +
+            '<h2 class="product-detail__title" id="prod-modal-title">' + escapeHtml(name) + '</h2>' +
+            '<p class="product-detail__price" id="cust-price"></p>' +
+            '<p class="product-detail__desc">' + escapeHtml(desc) + '</p>' +
+          '</div>' +
+          '<div class="cust-field">' +
+            '<div class="cust-field__top">' +
+              '<label class="cust-label" for="cust-name">' + escapeHtml(t.custNameLabel) + ' <span aria-hidden="true">*</span></label>' +
+              '<span class="cust-counter" id="cust-counter">0/10</span>' +
+            '</div>' +
+            '<input class="cust-input" type="text" id="cust-name" maxlength="10" required autocomplete="off" placeholder="' + escapeHtml(t.custNamePlaceholder) + '" aria-describedby="cust-name-error letra-hint">' +
+            '<p class="cust-hint" id="letra-hint"></p>' +
+            '<p class="cust-error" id="cust-name-error" aria-live="polite"></p>' +
+          '</div>' +
+          '<fieldset class="cust-fieldset"><legend class="cust-label">' + escapeHtml(LT.color) + ': <span class="nube-cname" id="nube-n-color"></span></legend><div class="nube-sw" id="nube-color"></div></fieldset>' +
+          '<div class="cust-field">' +
+            '<label class="cust-label" for="cust-date">' + escapeHtml(t.custDateLabel) + '</label>' +
+            '<input class="cust-input cust-input--date" type="date" id="cust-date" aria-describedby="cust-date-hint">' +
+            '<p class="cust-hint" id="cust-date-hint">' + escapeHtml(t.readyInDays(prod.plazo_dias || 5) + '. ' + t.custDateHint) + '</p>' +
+            '<p class="cust-warning" id="cust-date-warning" aria-live="polite"></p>' +
+          '</div>' +
+          '<div class="product-detail__actions">' +
+            '<a class="btn btn--primary" id="cust-wa-btn" href="#" target="_blank" rel="noopener noreferrer">' + ICON_WHATSAPP + '<span>' + escapeHtml(t.orderWhatsApp) + '</span></a>' +
+            '<button class="btn btn--secondary" type="button" id="btn-share-product">' + ICON_SHARE + '<span id="share-btn-label">' + escapeHtml(t.share) + '</span></button>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+
+    bindCarouselEvents(images);
+    var $ = function (id) { return document.getElementById(id); };
+    var nameInput = $('cust-name'), stage = $('nube-stage'), waBtn = $('cust-wa-btn');
+    var galleryWrap = $('nube-gallery-wrap'), wrap3d = $('nube-3d-wrap'), toggleBtn = $('nube-toggle-3d');
+    nameInput.value = lState.nombre;
+    var lib = null, tmr = 0, en3d = false, cargando3d = false, ultimaClave = '';
+
+    function colores() { return (window.NUBE && window.NUBE.colores) || []; }
+    function cInfo(id) { var cs = colores(); return cs.filter(function (c) { return c.id === id; })[0] || cs[0] || { hex: '#ADB4E6', es: '' }; }
+    function cName(id) { var c = cInfo(id); return c[LANG] || c.es; }
+    function priceLabel() { return prod.precio ? formatBasePrice(prod.precio) : t.priceOnRequest; }
+    function marcaBtn() { toggleBtn.textContent = en3d ? LT.verFotos : LT.ver3d; toggleBtn.className = 'btn btn--sm nube-toggle-btn ' + (en3d ? 'btn--secondary' : 'btn--primary'); }
+    function espera(txt) { while (stage.firstChild) stage.removeChild(stage.firstChild); var p = document.createElement('p'); p.className = 'nube-wait'; p.textContent = txt; stage.appendChild(p); }
+
+    function mostrarFotos() { en3d = false; cierraNubeVista(); ultimaClave = ''; wrap3d.hidden = true; galleryWrap.hidden = false; marcaBtn(); }
+    function mostrar3D() {
+      if (en3d) return;
+      en3d = true; galleryWrap.hidden = true; wrap3d.hidden = false; marcaBtn();
+      if (cargando3d) return;
+      cargando3d = true; espera(LT.cargando);
+      loadLetraLib().then(function (L) {
+        lib = L;
+        return letra3d.then(function (m3) {
+          cargando3d = false;
+          if (!en3d || !document.body.contains(stage)) return;
+          espera(LT.cargando);
+          try { nubeVista = m3.crearVista(stage, L.base); } catch (e) { nubeVista = null; }
+          stage.querySelectorAll('.nube-wait').forEach(function (p) { p.remove(); });
+          dibuja();
+        });
+      }).catch(function () { cargando3d = false; });
+    }
+
+    function dibuja() {
+      if (!en3d || !lib || !nubeVista) return;
+      var nom = lState.nombre.trim(), ini = inicialDe(nom);
+      if (!nom || !ini) return;
+      var clave = nom + '|' + lState.color;
+      if (clave === ultimaClave) return;
+      ultimaClave = clave;
+      // la geometría tarda un par de segundos: se calcula fuera del evento de teclado
+      setTimeout(function () {
+        if (ultimaClave !== clave || !nubeVista) return;
+        try {
+          var r = window.LetraGeo.build(lib.M, lib.fLetra, lib.fNombre, { letra: ini, nombre: nom });
+          if (ultimaClave !== clave || !nubeVista) return;
+          var lb = r.letra.boundingBox();
+          $('nube-medida').textContent = LT.medida(((lb.max[0] - lb.min[0]) / 10).toFixed(0), ((lb.max[1] - lb.min[1]) / 10).toFixed(0));
+          nubeVista.actualiza(r, cInfo(lState.color).hex);
+          ['letra', 'decoracion', 'nombre'].forEach(function (k) { if (r[k].delete) r[k].delete(); });
+        } catch (e) { }
+      }, 30);
+    }
+
+    function pintaColores() {
+      $('nube-color').innerHTML = colores().map(function (c) {
+        return '<label class="nube-dot" title="' + escapeHtml(c[LANG] || c.es) + '"><input type="radio" name="letra-color" value="' + c.id + '"' + (c.id === lState.color ? ' checked' : '') + ' aria-label="' + escapeHtml(c[LANG] || c.es) + '"><span style="background:' + c.hex + '"></span></label>';
+      }).join('');
+    }
+
+    function actualiza() {
+      lState.nombre = nameInput.value;
+      var nom = lState.nombre.trim(), ini = inicialDe(nom);
+      $('cust-counter').textContent = lState.nombre.length + '/10';
+      $('cust-price').textContent = priceLabel();
+      $('nube-n-color').textContent = cName(lState.color);
+      $('letra-hint').textContent = ini ? LT.inicial(ini) : '';
+      $('cust-name-error').textContent = nom && !ini ? LT.noLetra : '';
+      var wd = countWorkingDaysFromTomorrow(lState.fecha), req = (prod.plazo_dias || 5) + 2, warn = $('cust-date-warning');
+      warn.textContent = lState.fecha && lState.fecha < todayIso() ? t.custDatePast : (wd !== null && wd < req ? t.custDateTight : '');
+      if (window.history && window.history.replaceState) {
+        var ps = new URLSearchParams(window.location.search);
+        if (nom) ps.set('nombre', nom); else ps.delete('nombre');
+        ps.set('color', lState.color);
+        window.history.replaceState(null, '', window.location.pathname + '?' + ps.toString() + window.location.hash);
+      }
+      var msg = LT.wa(nom || '…', ini || '…', cName(lState.color), formatDisplayDate(lState.fecha), priceLabel(), window.location.href);
+      waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg));
+      if (en3d) { clearTimeout(tmr); tmr = setTimeout(dibuja, 450); }
+    }
+
+    toggleBtn.addEventListener('click', function () { if (en3d) mostrarFotos(); else mostrar3D(); });
+    $('cust-form').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('cust-form').addEventListener('change', function (e) {
+      var el = e.target, cambio = false;
+      if (el.name === 'letra-color') { lState.color = el.value; cambio = true; }
+      else if (el.id === 'cust-date') lState.fecha = el.value;
+      if (cambio && AUTO_PASAR_A_3D && !en3d) mostrar3D();
+      actualiza();
+    });
+    nameInput.addEventListener('input', function () { if (AUTO_PASAR_A_3D && !en3d) mostrar3D(); actualiza(); });
+    $('cust-date').min = todayIso();
+    waBtn.addEventListener('click', function (e) {
+      if (!inicialDe(nameInput.value)) { e.preventDefault(); $('cust-name-error').textContent = nameInput.value.trim() ? LT.noLetra : t.custNameRequired; nameInput.focus(); }
+    });
+    var shareBtn = $('btn-share-product'), shareLabel = $('share-btn-label');
+    shareBtn.addEventListener('click', function () {
+      var u = window.location.href;
+      if (navigator.share) { navigator.share({ title: name + ' — Nido’z 3D', text: tr(prod.descripcion_corta), url: u }).catch(function () {}); return; }
+      var ok = function () { shareLabel.textContent = t.linkCopied; setTimeout(function () { shareLabel.textContent = t.share; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok).catch(ok); else ok();
+    });
+
+    prodDialog.classList.add('modal-dialog--customizer');
+    prodBackdrop.hidden = false;
+    prodBodyEl.scrollTop = 0;
+    document.body.classList.add('modal-open');
+    actualiza();
+    prodDialog.focus();
+
+    loadNubeCatalogo().then(function () {
+      if (!document.body.contains(stage)) return;
+      if (!colores().some(function (c) { return c.id === lState.color; })) lState.color = 'lavanda';
+      pintaColores(); actualiza();
+      if (tieneParams) mostrar3D();
+      else if (!(navigator.connection && navigator.connection.saveData)) {
+        var precarga = function () { if (document.body.contains(stage)) loadLetraLib(); };
+        if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(precarga, { timeout: 1500 }); else window.setTimeout(precarga, 900);
+      }
+    }).catch(function () {});
+    return true;
+  }
+
   function openProductModal(catId, prodId) {
     var prod = catalog.productos.find(function (p) {
       return p.id === prodId && (!catId || p.categoria === catId);
@@ -1738,6 +1946,9 @@
     }
     if (prod.id === 'nube-nombre') {
       return openNubeCustomizer(prod);
+    }
+    if (prod.id === 'letra-decorada') {
+      return openLetraCustomizer(prod);
     }
 
     prodDialog.classList.remove('modal-dialog--customizer');
