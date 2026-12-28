@@ -1971,3 +1971,10 @@ h3 {
 .customizer:has(#nube-stage) .customizer__form { min-width: 0; }
 .nube-stage canvas { display: block; }
 .nube-medida { margin: 6px auto 0; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--text); }
+.nube-gallery-wrap .carousel { max-width: 210px; margin-inline: auto; }
+.nube-mode-bar { margin-top: 10px; display: flex; justify-content: center; }
+.nube-toggle-btn { width: 100%; max-width: 280px; }
+@media (min-width: 680px) {
+  .nube-gallery-wrap .carousel { max-width: none; }
+  .nube-toggle-btn { max-width: none; }
+}

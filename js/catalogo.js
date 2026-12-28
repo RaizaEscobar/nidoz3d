@@ -505,8 +505,9 @@
       return;
     }
 
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      var totalSlides = prodDialog.querySelectorAll('.carousel-slide').length;
+    if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && event.target && event.target.tagName !== 'INPUT' && event.target.tagName !== 'TEXTAREA') {
+      var carouselEl = prodDialog.querySelector('#product-carousel');
+      var totalSlides = carouselEl && carouselEl.offsetParent !== null ? carouselEl.querySelectorAll('.carousel-slide').length : 0;
       if (totalSlides > 1) {
         event.preventDefault();
         goToSlide(state.slideIndex + (event.key === 'ArrowRight' ? 1 : -1), totalSlides);
@@ -1322,8 +1323,8 @@
     return true;
   }
 
-  // ---- Nube con nombre: simulador exacto (misma geometría que el archivo de impresión) ----
-  var nubeLib = null, nubeVista = null, nube3d = null;
+  // ---- Nube con nombre: galería inicial + simulador 3D bajo demanda ----
+  var nubeCat = null, nubeLib = null, nubeVista = null, nube3d = null;
   var NUBE_GROSOR = { 150: 10, 200: 12, 250: 14 };
   function cierraNubeVista() { if (nubeVista) { try { nubeVista.destruye(); } catch (e) {} nubeVista = null; } }
   function loadScriptOnce(src) {
@@ -1331,18 +1332,25 @@
       var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s);
     });
   }
+  function loadNubeCatalogo() {
+    if (nubeCat) return nubeCat;
+    var base = assetUrl('assets/nube/');
+    nubeCat = loadScriptOnce(base + 'catalogo-nube.js').then(function () {
+      var css = window.NUBE.fuentes.map(function (f) { return '@font-face{font-family:"nube-' + f + '";src:url(' + base + 'fonts/' + f + '.ttf);font-display:swap}'; }).join('');
+      var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+      return base;
+    });
+    nubeCat.catch(function () { nubeCat = null; });
+    return nubeCat;
+  }
   function loadNubeLib() {
     if (nubeLib) return nubeLib;
-    var base = assetUrl('assets/nube/');
-    nubeLib = Promise.all([loadScriptOnce(base + 'catalogo-nube.js'), loadScriptOnce(base + 'opentype.min.js'), loadScriptOnce(base + 'nube-geo.js')])
-      .then(function () { return import(new URL(base + 'manifold.js', document.baseURI).href); })
-      .then(function (m) { return m.default(); })
-      .then(function (M) {
-        M.setup();
-        var css = window.NUBE.fuentes.map(function (f) { return '@font-face{font-family:"nube-' + f + '";src:url(' + base + 'fonts/' + f + '.ttf);font-display:swap}'; }).join('');
-        var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-        return { M: M, base: base, fonts: {} };
-      });
+    nubeLib = loadNubeCatalogo().then(function (base) {
+      return Promise.all([loadScriptOnce(base + 'opentype.min.js'), loadScriptOnce(base + 'nube-geo.js')])
+        .then(function () { return import(new URL(base + 'manifold.js', document.baseURI).href); })
+        .then(function (m) { return m.default(); })
+        .then(function (M) { M.setup(); return { M: M, base: base, fonts: {} }; });
+    });
     nubeLib.catch(function () { nubeLib = null; });
     return nubeLib;
   }
@@ -1351,12 +1359,82 @@
     return fetch(lib.base + 'fonts/' + id + '.ttf').then(function (r) { return r.arrayBuffer(); }).then(function (b) { lib.fonts[id] = window.opentype.parse(b); return lib.fonts[id]; });
   }
 
+  function renderCarouselHtml(images, name, isExample) {
+    var slidesHtml = images.map(function (imgUrl, idx) {
+      return (
+        '<div class="carousel-slide">' +
+          '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(name + ' — ' + t.photoOf(idx + 1, images.length)) + '" width="800" height="1000" loading="lazy">' +
+        '</div>'
+      );
+    }).join('');
+
+    var carouselControls = images.length > 1
+      ? '<button class="carousel-nav carousel-nav--prev" type="button" aria-label="' + escapeHtml(t.prevPhoto) + '">‹</button>' +
+        '<button class="carousel-nav carousel-nav--next" type="button" aria-label="' + escapeHtml(t.nextPhoto) + '">›</button>' +
+        '<div class="carousel-dots">' +
+          images.map(function (_, idx) {
+            return '<button class="carousel-dot' + (idx === 0 ? ' is-active' : '') + '" type="button" data-slide="' + idx + '" aria-label="' + escapeHtml(t.photoOf(idx + 1, images.length)) + '" aria-current="' + (idx === 0 ? 'true' : 'false') + '"></button>';
+          }).join('') +
+        '</div>' +
+        '<span class="carousel-counter" aria-live="polite">' + escapeHtml(t.photoOf(1, images.length)) + '</span>'
+      : '';
+
+    return (
+      '<div class="product-detail__gallery">' +
+        '<div class="carousel" id="product-carousel">' +
+          (isExample ? '<span class="shop-card__soon">' + escapeHtml(t.comingSoon) + '</span>' : '') +
+          '<div class="carousel-viewport">' +
+            '<div class="carousel-track">' + slidesHtml + '</div>' +
+          '</div>' +
+          carouselControls +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function bindCarouselEvents(images) {
+    if (images.length <= 1) return;
+    var prevBtn = prodBodyEl.querySelector('.carousel-nav--prev');
+    var nextBtn = prodBodyEl.querySelector('.carousel-nav--next');
+    if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(state.slideIndex - 1, images.length); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(state.slideIndex + 1, images.length); });
+
+    prodBodyEl.querySelectorAll('.carousel-dot').forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        goToSlide(Number(dot.getAttribute('data-slide')), images.length);
+      });
+    });
+
+    var viewport = prodBodyEl.querySelector('.carousel-viewport');
+    if (viewport) {
+      var touchStartX = 0;
+      var touchStartY = 0;
+      viewport.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          goToSlide(state.slideIndex + (dx < 0 ? 1 : -1), images.length);
+        }
+      }, { passive: true });
+    }
+  }
+
   function openNubeCustomizer(prod) {
+    var AUTO_PASAR_A_3D = true;
+
     cierraNubeVista();
     var name = tr(prod.nombre);
     var desc = tr(prod.descripcion);
+    var images = getProductImages(prod);
     var waNumber = (window.NIDOZ_CONFIG && window.NIDOZ_CONFIG.WHATSAPP_NUMBER) || '34600000000';
     var urlParams = new URLSearchParams(window.location.search);
+    var tieneParams = urlParams.has('nombre') || urlParams.has('letra') || urlParams.has('tam') || urlParams.has('nube') || urlParams.has('color');
     var precios = prod.precios || {};
     var nState = {
       nombre: urlParams.has('nombre') ? String(urlParams.get('nombre') || '').slice(0, 10) : 'Martina',
@@ -1370,8 +1448,17 @@
     prodBodyEl.innerHTML =
       '<div class="customizer">' +
         '<div class="customizer__preview-col">' +
-          '<div class="customizer__stage nube-stage" id="nube-stage"><p class="nube-wait">…</p></div><p class="nube-medida" id="nube-medida"></p>' +
-          '<p class="customizer__disclaimer" id="nube-note"></p>' +
+          '<div class="nube-gallery-wrap" id="nube-gallery-wrap"' + (tieneParams ? ' hidden' : '') + '>' +
+            renderCarouselHtml(images, name, prod.ejemplo) +
+          '</div>' +
+          '<div class="nube-3d-wrap" id="nube-3d-wrap"' + (tieneParams ? '' : ' hidden') + '>' +
+            '<div class="customizer__stage nube-stage" id="nube-stage"><p class="nube-wait">…</p></div>' +
+            '<p class="nube-medida" id="nube-medida"></p>' +
+            '<p class="customizer__disclaimer" id="nube-note"></p>' +
+          '</div>' +
+          '<div class="nube-mode-bar">' +
+            '<button class="btn btn--primary btn--sm nube-toggle-btn" type="button" id="nube-toggle-3d" hidden></button>' +
+          '</div>' +
         '</div>' +
         '<form class="customizer__form" id="cust-form" novalidate>' +
           '<div class="customizer__head">' +
@@ -1404,14 +1491,68 @@
         '</form>' +
       '</div>';
 
+    bindCarouselEvents(images);
+
     var $ = function (id) { return document.getElementById(id); };
     var nameInput = $('cust-name'), stage = $('nube-stage'), waBtn = $('cust-wa-btn');
+    var galleryWrap = $('nube-gallery-wrap'), wrap3d = $('nube-3d-wrap'), toggleBtn = $('nube-toggle-3d');
     nameInput.value = nState.nombre;
-    var lib = null, NT = null, tmr = 0, ultimo = null, seq = 0;
+    var lib = null, NT = null, tmr = 0, ultimo = null, seq = 0, en3d = false, cargando3d = false;
 
     function cInfo(id) { return window.NUBE.colores.filter(function (c) { return c.id === id; })[0] || window.NUBE.colores[0]; }
     function cName(id) { var c = cInfo(id); return c[LANG] || c.es; }
     function priceLabel() { var p = precios[String(nState.tam)]; return p ? formatBasePrice(p) : t.priceOnRequest; }
+
+    function actualizaToggleBtn() {
+      if (!NT || !toggleBtn) return;
+      toggleBtn.hidden = false;
+      toggleBtn.textContent = en3d ? NT.verFotos : NT.ver3d;
+      toggleBtn.className = 'btn btn--sm nube-toggle-btn ' + (en3d ? 'btn--secondary' : 'btn--primary');
+    }
+
+    function mostrarFotos() {
+      en3d = false;
+      cierraNubeVista();
+      wrap3d.hidden = true;
+      galleryWrap.hidden = false;
+      actualizaToggleBtn();
+    }
+
+    function mostrar3D() {
+      if (en3d) return;
+      en3d = true;
+      galleryWrap.hidden = true;
+      wrap3d.hidden = false;
+      actualizaToggleBtn();
+      if (cargando3d) return;
+      cargando3d = true;
+      while (stage.firstChild) stage.removeChild(stage.firstChild);
+      var waitP = document.createElement('p');
+      waitP.className = 'nube-wait';
+      waitP.textContent = (NT && NT.cargando) ? NT.cargando : '…';
+      stage.appendChild(waitP);
+
+      loadNubeLib().then(function (L) {
+        lib = L;
+        return (nube3d || (nube3d = import(new URL(L.base + 'nube-3d.js', document.baseURI).href))).then(function (m3) {
+          cargando3d = false;
+          if (!en3d || !document.body.contains(stage)) return;
+          while (stage.firstChild) stage.removeChild(stage.firstChild);
+          try { nubeVista = m3.crearVista(stage); } catch (e) { nubeVista = null; }
+          dibuja();
+        }).catch(function () {
+          cargando3d = false;
+          nube3d = null;
+          if (!en3d || !document.body.contains(stage)) return;
+          dibuja();
+        });
+      }).catch(function () {
+        cargando3d = false;
+        if (document.body.contains(stage)) {
+          while (stage.firstChild) stage.removeChild(stage.firstChild);
+        }
+      });
+    }
 
     function pintaOpciones() {
       var N = window.NUBE, vis = escapeHtml(nState.nombre.trim() || 'Nombre');
@@ -1447,11 +1588,11 @@
     }
 
     function dibuja() {
-      if (!lib) return;
+      if (!en3d || !lib) return;
       var my = ++seq, nom = nState.nombre.trim();
       if (!nom) { ultimo = null; return; }
       nubeFont(lib, nState.fuente).then(function (font) {
-        if (my !== seq) return;
+        if (my !== seq || !en3d || !document.body.contains(stage)) return;
         var falta = [];
         Array.from(nom).forEach(function (ch) { if (ch !== ' ' && font.charToGlyph(ch).index === 0 && falta.indexOf(ch) === -1) falta.push(ch); });
         $('cust-name-error').textContent = falta.length ? NT.falta(falta.join(' ')) : '';
@@ -1489,20 +1630,33 @@
         var msg = NT.wa(nState.nombre.trim() || '…', String(n), (nState.tam / 10) + ' cm', cName(nState.marco), cName(nState.color), formatDisplayDate(nState.fecha), priceLabel(), window.location.href);
         waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg));
       }
-      clearTimeout(tmr); tmr = setTimeout(dibuja, 90);
+      if (en3d) {
+        clearTimeout(tmr);
+        tmr = setTimeout(dibuja, 90);
+      }
     }
+
+    toggleBtn.addEventListener('click', function () {
+      if (en3d) mostrarFotos();
+      else mostrar3D();
+    });
 
     $('cust-form').addEventListener('submit', function (e) { e.preventDefault(); });
     $('cust-form').addEventListener('change', function (e) {
       var el = e.target;
-      if (el.name === 'nube-fuente') nState.fuente = el.value;
-      else if (el.name === 'nube-tam') nState.tam = Number(el.value);
-      else if (el.name === 'nube-marco') nState.marco = el.value;
-      else if (el.name === 'nube-color') nState.color = el.value;
+      var cambioDiseno = false;
+      if (el.name === 'nube-fuente') { nState.fuente = el.value; cambioDiseno = true; }
+      else if (el.name === 'nube-tam') { nState.tam = Number(el.value); cambioDiseno = true; }
+      else if (el.name === 'nube-marco') { nState.marco = el.value; cambioDiseno = true; }
+      else if (el.name === 'nube-color') { nState.color = el.value; cambioDiseno = true; }
       else if (el.id === 'cust-date') nState.fecha = el.value;
+      if (cambioDiseno && AUTO_PASAR_A_3D && !en3d) mostrar3D();
       actualiza();
     });
-    nameInput.addEventListener('input', actualiza);
+    nameInput.addEventListener('input', function () {
+      if (AUTO_PASAR_A_3D && !en3d) mostrar3D();
+      actualiza();
+    });
     $('cust-date').min = todayIso();
     waBtn.addEventListener('click', function (e) {
       if (!nameInput.value.trim()) { e.preventDefault(); $('cust-name-error').textContent = t.custNameRequired; nameInput.focus(); }
@@ -1522,8 +1676,9 @@
     actualiza();
     prodDialog.focus();
 
-    loadNubeLib().then(function (L) {
-      lib = L; var N = window.NUBE; NT = N.textos[LANG] || N.textos.es;
+    loadNubeCatalogo().then(function () {
+      if (!document.body.contains(stage)) return;
+      var N = window.NUBE; NT = N.textos[LANG] || N.textos.es;
       if (N.fuentes.indexOf(nState.fuente) === -1) nState.fuente = N.fuentes[0];
       if (N.tamanos.indexOf(nState.tam) === -1) nState.tam = 200;
       if (!N.colores.some(function (c) { return c.id === nState.marco; })) nState.marco = 'madera';
@@ -1532,14 +1687,12 @@
       $('nube-l-marco').textContent = NT.marco; $('nube-l-color').textContent = NT.nombre;
       $('nube-note').textContent = NT.exacta;
       pintaOpciones();
-      var arranca = function () { actualiza(); };
-      (nube3d || (nube3d = import(new URL(L.base + 'nube-3d.js', document.baseURI).href))).then(function (m3) {
-        if (!document.body.contains(stage)) return;
-        while (stage.firstChild) stage.removeChild(stage.firstChild);
-        try { nubeVista = m3.crearVista(stage); } catch (e) { nubeVista = null; }
-        arranca();
-      }).catch(function () { nube3d = null; arranca(); });
-    }).catch(function () { stage.innerHTML = ''; });
+      actualizaToggleBtn();
+      actualiza();
+      if (tieneParams) {
+        mostrar3D();
+      }
+    }).catch(function () {});
     return true;
   }
 
@@ -1567,25 +1720,6 @@
     var isConsult = prod.precio === null || typeof prod.precio === 'undefined';
     var images = getProductImages(prod);
 
-    var slidesHtml = images.map(function (imgUrl, idx) {
-      return (
-        '<div class="carousel-slide">' +
-          '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(name + ' — ' + t.photoOf(idx + 1, images.length)) + '" width="800" height="1000" loading="lazy">' +
-        '</div>'
-      );
-    }).join('');
-
-    var carouselControls = images.length > 1
-      ? '<button class="carousel-nav carousel-nav--prev" type="button" aria-label="' + escapeHtml(t.prevPhoto) + '">‹</button>' +
-        '<button class="carousel-nav carousel-nav--next" type="button" aria-label="' + escapeHtml(t.nextPhoto) + '">›</button>' +
-        '<div class="carousel-dots">' +
-          images.map(function (_, idx) {
-            return '<button class="carousel-dot' + (idx === 0 ? ' is-active' : '') + '" type="button" data-slide="' + idx + '" aria-label="' + escapeHtml(t.photoOf(idx + 1, images.length)) + '" aria-current="' + (idx === 0 ? 'true' : 'false') + '"></button>';
-          }).join('') +
-        '</div>' +
-        '<span class="carousel-counter" aria-live="polite">' + escapeHtml(t.photoOf(1, images.length)) + '</span>'
-      : '';
-
     var measuresText = prod.medidas
       ? prod.medidas.ancho + ' × ' + prod.medidas.alto + ' × ' + prod.medidas.fondo + ' mm'
       : '';
@@ -1605,15 +1739,7 @@
 
     prodBodyEl.innerHTML =
       '<div class="product-detail">' +
-        '<div class="product-detail__gallery">' +
-          '<div class="carousel" id="product-carousel">' +
-            (prod.ejemplo ? '<span class="shop-card__soon">' + escapeHtml(t.comingSoon) + '</span>' : '') +
-            '<div class="carousel-viewport">' +
-              '<div class="carousel-track">' + slidesHtml + '</div>' +
-            '</div>' +
-            carouselControls +
-          '</div>' +
-        '</div>' +
+        renderCarouselHtml(images, name, prod.ejemplo) +
         '<div class="product-detail__info">' +
           '<h2 class="product-detail__title" id="prod-modal-title">' + escapeHtml(name) + '</h2>' +
           '<p class="product-detail__price' + (isConsult ? ' is-consult' : '') + '">' + escapeHtml(priceStr) + '</p>' +
@@ -1638,37 +1764,7 @@
         '</div>' +
       '</div>';
 
-    if (images.length > 1) {
-      var prevBtn = prodBodyEl.querySelector('.carousel-nav--prev');
-      var nextBtn = prodBodyEl.querySelector('.carousel-nav--next');
-      if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(state.slideIndex - 1, images.length); });
-      if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(state.slideIndex + 1, images.length); });
-
-      prodBodyEl.querySelectorAll('.carousel-dot').forEach(function (dot) {
-        dot.addEventListener('click', function () {
-          goToSlide(Number(dot.getAttribute('data-slide')), images.length);
-        });
-      });
-
-      var viewport = prodBodyEl.querySelector('.carousel-viewport');
-      if (viewport) {
-        var touchStartX = 0;
-        var touchStartY = 0;
-        viewport.addEventListener('touchstart', function (e) {
-          if (e.touches.length !== 1) return;
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
-        }, { passive: true });
-        viewport.addEventListener('touchend', function (e) {
-          if (!e.changedTouches || e.changedTouches.length !== 1) return;
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          var dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-            goToSlide(state.slideIndex + (dx < 0 ? 1 : -1), images.length);
-          }
-        }, { passive: true });
-      }
-    }
+    bindCarouselEvents(images);
 
     var shareBtn = document.getElementById('btn-share-product');
     var shareLabel = document.getElementById('share-btn-label');
