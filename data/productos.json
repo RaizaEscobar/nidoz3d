@@ -136,7 +136,10 @@
       },
       "imagenes": [
         "assets/fotos/Nube/nube-eleonora.webp",
-        "assets/fotos/Nube/nube-martina.webp"
+        "assets/fotos/Nube/nube-martina.webp",
+        "assets/fotos/Nube/nube-leo.webp",
+        "assets/fotos/Nube/nube-mia.webp",
+        "assets/fotos/Nube/nube-zoe.webp"
       ],
       "precio": null,
       "precios": {},
@@ -170,10 +173,7 @@
         "en": "A large wood-finish initial with their name in relief, clouds or stars, and a figure in the theme you choose. For a shelf, a new baby or the birthday table. Decorative piece, not a toy.",
         "it": "Una grande iniziale effetto legno con il suo nome in rilievo, nuvole o stelle e una figura del tema che scegli tu. Per la mensola, una nascita o il tavolo del compleanno. Pezzo decorativo, non è un giocattolo."
       },
-      "imagenes": [
-        "assets/placeholders/neutral-sand-4x5.svg",
-        "assets/placeholders/neutral-clay-4x5.svg"
-      ],
+      "imagenes": ["assets/fotos/Letra/letra-zoe.webp", "assets/fotos/Letra/letra-martina.webp", "assets/fotos/Letra/letra-leo.webp", "assets/fotos/Letra/letra-vera.webp"],
       "precio": 25,
       "medidas": null,
       "colores": [
