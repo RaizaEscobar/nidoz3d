@@ -193,6 +193,44 @@
       "ejemplo": false
     },
     {
+      "id": "letra-floral",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Letra floral con nombre",
+        "ca": "Lletra floral amb nom",
+        "en": "Floral letter with name",
+        "it": "Lettera floreale con nome"
+      },
+      "descripcion_corta": {
+        "es": "Su inicial con marco blanco, flores, hojas y mariposa, y su nombre.",
+        "ca": "La seva inicial amb marc blanc, flors, fulles i papallona, i el seu nom.",
+        "en": "Their initial with a white frame, flowers, leaves, a butterfly and their name.",
+        "it": "La sua iniziale con cornice bianca, fiori, foglie, farfalla e il suo nome."
+      },
+      "descripcion": {
+        "es": "Una inicial grande de unos 25 cm con marco blanco en relieve y el fondo rosa lleno de flores, hojas, estrellas, una luna y una mariposa. El nombre va en letra cursiva blanca con sombra rosa. Cada letra tiene su propio diseño. Si quieres otro color de fondo, pídelo en los comentarios. Pieza decorativa, no es un juguete.",
+        "ca": "Una inicial gran d’uns 25 cm amb marc blanc en relleu i el fons rosa ple de flors, fulles, estrelles, una lluna i una papallona. El nom va en lletra cursiva blanca amb ombra rosa. Cada lletra té el seu propi disseny. Si vols un altre color de fons, demana-ho als comentaris. Peça decorativa, no és una joguina.",
+        "en": "A large initial of about 25 cm with a raised white frame and a pink background full of flowers, leaves, stars, a moon and a butterfly. The name is in white script with a pink shadow. Each letter has its own design. If you’d like another background color, ask in the comments. Decorative piece, not a toy.",
+        "it": "Una grande iniziale di circa 25 cm con cornice bianca in rilievo e fondo rosa pieno di fiori, foglie, stelle, una luna e una farfalla. Il nome è in corsivo bianco con ombra rosa. Ogni lettera ha il suo disegno. Se vuoi un altro colore di fondo, chiedilo nei commenti. Pezzo decorativo, non è un giocattolo."
+      },
+      "imagenes": [
+        "assets/fotos/Letra Floral/floral-zoe.webp",
+        "assets/fotos/Letra Floral/floral-eleonora.webp",
+        "assets/fotos/Letra Floral/floral-valentina.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "rosa-palo"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-28",
+      "ejemplo": false
+    },
+    {
       "id": "jarron-decorativo",
       "categoria": "regalos",
       "nombre": {

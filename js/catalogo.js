@@ -1932,6 +1932,91 @@
     return true;
   }
 
+  // ---------- Letra floral (sin simulador: fotos + formulario) ----------
+  var FLORAL_T = {
+    es: { coment: 'Comentarios (opcional)', comentPh: 'Por ejemplo: otro color de fondo, una letra distinta a la inicial…', inicial: function (l) { return 'La letra grande es la inicial del nombre: ' + l + '.'; },
+      wa: function (n, l, c, fecha, precio, url) { return '¡Hola! Quiero una letra floral ' + l + ' con el nombre ' + n + '.' + (c ? ' Comentarios: ' + c + '.' : '') + ' Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ' + url; } },
+    ca: { coment: 'Comentaris (opcional)', comentPh: 'Per exemple: un altre color de fons, una lletra diferent de la inicial…', inicial: function (l) { return 'La lletra gran és la inicial del nom: ' + l + '.'; },
+      wa: function (n, l, c, fecha, precio, url) { return 'Hola! Vull una lletra floral ' + l + ' amb el nom ' + n + '.' + (c ? ' Comentaris: ' + c + '.' : '') + ' Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. ' + url; } },
+    en: { coment: 'Comments (optional)', comentPh: 'For example: another background color, a letter other than the initial…', inicial: function (l) { return 'The big letter is the initial of the name: ' + l + '.'; },
+      wa: function (n, l, c, fecha, precio, url) { return 'Hi! I’d like a floral letter ' + l + ' with the name ' + n + '.' + (c ? ' Comments: ' + c + '.' : '') + ' Needed by: ' + fecha + '. Website price: ' + precio + '. ' + url; } },
+    it: { coment: 'Commenti (facoltativo)', comentPh: 'Per esempio: un altro colore di fondo, una lettera diversa dall’iniziale…', inicial: function (l) { return 'La lettera grande è l’iniziale del nome: ' + l + '.'; },
+      wa: function (n, l, c, fecha, precio, url) { return 'Ciao! Vorrei una lettera floreale ' + l + ' con il nome ' + n + '.' + (c ? ' Commenti: ' + c + '.' : '') + ' Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. ' + url; } }
+  };
+  function openFloralCustomizer(prod) {
+    cierraNubeVista();
+    var name = tr(prod.nombre), desc = tr(prod.descripcion), images = getProductImages(prod);
+    var waNumber = (window.NIDOZ_CONFIG && window.NIDOZ_CONFIG.WHATSAPP_NUMBER) || '34600000000';
+    var FT = FLORAL_T[LANG] || FLORAL_T.es;
+    var st = { nombre: '', coment: '', fecha: '' };
+    prodBodyEl.innerHTML =
+      '<div class="customizer">' +
+        '<div class="customizer__preview-col">' + renderCarouselHtml(images, name, prod.ejemplo) + '</div>' +
+        '<form class="customizer__form" id="cust-form" novalidate>' +
+          '<div class="customizer__head">' +
+            '<h2 class="product-detail__title" id="prod-modal-title">' + escapeHtml(name) + '</h2>' +
+            '<p class="product-detail__price" id="cust-price"></p>' +
+            '<p class="product-detail__desc">' + escapeHtml(desc) + '</p>' +
+          '</div>' +
+          '<div class="cust-field">' +
+            '<div class="cust-field__top"><label class="cust-label" for="cust-name">' + escapeHtml(t.custNameLabel) + ' <span aria-hidden="true">*</span></label><span class="cust-counter" id="cust-counter">0/12</span></div>' +
+            '<input class="cust-input" type="text" id="cust-name" maxlength="12" required autocomplete="off" placeholder="' + escapeHtml(t.custNamePlaceholder) + '" aria-describedby="cust-name-error floral-hint">' +
+            '<p class="cust-hint" id="floral-hint"></p>' +
+            '<p class="cust-error" id="cust-name-error" aria-live="polite"></p>' +
+          '</div>' +
+          '<div class="cust-field">' +
+            '<label class="cust-label" for="cust-coment">' + escapeHtml(FT.coment) + '</label>' +
+            '<textarea class="cust-input" id="cust-coment" rows="3" maxlength="300" placeholder="' + escapeHtml(FT.comentPh) + '"></textarea>' +
+          '</div>' +
+          '<div class="cust-field">' +
+            '<label class="cust-label" for="cust-date">' + escapeHtml(t.custDateLabel) + '</label>' +
+            '<input class="cust-input cust-input--date" type="date" id="cust-date" aria-describedby="cust-date-hint">' +
+            '<p class="cust-hint" id="cust-date-hint">' + escapeHtml(t.readyInDays(prod.plazo_dias || 5) + '. ' + t.custDateHint) + '</p>' +
+            '<p class="cust-warning" id="cust-date-warning" aria-live="polite"></p>' +
+          '</div>' +
+          '<div class="product-detail__actions">' +
+            '<a class="btn btn--primary" id="cust-wa-btn" href="#" target="_blank" rel="noopener noreferrer">' + ICON_WHATSAPP + '<span>' + escapeHtml(t.orderWhatsApp) + '</span></a>' +
+            '<button class="btn btn--secondary" type="button" id="btn-share-product">' + ICON_SHARE + '<span id="share-btn-label">' + escapeHtml(t.share) + '</span></button>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+    bindCarouselEvents(images);
+    var $ = function (id) { return document.getElementById(id); };
+    var nameInput = $('cust-name'), waBtn = $('cust-wa-btn');
+    function priceLabel() { return prod.precio ? formatBasePrice(prod.precio) : t.priceOnRequest; }
+    function actualiza() {
+      st.nombre = nameInput.value; st.coment = $('cust-coment').value.trim();
+      var nom = st.nombre.trim(), ini = inicialDe(nom);
+      $('cust-counter').textContent = st.nombre.length + '/12';
+      $('cust-price').textContent = priceLabel();
+      $('floral-hint').textContent = ini ? FT.inicial(ini) : '';
+      var wd = countWorkingDaysFromTomorrow(st.fecha), req = (prod.plazo_dias || 5) + 2, warn = $('cust-date-warning');
+      warn.textContent = st.fecha && st.fecha < todayIso() ? t.custDatePast : (wd !== null && wd < req ? t.custDateTight : '');
+      var msg = FT.wa(nom || '…', ini || '…', st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href);
+      waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg));
+    }
+    $('cust-form').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('cust-form').addEventListener('input', function (e) { if (e.target.id === 'cust-date') st.fecha = e.target.value; actualiza(); });
+    $('cust-form').addEventListener('change', function (e) { if (e.target.id === 'cust-date') { st.fecha = e.target.value; actualiza(); } });
+    $('cust-date').min = todayIso();
+    waBtn.addEventListener('click', function (e) {
+      if (!nameInput.value.trim()) { e.preventDefault(); $('cust-name-error').textContent = t.custNameRequired; nameInput.focus(); }
+      else $('cust-name-error').textContent = '';
+    });
+    var shareBtn = $('btn-share-product'), shareLabel = $('share-btn-label');
+    shareBtn.addEventListener('click', function () {
+      var u = window.location.href;
+      if (navigator.share) { navigator.share({ title: name + ' — Nido’z 3D', text: tr(prod.descripcion_corta), url: u }).catch(function () {}); return; }
+      var ok = function () { shareLabel.textContent = t.linkCopied; setTimeout(function () { shareLabel.textContent = t.share; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok).catch(ok); else ok();
+    });
+    prodDialog.classList.add('modal-dialog--customizer');
+    prodBackdrop.hidden = false; prodBodyEl.scrollTop = 0;
+    document.body.classList.add('modal-open');
+    actualiza(); prodDialog.focus();
+    return true;
+  }
+
   function openProductModal(catId, prodId) {
     var prod = catalog.productos.find(function (p) {
       return p.id === prodId && (!catId || p.categoria === catId);
@@ -1949,6 +2034,9 @@
     }
     if (prod.id === 'letra-decorada') {
       return openLetraCustomizer(prod);
+    }
+    if (prod.id === 'letra-floral') {
+      return openFloralCustomizer(prod);
     }
 
     prodDialog.classList.remove('modal-dialog--customizer');
