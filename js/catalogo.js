@@ -2038,7 +2038,7 @@
     if (prod.id === 'letra-decorada') {
       return openLetraCustomizer(prod);
     }
-    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol' || prod.id === 'letra-ratan' || prod.id === 'letra-corazones' || prod.id === 'letra-nube') {
+    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol' || prod.id === 'letra-ratan' || prod.id === 'letra-corazones' || prod.id === 'letra-nube' || prod.id === 'placa-puerta') {
       return openFloralCustomizer(prod);
     }
 

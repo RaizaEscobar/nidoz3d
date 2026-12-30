@@ -9,10 +9,10 @@
         "it": "Compleanni"
       },
       "descripcion": {
-        "es": "Soportes y adornos de tarta con su nombre.",
-        "ca": "Suports i guarniments de pastís amb el seu nom.",
-        "en": "Cake stands and toppers with their name.",
-        "it": "Alzatine e decorazioni per torta con il suo nome."
+        "es": "Soportes de tarta con su nombre y figura.",
+        "ca": "Suports de pastís amb el seu nom i figura.",
+        "en": "Cake stands with their name and figure.",
+        "it": "Alzatine per torta con il suo nome e figura."
       },
       "imagen": "assets/placeholders/neutral-clay-4x5.svg",
       "orden": 1
@@ -500,49 +500,6 @@
       "ejemplo": false
     },
     {
-      "id": "adorno-tarta-nombre",
-      "categoria": "cumpleanos",
-      "nombre": {
-        "es": "Topper de tarta con nombre y edad",
-        "ca": "Topper de pastís amb nom i edat",
-        "en": "Cake topper with name and age",
-        "it": "Topper per torta con nome ed età"
-      },
-      "descripcion_corta": {
-        "es": "El adorno que va encima de la tarta, a juego con el soporte.",
-        "ca": "El guarniment que va a sobre del pastís, a joc amb el suport.",
-        "en": "The decoration on top of the cake, matching the stand.",
-        "it": "La decorazione sopra la torta, abbinata all’alzatina."
-      },
-      "descripcion": {
-        "es": "Su nombre y su edad para coronar la tarta, en los colores de la fiesta. Se pincha con palitos aptos para alimentos. Combínalo con el soporte de tarta del mismo tema.",
-        "ca": "El seu nom i la seva edat per coronar el pastís, en els colors de la festa. Es clava amb palets aptes per a aliments. Combina’l amb el suport de pastís del mateix tema.",
-        "en": "Their name and age to top the cake, in the party colors. It goes in with food-safe sticks. Pair it with the cake stand in the same theme.",
-        "it": "Il suo nome e la sua età per decorare la torta, nei colori della festa. Si fissa con bastoncini adatti agli alimenti. Abbinalo all’alzatina dello stesso tema."
-      },
-      "imagenes": [
-        "assets/placeholders/neutral-clay-4x5.svg",
-        "assets/placeholders/neutral-sand-4x5.svg"
-      ],
-      "precio": 14,
-      "medidas": null,
-      "colores": [
-        "blanco",
-        "rosa-palo",
-        "azul-niebla",
-        "mostaza",
-        "salvia"
-      ],
-      "personalizable": true,
-      "compatible": [],
-      "plazo_dias": 3,
-      "marcas": [
-        "destacado"
-      ],
-      "fecha_alta": "2026-12-25",
-      "ejemplo": false
-    },
-    {
       "id": "placa-puerta",
       "categoria": "letras",
       "nombre": {
@@ -552,36 +509,51 @@
         "it": "Targa per porta con nome"
       },
       "descripcion_corta": {
-        "es": "Para la puerta de su habitación, con el tema que le guste.",
-        "ca": "Per a la porta de la seva habitació, amb el tema que li agradi.",
-        "en": "For their bedroom door, in the theme they love.",
-        "it": "Per la porta della sua cameretta, con il tema che preferisce."
+        "es": "Para la puerta de su habitación, con su nombre y el personaje que le guste.",
+        "ca": "Per a la porta de la seva habitació, amb el seu nom i el personatge que li agradi.",
+        "en": "For their bedroom door, with their name and the character they love.",
+        "it": "Per la porta della sua cameretta, con il suo nome e il personaggio che preferisce."
       },
       "descripcion": {
-        "es": "Una placa ligera con su nombre y un detalle del tema que elijas. También para dos o más hermanos en la misma placa.",
-        "ca": "Una placa lleugera amb el seu nom i un detall del tema que triïs. També per a dos o més germans a la mateixa placa.",
-        "en": "A light sign with their name and a detail in the theme you choose. Also available for siblings on the same sign.",
-        "it": "Una targa leggera con il suo nome e un dettaglio del tema che scegli tu. Anche per due o più fratelli sulla stessa targa."
+        "es": "Una placa ligera de unos 25 cm de ancho con su nombre en letra cursiva y un personaje o detalle: zorro, cohete, arcoíris, ballena, margarita, conejo, león, nube, dinosaurio, unicornio, elefante o corazón. Dinos en los comentarios qué personaje y qué color quieres, y si la prefieres con cordón para colgar del pomo o para pegar en la puerta. Pieza decorativa, no es un juguete.",
+        "ca": "Una placa lleugera d’uns 25 cm d’amplada amb el seu nom en lletra cursiva i un personatge o detall: guineu, coet, arc de Sant Martí, balena, margarida, conill, lleó, núvol, dinosaure, unicorn, elefant o cor. Digues-nos als comentaris quin personatge i quin color vols, i si la prefereixes amb cordó per penjar del pom o per enganxar a la porta. Peça decorativa, no és una joguina.",
+        "en": "A light sign about 25 cm wide with their name in script and a character or detail: fox, rocket, rainbow, whale, daisy, bunny, lion, cloud, dinosaur, unicorn, elephant or heart. Tell us in the comments which character and colour you'd like, and whether you prefer it with a cord to hang on the door knob or to stick on the door. Decorative piece, not a toy.",
+        "it": "Una targa leggera di circa 25 cm di larghezza con il suo nome in corsivo e un personaggio o dettaglio: volpe, razzo, arcobaleno, balena, margherita, coniglietto, leone, nuvola, dinosauro, unicorno, elefante o cuore. Dicci nei commenti quale personaggio e quale colore vuoi, e se la preferisci con cordoncino da appendere alla maniglia o da attaccare alla porta. Pezzo decorativo, non è un giocattolo."
       },
       "imagenes": [
-        "assets/placeholders/neutral-linen-4x5.svg",
-        "assets/placeholders/neutral-clay-4x5.svg"
+        "assets/fotos/Placas puerta/placa-nico.webp",
+        "assets/fotos/Placas puerta/placa-martin.webp",
+        "assets/fotos/Placas puerta/placa-gala.webp",
+        "assets/fotos/Placas puerta/placa-bruno.webp",
+        "assets/fotos/Placas puerta/placa-cloe.webp",
+        "assets/fotos/Placas puerta/placa-valentina.webp",
+        "assets/fotos/Placas puerta/placa-sebastian.webp",
+        "assets/fotos/Placas puerta/placa-lucia.webp",
+        "assets/fotos/Placas puerta/placa-mateo.webp",
+        "assets/fotos/Placas puerta/placa-sofia.webp",
+        "assets/fotos/Placas puerta/placa-alejandro.webp",
+        "assets/fotos/Placas puerta/placa-vera.webp"
       ],
-      "precio": 12,
+      "precio": null,
       "medidas": null,
       "colores": [
-        "madera",
-        "blanco",
-        "rosa-palo",
+        "salvia",
+        "terracota",
         "azul-niebla",
-        "salvia"
+        "rosa-palo"
       ],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 3,
+      "plazo_dias": 5,
       "marcas": [],
-      "fecha_alta": "2026-12-25",
-      "ejemplo": false
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "placa de puerta",
+        "ca": "placa de porta",
+        "en": "door sign",
+        "it": "targa per porta"
+      }
     },
     {
       "id": "maceta-profes",

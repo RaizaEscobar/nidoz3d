@@ -27,14 +27,6 @@ window.NIDOZ_MEDIA = {
       'assets/placeholders/neutral-linen-4x5.svg',
       'assets/placeholders/neutral-sand-4x5.svg'
     ],
-    'adorno-tarta-nombre': [
-      'assets/placeholders/neutral-clay-4x5.svg',
-      'assets/placeholders/neutral-sand-4x5.svg'
-    ],
-    'placa-puerta': [
-      'assets/placeholders/neutral-linen-4x5.svg',
-      'assets/placeholders/neutral-clay-4x5.svg'
-    ],
     'maceta-profes': [
       'assets/placeholders/neutral-sage-4x5.svg',
       'assets/placeholders/neutral-linen-4x5.svg'
