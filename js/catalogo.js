@@ -2038,7 +2038,7 @@
     if (prod.id === 'letra-decorada') {
       return openLetraCustomizer(prod);
     }
-    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol') {
+    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol' || prod.id === 'letra-ratan' || prod.id === 'letra-corazones' || prod.id === 'letra-nube') {
       return openFloralCustomizer(prod);
     }
 

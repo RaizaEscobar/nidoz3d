@@ -12,7 +12,7 @@ window.NIDOZ_MEDIA = {
 
   categorias: {
     cumpleanos: 'assets/fotos/Stand/cumple-figuras.webp',
-    letras: 'assets/placeholders/neutral-sand-4x5.svg',
+    letras: 'assets/fotos/categoria-letras.webp',
     regalos: 'assets/placeholders/neutral-linen-4x5.svg',
     etiquetas: 'assets/placeholders/neutral-sage-4x5.svg'
   },
@@ -23,10 +23,6 @@ window.NIDOZ_MEDIA = {
       'assets/fotos/Stand/cumple-figuras.webp',
       'assets/fotos/Stand/unicornio-detalle.webp'
     ],
-    'letra-decorada': [
-      'assets/placeholders/neutral-sand-4x5.svg',
-      'assets/placeholders/neutral-clay-4x5.svg'
-    ],
     'jarron-decorativo': [
       'assets/placeholders/neutral-linen-4x5.svg',
       'assets/placeholders/neutral-sand-4x5.svg'
@@ -34,10 +30,6 @@ window.NIDOZ_MEDIA = {
     'adorno-tarta-nombre': [
       'assets/placeholders/neutral-clay-4x5.svg',
       'assets/placeholders/neutral-sand-4x5.svg'
-    ],
-    'inicial-nombre': [
-      'assets/placeholders/neutral-sand-4x5.svg',
-      'assets/placeholders/neutral-linen-4x5.svg'
     ],
     'placa-puerta': [
       'assets/placeholders/neutral-linen-4x5.svg',

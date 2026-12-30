@@ -318,6 +318,145 @@
       }
     },
     {
+      "id": "letra-ratan",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Letra ratán con nombre",
+        "ca": "Lletra rotang amb nom",
+        "en": "Rattan letter with name",
+        "it": "Lettera rattan con nome"
+      },
+      "descripcion_corta": {
+        "es": "Su inicial con relieve de ratán, marco de color y su nombre efecto madera.",
+        "ca": "La seva inicial amb relleu de rotang, marc de color i el seu nom efecte fusta.",
+        "en": "Their initial with a rattan relief, a coloured frame and their name in a wood look.",
+        "it": "La sua iniziale con rilievo in rattan, cornice colorata e il suo nome effetto legno."
+      },
+      "descripcion": {
+        "es": "Una inicial grande de unos 25 cm con el trenzado de ratán en relieve y un marco liso alrededor. El nombre va en letra cursiva color madera sobre una silueta clara. Dinos en los comentarios de qué color quieres el marco. Pieza decorativa, no es un juguete.",
+        "ca": "Una inicial gran d’uns 25 cm amb el trenat de rotang en relleu i un marc llis al voltant. El nom va en lletra cursiva color fusta sobre una silueta clara. Digues-nos als comentaris de quin color vols el marc. Peça decorativa, no és una joguina.",
+        "en": "A large initial of about 25 cm with a raised rattan weave and a smooth frame around it. The name is in wood-coloured script on a light outline. Tell us in the comments which colour you'd like for the frame. Decorative piece, not a toy.",
+        "it": "Una grande iniziale di circa 25 cm con l’intreccio di rattan in rilievo e una cornice liscia tutt’intorno. Il nome è in corsivo color legno su una sagoma chiara. Dicci nei commenti di che colore vuoi la cornice. Pezzo decorativo, non è un giocattolo."
+      },
+      "imagenes": [
+        "assets/fotos/Letras Textura/ratan-aurora.webp",
+        "assets/fotos/Letras Textura/ratan-gala.webp",
+        "assets/fotos/Letras Textura/ratan-daniele.webp",
+        "assets/fotos/Letras Textura/ratan-tomas.webp",
+        "assets/fotos/Letras Textura/ratan-mateo.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "crema",
+        "madera",
+        "rosa-palo"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "letra ratán",
+        "ca": "lletra rotang",
+        "en": "rattan letter",
+        "it": "lettera rattan"
+      }
+    },
+    {
+      "id": "letra-corazones",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Letra corazones con nombre",
+        "ca": "Lletra cors amb nom",
+        "en": "Hearts letter with name",
+        "it": "Lettera cuori con nome"
+      },
+      "descripcion_corta": {
+        "es": "Su inicial llena de corazones en relieve, con su nombre.",
+        "ca": "La seva inicial plena de cors en relleu, amb el seu nom.",
+        "en": "Their initial covered in raised hearts, with their name.",
+        "it": "La sua iniziale piena di cuori in rilievo, con il suo nome."
+      },
+      "descripcion": {
+        "es": "Una inicial grande de unos 25 cm cubierta de corazones en relieve, en un solo color. El nombre va en letra cursiva blanca con sombra. Dinos en los comentarios de qué color quieres la letra. Pieza decorativa, no es un juguete.",
+        "ca": "Una inicial gran d’uns 25 cm coberta de cors en relleu, d’un sol color. El nom va en lletra cursiva blanca amb ombra. Digues-nos als comentaris de quin color vols la lletra. Peça decorativa, no és una joguina.",
+        "en": "A large initial of about 25 cm covered in raised hearts, in a single colour. The name is in white script with a shadow. Tell us in the comments which colour you'd like for the letter. Decorative piece, not a toy.",
+        "it": "Una grande iniziale di circa 25 cm coperta di cuori in rilievo, in un solo colore. Il nome è in corsivo bianco con ombra. Dicci nei commenti di che colore vuoi la lettera. Pezzo decorativo, non è un giocattolo."
+      },
+      "imagenes": [
+        "assets/fotos/Letras Textura/corazones-julia.webp",
+        "assets/fotos/Letras Textura/corazones-ingrid.webp",
+        "assets/fotos/Letras Textura/corazones-santiago.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "rosa-palo",
+        "mostaza"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "letra corazones",
+        "ca": "lletra cors",
+        "en": "hearts letter",
+        "it": "lettera cuori"
+      }
+    },
+    {
+      "id": "letra-nube",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Letra con nube y nombre",
+        "ca": "Lletra amb núvol i nom",
+        "en": "Letter with cloud and name",
+        "it": "Lettera con nuvola e nome"
+      },
+      "descripcion_corta": {
+        "es": "Su inicial lisa con una nube con su nombre y dos estrellitas.",
+        "ca": "La seva inicial llisa amb un núvol amb el seu nom i dues estrelletes.",
+        "en": "Their plain initial with a cloud bearing their name and two little stars.",
+        "it": "La sua iniziale liscia con una nuvola con il suo nome e due stelline."
+      },
+      "descripcion": {
+        "es": "Una inicial grande de unos 25 cm, lisa y en el color que elijas, con una nube blanca con su nombre y dos estrellitas. Sencilla y bonita para cualquier habitación. Dinos en los comentarios de qué color quieres la letra. Pieza decorativa, no es un juguete.",
+        "ca": "Una inicial gran d’uns 25 cm, llisa i del color que triïs, amb un núvol blanc amb el seu nom i dues estrelletes. Senzilla i bonica per a qualsevol habitació. Digues-nos als comentaris de quin color vols la lletra. Peça decorativa, no és una joguina.",
+        "en": "A large initial of about 25 cm, plain and in the colour you choose, with a white cloud bearing their name and two little stars. Simple and lovely for any room. Tell us in the comments which colour you'd like for the letter. Decorative piece, not a toy.",
+        "it": "Una grande iniziale di circa 25 cm, liscia e nel colore che scegli, con una nuvola bianca con il suo nome e due stelline. Semplice e bella per qualsiasi cameretta. Dicci nei commenti di che colore vuoi la lettera. Pezzo decorativo, non è un giocattolo."
+      },
+      "imagenes": [
+        "assets/fotos/Letras Textura/nube-lucia.webp",
+        "assets/fotos/Letras Textura/nube-angelo.webp",
+        "assets/fotos/Letras Textura/nube-matilde.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "lila",
+        "azul-niebla",
+        "verde"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "letra con nube",
+        "ca": "lletra amb núvol",
+        "en": "letter with cloud",
+        "it": "lettera con nuvola"
+      }
+    },
+    {
       "id": "jarron-decorativo",
       "categoria": "regalos",
       "nombre": {
@@ -400,47 +539,6 @@
       "marcas": [
         "destacado"
       ],
-      "fecha_alta": "2026-12-25",
-      "ejemplo": false
-    },
-    {
-      "id": "inicial-nombre",
-      "categoria": "letras",
-      "nombre": {
-        "es": "Inicial con nombre",
-        "ca": "Inicial amb nom",
-        "en": "Initial with name",
-        "it": "Iniziale con nome"
-      },
-      "descripcion_corta": {
-        "es": "Su inicial con el nombre en relieve, en dos colores.",
-        "ca": "La seva inicial amb el nom en relleu, en dos colors.",
-        "en": "Their initial with the name in relief, in two colors.",
-        "it": "La sua iniziale con il nome in rilievo, in due colori."
-      },
-      "descripcion": {
-        "es": "La versión sencilla: su inicial con el nombre en relieve. Eliges el color de la letra y el del nombre.",
-        "ca": "La versió senzilla: la seva inicial amb el nom en relleu. Tries el color de la lletra i el del nom.",
-        "en": "The simple version: their initial with the name in relief. You choose the color of the letter and of the name.",
-        "it": "La versione semplice: la sua iniziale con il nome in rilievo. Scegli il colore della lettera e quello del nome."
-      },
-      "imagenes": [
-        "assets/placeholders/neutral-sand-4x5.svg",
-        "assets/placeholders/neutral-linen-4x5.svg"
-      ],
-      "precio": 10,
-      "medidas": null,
-      "colores": [
-        "madera",
-        "terracota",
-        "salvia",
-        "rosa-palo",
-        "azul-niebla"
-      ],
-      "personalizable": true,
-      "compatible": [],
-      "plazo_dias": 3,
-      "marcas": [],
       "fecha_alta": "2026-12-25",
       "ejemplo": false
     },
