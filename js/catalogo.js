@@ -57,6 +57,10 @@
       clearFilters: 'Limpiar filtros',
       noResultsTitle: 'Ninguna pieza encaja con esos filtros',
       noResultsDesc: 'Prueba a quitar algún filtro o escríbeme y lo diseñamos a medida para tu casa.',
+      filterOccasion: 'Ocasión',
+      filterAllOccasions: 'Todas las ocasiones',
+      comingSoonTitle: 'Muy pronto',
+      comingSoonDesc: 'Estoy preparando los diseños. Si tienes una idea, escríbeme y lo hacemos a medida.',
       specsMeasures: 'Medidas',
       specsColors: 'Colores disponibles',
       specsCustomizable: 'Personalización',
@@ -138,6 +142,10 @@
       clearFilters: 'Netejar filtres',
       noResultsTitle: 'Cap peça coincideix amb aquests filtres',
       noResultsDesc: 'Prova de treure algun filtre o escriu-me i ho dissenyem a mida per a casa teva.',
+      filterOccasion: 'Ocasió',
+      filterAllOccasions: 'Totes les ocasions',
+      comingSoonTitle: 'Molt aviat',
+      comingSoonDesc: 'Estic preparant els dissenys. Si tens una idea, escriu-me i ho fem a mida.',
       specsMeasures: 'Mides',
       specsColors: 'Colors disponibles',
       specsCustomizable: 'Personalització',
@@ -219,6 +227,10 @@
       clearFilters: 'Clear filters',
       noResultsTitle: 'No pieces match those filters',
       noResultsDesc: 'Try clearing a filter or message me and we’ll design it to fit your home.',
+      filterOccasion: 'Occasion',
+      filterAllOccasions: 'All occasions',
+      comingSoonTitle: 'Coming soon',
+      comingSoonDesc: 'I\'m preparing the designs. If you have an idea, message me and we\'ll make it to order.',
       specsMeasures: 'Dimensions',
       specsColors: 'Available colors',
       specsCustomizable: 'Customization',
@@ -300,6 +312,10 @@
       clearFilters: 'Cancella filtri',
       noResultsTitle: 'Nessun pezzo corrisponde a questi filtri',
       noResultsDesc: 'Prova a rimuovere qualche filtro oppure scrivimi e lo progettiamo su misura per casa tua.',
+      filterOccasion: 'Occasione',
+      filterAllOccasions: 'Tutte le occasioni',
+      comingSoonTitle: 'Molto presto',
+      comingSoonDesc: 'Sto preparando i disegni. Se hai un’idea, scrivimi e la realizziamo su misura.',
       specsMeasures: 'Misure',
       specsColors: 'Colori disponibili',
       specsCustomizable: 'Personalizzazione',
@@ -428,7 +444,7 @@
   var state = {
     categoryId: '',
     productId: null,
-    filters: { color: '', personalizable: '', compatible: '', precio: '' },
+    filters: { color: '', personalizable: '', compatible: '', precio: '', ocasion: '' },
     sort: 'destacados',
     slideIndex: 0,
     navDepth: 0
@@ -552,7 +568,7 @@
 
   function selectCategory(catId, shouldScroll) {
     state.categoryId = catId || '';
-    state.filters = { color: '', personalizable: '', compatible: '', precio: '' };
+    state.filters = { color: '', personalizable: '', compatible: '', precio: '', ocasion: '' };
     renderCategories();
     renderToolbar();
     renderProducts();
@@ -570,15 +586,20 @@
   // =========================================================================
   // 2. Barra horizontal de filtros + ordenación
   // =========================================================================
+  function enCategoria(p, catId) {
+    return p.categoria === catId || (p.categorias_extra || []).indexOf(catId) !== -1;
+  }
+
   function getScopedProducts() {
     if (!state.categoryId) return catalog.productos.slice();
-    return catalog.productos.filter(function (p) { return p.categoria === state.categoryId; });
+    return catalog.productos.filter(function (p) { return enCategoria(p, state.categoryId); });
   }
 
   function hasActiveFilters() {
     return Boolean(
       state.categoryId ||
       state.filters.color ||
+      state.filters.ocasion ||
       state.filters.personalizable ||
       state.filters.compatible ||
       state.filters.precio
@@ -622,6 +643,20 @@
           }).join('') +
         '</select>' +
       '</label>';
+
+    var curCat = catalog.categorias.filter(function (c) { return c.id === state.categoryId; })[0];
+    if (curCat && curCat.ocasiones && curCat.ocasiones.length) {
+      controlsHtml +=
+        '<label class="filter-item">' +
+          '<span>' + escapeHtml(t.filterOccasion) + '</span>' +
+          '<select id="filter-ocasion">' +
+            '<option value="">' + escapeHtml(t.filterAllOccasions) + '</option>' +
+            curCat.ocasiones.map(function (o) {
+              return '<option value="' + escapeHtml(o.id) + '"' + (state.filters.ocasion === o.id ? ' selected' : '') + '>' + escapeHtml(tr(o.nombre)) + '</option>';
+            }).join('') +
+          '</select>' +
+        '</label>';
+    }
 
     if (colorSet.length > 1) {
       controlsHtml +=
@@ -700,6 +735,7 @@
     };
 
     bind('filter-category', function (e) { selectCategory(e.target.value, false); });
+    bind('filter-ocasion', function (e) { state.filters.ocasion = e.target.value; renderProducts(); });
     bind('filter-color', function (e) { state.filters.color = e.target.value; renderProducts(); });
     bind('filter-custom', function (e) { state.filters.personalizable = e.target.value; renderProducts(); });
     bind('filter-compat', function (e) { state.filters.compatible = e.target.value; renderProducts(); });
@@ -712,7 +748,7 @@
 
   function resetAllFilters() {
     state.categoryId = '';
-    state.filters = { color: '', personalizable: '', compatible: '', precio: '' };
+    state.filters = { color: '', personalizable: '', compatible: '', precio: '', ocasion: '' };
     renderCategories();
     renderToolbar();
     renderProducts();
@@ -726,6 +762,7 @@
   // =========================================================================
   function filterAndSortProducts(list) {
     var filtered = list.filter(function (p) {
+      if (state.filters.ocasion && p.ocasion !== state.filters.ocasion) return false;
       if (state.filters.color && (p.colores || []).indexOf(state.filters.color) === -1) return false;
       if (state.filters.personalizable === 'si' && !p.personalizable) return false;
       if (state.filters.personalizable === 'no' && p.personalizable) return false;
@@ -781,6 +818,15 @@
     var clearBtn = document.getElementById('btn-clear-filters');
     if (clearBtn) clearBtn.hidden = !hasActiveFilters();
 
+    if (visible.length === 0 && state.filters.ocasion && !getScopedProducts().some(function (p) { return p.ocasion === state.filters.ocasion; })) {
+      productsGridEl.innerHTML =
+        '<div class="empty-state">' +
+          '<p class="empty-state__title">' + escapeHtml(t.comingSoonTitle) + '</p>' +
+          '<p class="empty-state__desc">' + escapeHtml(t.comingSoonDesc) + '</p>' +
+        '</div>';
+      return;
+    }
+
     if (visible.length === 0) {
       productsGridEl.innerHTML =
         '<div class="empty-state">' +
@@ -807,7 +853,7 @@
 
       return (
         '<article class="shop-card' + (secondaryImg ? ' has-alt-img' : '') + '">' +
-          '<button class="shop-card__btn" type="button" data-cat-id="' + escapeHtml(p.categoria) + '" data-prod-id="' + escapeHtml(p.id) + '">' +
+          '<button class="shop-card__btn" type="button" data-cat-id="' + escapeHtml(state.categoryId && enCategoria(p, state.categoryId) ? state.categoryId : p.categoria) + '" data-prod-id="' + escapeHtml(p.id) + '">' +
             '<div class="shop-card__media">' +
               '<img class="shop-card__img shop-card__img--primary" src="' + escapeHtml(primaryImg) + '" alt="' + escapeHtml(name) + '" width="800" height="1000" sizes="(max-width: 679px) 50vw, (max-width: 1023px) 33vw, 25vw" loading="lazy">' +
               (secondaryImg ? '<img class="shop-card__img shop-card__img--secondary" src="' + escapeHtml(secondaryImg) + '" alt="" width="800" height="1000" sizes="(max-width: 679px) 50vw, (max-width: 1023px) 33vw, 25vw" loading="lazy" aria-hidden="true">' : '') +
@@ -1945,11 +1991,22 @@
     it: { coment: 'Commenti (facoltativo)', comentPh: 'Per esempio: un altro colore di fondo, una lettera diversa dall’iniziale…', inicial: function (l) { return 'La lettera grande è l’iniziale del nome: ' + l + '.'; },
       wa: function (tipo, n, l, c, fecha, precio, url) { return 'Ciao! Vorrei una ' + tipo + ' ' + l + ' con il nome ' + n + '.' + (c ? ' Commenti: ' + c + '.' : '') + ' Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. ' + url; } }
   };
+  var FLORAL_T2 = {
+    es: { ph: 'Por ejemplo: el color que prefieres, o cualquier detalle que quieras contarnos…',
+      wa: function (tipo, n, c, fecha, precio, url) { return '¡Hola! Quiero ' + tipo + (n ? ' con el nombre ' + n : '') + '.' + (c ? ' Comentarios: ' + c + '.' : '') + ' Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ' + url; } },
+    ca: { ph: 'Per exemple: el color que prefereixes, o qualsevol detall que ens vulguis explicar…',
+      wa: function (tipo, n, c, fecha, precio, url) { return 'Hola! Vull ' + tipo + (n ? ' amb el nom ' + n : '') + '.' + (c ? ' Comentaris: ' + c + '.' : '') + ' Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. ' + url; } },
+    en: { ph: 'For example: the colour you prefer, or any detail you would like to tell us…',
+      wa: function (tipo, n, c, fecha, precio, url) { return 'Hi! I’d like ' + tipo + (n ? ' with the name ' + n : '') + '.' + (c ? ' Comments: ' + c + '.' : '') + ' Needed by: ' + fecha + '. Website price: ' + precio + '. ' + url; } },
+    it: { ph: 'Per esempio: il colore che preferisci, o qualsiasi dettaglio che vuoi raccontarci…',
+      wa: function (tipo, n, c, fecha, precio, url) { return 'Ciao! Vorrei ' + tipo + (n ? ' con il nome ' + n : '') + '.' + (c ? ' Commenti: ' + c + '.' : '') + ' Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. ' + url; } }
+  };
   function openFloralCustomizer(prod) {
     cierraNubeVista();
     var name = tr(prod.nombre), desc = tr(prod.descripcion), images = getProductImages(prod);
     var waNumber = (window.NIDOZ_CONFIG && window.NIDOZ_CONFIG.WHATSAPP_NUMBER) || '34600000000';
-    var FT = FLORAL_T[LANG] || FLORAL_T.es;
+    var FT = FLORAL_T[LANG] || FLORAL_T.es, FT2 = FLORAL_T2[LANG] || FLORAL_T2.es;
+    var esLetra = prod.id.indexOf('letra-') === 0, sinNombre = !!prod.sin_nombre;
     var st = { nombre: '', coment: '', fecha: '' };
     prodBodyEl.innerHTML =
       '<div class="customizer">' +
@@ -1960,15 +2017,15 @@
             '<p class="product-detail__price" id="cust-price"></p>' +
             '<p class="product-detail__desc">' + escapeHtml(desc) + '</p>' +
           '</div>' +
-          '<div class="cust-field">' +
+          '<div class="cust-field"' + (sinNombre ? ' hidden' : '') + '>' +
             '<div class="cust-field__top"><label class="cust-label" for="cust-name">' + escapeHtml(t.custNameLabel) + ' <span aria-hidden="true">*</span></label><span class="cust-counter" id="cust-counter">0/12</span></div>' +
-            '<input class="cust-input" type="text" id="cust-name" maxlength="12" required autocomplete="off" placeholder="' + escapeHtml(t.custNamePlaceholder) + '" aria-describedby="cust-name-error floral-hint">' +
+            '<input class="cust-input" type="text" id="cust-name" maxlength="12"' + (sinNombre ? '' : ' required') + ' autocomplete="off" placeholder="' + escapeHtml(t.custNamePlaceholder) + '" aria-describedby="cust-name-error floral-hint">' +
             '<p class="cust-hint" id="floral-hint"></p>' +
             '<p class="cust-error" id="cust-name-error" aria-live="polite"></p>' +
           '</div>' +
           '<div class="cust-field">' +
             '<label class="cust-label" for="cust-coment">' + escapeHtml(FT.coment) + '</label>' +
-            '<textarea class="cust-input" id="cust-coment" rows="3" maxlength="300" placeholder="' + escapeHtml(FT.comentPh) + '"></textarea>' +
+            '<textarea class="cust-input" id="cust-coment" rows="3" maxlength="300" placeholder="' + escapeHtml(esLetra ? FT.comentPh : FT2.ph) + '"></textarea>' +
           '</div>' +
           '<div class="cust-field">' +
             '<label class="cust-label" for="cust-date">' + escapeHtml(t.custDateLabel) + '</label>' +
@@ -1991,11 +2048,12 @@
       var nom = st.nombre.trim(), ini = inicialDe(nom);
       $('cust-counter').textContent = st.nombre.length + '/12';
       $('cust-price').textContent = priceLabel();
-      $('floral-hint').textContent = ini ? FT.inicial(ini) : '';
+      $('floral-hint').textContent = (ini && esLetra) ? FT.inicial(ini) : '';
       var wd = countWorkingDaysFromTomorrow(st.fecha), req = (prod.plazo_dias || 5) + 2, warn = $('cust-date-warning');
       warn.textContent = st.fecha && st.fecha < todayIso() ? t.custDatePast : (wd !== null && wd < req ? t.custDateTight : '');
       var tipo = (tr(prod.tipo_wa) || name).toLowerCase();
-      var msg = FT.wa(tipo, nom || '…', ini || '…', st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href);
+      var msg = esLetra ? FT.wa(tipo, nom || '…', ini || '…', st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href)
+        : FT2.wa(tipo, sinNombre ? '' : (nom || '…'), st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href);
       waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg));
     }
     $('cust-form').addEventListener('submit', function (e) { e.preventDefault(); });
@@ -2003,7 +2061,7 @@
     $('cust-form').addEventListener('change', function (e) { if (e.target.id === 'cust-date') { st.fecha = e.target.value; actualiza(); } });
     $('cust-date').min = todayIso();
     waBtn.addEventListener('click', function (e) {
-      if (!nameInput.value.trim()) { e.preventDefault(); $('cust-name-error').textContent = t.custNameRequired; nameInput.focus(); }
+      if (!sinNombre && !nameInput.value.trim()) { e.preventDefault(); $('cust-name-error').textContent = t.custNameRequired; nameInput.focus(); }
       else $('cust-name-error').textContent = '';
     });
     var shareBtn = $('btn-share-product'), shareLabel = $('share-btn-label');
@@ -2022,7 +2080,7 @@
 
   function openProductModal(catId, prodId) {
     var prod = catalog.productos.find(function (p) {
-      return p.id === prodId && (!catId || p.categoria === catId);
+      return p.id === prodId && (!catId || enCategoria(p, catId));
     });
     if (!prod) return false;
 
@@ -2038,7 +2096,7 @@
     if (prod.id === 'letra-decorada') {
       return openLetraCustomizer(prod);
     }
-    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol' || prod.id === 'letra-ratan' || prod.id === 'letra-corazones' || prod.id === 'letra-nube' || prod.id === 'placa-puerta') {
+    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol' || prod.id === 'letra-ratan' || prod.id === 'letra-corazones' || prod.id === 'letra-nube' || prod.id === 'placa-puerta' || prod.id === 'corazones-iniciales' || prod.id === 'corazon-acanalado' || prod.id === 'set-jarron' || prod.id === 'jarron-decorativo' || prod.id === 'soporte-castillo' || prod.id === 'soporte-ondulado') {
       return openFloralCustomizer(prod);
     }
 
@@ -2190,12 +2248,13 @@
     if (raw.indexOf('productos/') === 0) {
       var parts = raw.split('/').filter(Boolean);
       var catId = parts[1] || '';
+      if (catId === 'cumpleanos') catId = 'celebraciones';
       var prodId = parts[2] || '';
 
       var validCat = catalog.categorias.some(function (c) { return c.id === catId; });
       if (validCat && state.categoryId !== catId) {
         state.categoryId = catId;
-        state.filters = { color: '', personalizable: '', compatible: '', precio: '' };
+        state.filters = { color: '', personalizable: '', compatible: '', precio: '', ocasion: '' };
         renderCategories();
         renderToolbar();
         renderProducts();

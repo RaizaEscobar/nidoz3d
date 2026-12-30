@@ -11,21 +11,18 @@ window.NIDOZ_MEDIA = {
   sobreMi: 'assets/fotos/Stand/sobre-mi-tarta-unicornio.webp',
 
   categorias: {
-    cumpleanos: 'assets/fotos/Stand/cumple-figuras.webp',
+    celebraciones: 'assets/fotos/Stand/cumple-figuras.webp',
     letras: 'assets/fotos/categoria-letras.webp',
-    regalos: 'assets/placeholders/neutral-linen-4x5.svg',
+    regalos: 'assets/fotos/Jarron japandi/jarron-1.webp',
     etiquetas: 'assets/placeholders/neutral-sage-4x5.svg'
   },
 
   productos: {
     'soporte-tarta-nombre': [
+      'assets/fotos/Stand/cumple-tarta.webp',
       'assets/fotos/Stand/cumple-zoe.webp',
       'assets/fotos/Stand/cumple-figuras.webp',
       'assets/fotos/Stand/unicornio-detalle.webp'
-    ],
-    'jarron-decorativo': [
-      'assets/placeholders/neutral-linen-4x5.svg',
-      'assets/placeholders/neutral-sand-4x5.svg'
     ],
     'maceta-profes': [
       'assets/placeholders/neutral-sage-4x5.svg',

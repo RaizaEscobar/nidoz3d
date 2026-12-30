@@ -1,21 +1,41 @@
 {
   "categorias": [
     {
-      "id": "cumpleanos",
+      "id": "celebraciones",
       "nombre": {
-        "es": "Cumpleaños",
-        "ca": "Aniversaris",
-        "en": "Birthdays",
-        "it": "Compleanni"
+        "es": "Celebraciones",
+        "ca": "Celebracions",
+        "en": "Celebrations",
+        "it": "Feste"
       },
       "descripcion": {
-        "es": "Soportes de tarta con su nombre y figura.",
-        "ca": "Suports de pastís amb el seu nom i figura.",
-        "en": "Cake stands with their name and figure.",
-        "it": "Alzatine per torta con il suo nome e figura."
+        "es": "Para sus días especiales: cumpleaños, San Valentín y más.",
+        "ca": "Per als seus dies especials: aniversaris, Sant Valentí i més.",
+        "en": "For their special days: birthdays, Valentine's Day and more.",
+        "it": "Per i giorni speciali: compleanni, San Valentino e altro."
       },
       "imagen": "assets/placeholders/neutral-clay-4x5.svg",
-      "orden": 1
+      "orden": 1,
+      "ocasiones": [
+        {
+          "id": "cumpleanos",
+          "nombre": {
+            "es": "Cumpleaños",
+            "ca": "Aniversaris",
+            "en": "Birthdays",
+            "it": "Compleanni"
+          }
+        },
+        {
+          "id": "san-valentin",
+          "nombre": {
+            "es": "San Valentín",
+            "ca": "Sant Valentí",
+            "en": "Valentine's Day",
+            "it": "San Valentino"
+          }
+        }
+      ]
     },
     {
       "id": "letras",
@@ -48,7 +68,7 @@
         "en": "Vases and planters to give or to keep.",
         "it": "Vasi e portavasi da regalare o per casa."
       },
-      "imagen": "assets/placeholders/neutral-linen-4x5.svg",
+      "imagen": "assets/fotos/Jarron japandi/jarron-1.webp",
       "orden": 3
     },
     {
@@ -72,7 +92,8 @@
   "productos": [
     {
       "id": "soporte-tarta-nombre",
-      "categoria": "cumpleanos",
+      "categoria": "celebraciones",
+      "ocasion": "cumpleanos",
       "nombre": {
         "es": "Soporte de tarta con nombre",
         "ca": "Suport de pastís amb nom",
@@ -92,6 +113,7 @@
         "it": "Un’alzatina con il suo nome e una figura del tema che scegli tu. L’alzatina si conserva e a ogni compleanno cambi solo la figura. La torta va sempre appoggiata su una base adatta agli alimenti, mai direttamente sul pezzo. Le figure sono decorative, non sono giocattoli."
       },
       "imagenes": [
+        "assets/fotos/Stand/cumple-tarta.webp",
         "assets/fotos/Stand/cumple-zoe.webp",
         "assets/fotos/Stand/cumple-figuras.webp",
         "assets/fotos/Stand/unicornio-detalle.webp"
@@ -112,6 +134,247 @@
       ],
       "fecha_alta": "2026-12-25",
       "ejemplo": false
+    },
+    {
+      "id": "soporte-castillo",
+      "categoria": "celebraciones",
+      "nombre": {
+        "es": "Soporte de tarta castillo con nombre",
+        "ca": "Suport de pastís castell amb nom",
+        "en": "Castle cake stand with name",
+        "it": "Alzatina castello con nome"
+      },
+      "descripcion_corta": {
+        "es": "Un castillo de cuento alrededor de la columna, con su nombre.",
+        "ca": "Un castell de conte al voltant de la columna, amb el seu nom.",
+        "en": "A fairytale castle around the column, with their name.",
+        "it": "Un castello da fiaba intorno alla colonna, con il suo nome."
+      },
+      "descripcion": {
+        "es": "Un soporte de tarta con un castillo de cuento alrededor de la columna y una base de nubes. Va siempre personalizado con su nombre en el canto de la bandeja. Escribe el nombre en el campo del nombre y dinos en los comentarios si lo prefieres en tonos rosa o en verde y terracota. Coloca la tarta siempre sobre su cartón o un plato, no directamente sobre el soporte. Pieza decorativa.",
+        "ca": "Un suport de pastís amb un castell de conte al voltant de la columna i una base de núvols. Sempre va personalitzat amb el seu nom al cantell de la safata. Escriu el nom al camp del nom i digues-nos als comentaris si el prefereixes en tons rosa o en verd i terracota. Posa sempre el pastís sobre el seu cartró o un plat, no directament sobre el suport. Peça decorativa.",
+        "en": "A cake stand with a fairytale castle around the column and a base of clouds. It always comes personalised with their name on the edge of the top plate. Type the name in the name field and tell us in the comments whether you prefer pink tones or green and terracotta. Always place the cake on its board or a plate, never directly on the stand. Decorative piece.",
+        "it": "Un’alzatina con un castello da fiaba intorno alla colonna e una base di nuvole. È sempre personalizzata con il suo nome sul bordo del piatto. Scrivi il nome nel campo del nome e dicci nei commenti se la preferisci nei toni del rosa o in verde e terracotta. Appoggia sempre la torta sul suo cartoncino o su un piatto, mai direttamente sull’alzatina. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/Stand castillo/castillo-tarta.webp",
+        "assets/fotos/Stand castillo/castillo-verde-zoe.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "rosa-palo",
+        "salvia",
+        "terracota"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "un soporte de tarta castillo",
+        "ca": "un suport de pastís castell",
+        "en": "a castle cake stand",
+        "it": "un’alzatina castello"
+      },
+      "ocasion": "cumpleanos"
+    },
+    {
+      "id": "soporte-ondulado",
+      "categoria": "celebraciones",
+      "nombre": {
+        "es": "Soporte ondulado",
+        "ca": "Suport ondulat",
+        "en": "Wavy stand",
+        "it": "Alzatina ondulata"
+      },
+      "descripcion_corta": {
+        "es": "Plataforma de borde ondulado sobre patitas redondas acanaladas.",
+        "ca": "Plataforma de vora ondulada sobre potetes rodones acanalades.",
+        "en": "Wavy-edged platform on round ribbed feet.",
+        "it": "Piattaforma dal bordo ondulato su piedini tondi a coste."
+      },
+      "descripcion": {
+        "es": "Una plataforma baja de borde ondulado sobre patitas redondas acanaladas, en dos colores a elegir. Sirve como soporte de tarta, para servir aperitivos o como bandeja para decorar una estantería o un tocador. Dinos en los comentarios los colores de la plataforma y de las patitas. Si la usas para comida, ponla siempre sobre un plato o en cuencos. Pieza decorativa.",
+        "ca": "Una plataforma baixa de vora ondulada sobre potetes rodones acanalades, en dos colors a triar. Serveix com a suport de pastís, per servir aperitius o com a safata per decorar un prestatge o un tocador. Digues-nos als comentaris els colors de la plataforma i de les potetes. Si la fas servir per a menjar, posa’l sempre sobre un plat o en bols. Peça decorativa.",
+        "en": "A low wavy-edged platform on round ribbed feet, in two colours of your choice. Use it as a cake stand, to serve snacks or as a tray to style a shelf or dressing table. Tell us in the comments the colours for the platform and the feet. If you use it for food, always put it on a plate or in bowls. Decorative piece.",
+        "it": "Una piattaforma bassa dal bordo ondulato su piedini tondi a coste, in due colori a scelta. Si usa come alzatina per torte, per servire aperitivi o come vassoio per decorare una mensola o una toeletta. Dicci nei commenti i colori della piattaforma e dei piedini. Se la usi per il cibo, mettilo sempre su un piatto o in ciotole. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/stand redondo/ondulado-pie.webp",
+        "assets/fotos/stand redondo/ondulado-aperitivos.webp",
+        "assets/fotos/stand redondo/ondulado-terracota.webp",
+        "assets/fotos/stand redondo/ondulado-salvia.webp",
+        "assets/fotos/stand redondo/ondulado-colores.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "terracota",
+        "salvia",
+        "lila",
+        "mostaza",
+        "azul-niebla"
+      ],
+      "personalizable": false,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "un soporte ondulado",
+        "ca": "un suport ondulat",
+        "en": "a wavy stand",
+        "it": "un’alzatina ondulata"
+      },
+      "ocasion": "cumpleanos",
+      "categorias_extra": [
+        "regalos"
+      ],
+      "sin_nombre": true
+    },
+    {
+      "id": "corazones-iniciales",
+      "categoria": "celebraciones",
+      "nombre": {
+        "es": "Corazones entrelazados con nombres",
+        "ca": "Cors entrellaçats amb noms",
+        "en": "Interlocked hearts with names",
+        "it": "Cuori intrecciati con nomi"
+      },
+      "descripcion_corta": {
+        "es": "Dos corazones unidos sobre una base con vuestros nombres o iniciales.",
+        "ca": "Dos cors units sobre una base amb els vostres noms o inicials.",
+        "en": "Two joined hearts on a base with your names or initials.",
+        "it": "Due cuori uniti su una base con i vostri nomi o iniziali."
+      },
+      "descripcion": {
+        "es": "Dos corazones entrelazados sobre una base, con vuestros nombres o iniciales en letra cursiva. Un detalle para San Valentín, un aniversario o una boda. Escribe los nombres o las iniciales en el campo del nombre (por ejemplo «Ana ♥ Leo» o «M & J») y dinos en los comentarios los colores que prefieres. Pieza decorativa.",
+        "ca": "Dos cors entrellaçats sobre una base, amb els vostres noms o inicials en lletra cursiva. Un detall per a Sant Valentí, un aniversari o un casament. Escriu els noms o les inicials al camp del nom (per exemple «Ana ♥ Leo» o «M & J») i digues-nos als comentaris els colors que prefereixes. Peça decorativa.",
+        "en": "Two interlocked hearts on a base, with your names or initials in script. A gift for Valentine's Day, an anniversary or a wedding. Type the names or initials in the name field (for example “Ana ♥ Leo” or “M & J”) and tell us your preferred colours in the comments. Decorative piece.",
+        "it": "Due cuori intrecciati su una base, con i vostri nomi o iniziali in corsivo. Un pensiero per San Valentino, un anniversario o un matrimonio. Scrivi i nomi o le iniziali nel campo del nome (per esempio «Ana ♥ Leo» o «M & J») e dicci nei commenti i colori che preferisci. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/San Valentin/corazones-ana-leo.webp",
+        "assets/fotos/San Valentin/corazones-iniciales.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "terracota",
+        "rosa-palo"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "los corazones entrelazados",
+        "ca": "els cors entrellaçats",
+        "en": "the interlocked hearts",
+        "it": "i cuori intrecciati"
+      },
+      "ocasion": "san-valentin"
+    },
+    {
+      "id": "corazon-acanalado",
+      "categoria": "celebraciones",
+      "nombre": {
+        "es": "Corazón acanalado con iniciales",
+        "ca": "Cor acanalat amb inicials",
+        "en": "Ribbed heart with initials",
+        "it": "Cuore scanalato con iniziali"
+      },
+      "descripcion_corta": {
+        "es": "Un corazón abombado con nervios y vuestras iniciales en relieve.",
+        "ca": "Un cor bombat amb nervis i les vostres inicials en relleu.",
+        "en": "A rounded ribbed heart with your initials in relief.",
+        "it": "Un cuore bombato a coste con le vostre iniziali in rilievo."
+      },
+      "descripcion": {
+        "es": "Un corazón abombado con nervios verticales, en el color que elijas, con vuestras iniciales en relieve en la parte de abajo. Queda precioso solo o en pareja, con dos colores distintos. Escribe las iniciales en el campo del nombre (por ejemplo «B & R») y dinos en los comentarios el color, o los dos si los quieres en pareja. Pieza decorativa.",
+        "ca": "Un cor bombat amb nervis verticals, del color que triïs, amb les vostres inicials en relleu a la part de baix. Queda preciós sol o en parella, amb dos colors diferents. Escriu les inicials al camp del nom (per exemple «B & R») i digues-nos als comentaris el color, o els dos si els vols en parella. Peça decorativa.",
+        "en": "A rounded heart with vertical ribs, in the colour you choose, with your initials in relief at the bottom. Lovely alone or as a pair in two colours. Type the initials in the name field (for example “B & R”) and tell us the colour in the comments, or both if you'd like a pair. Decorative piece.",
+        "it": "Un cuore bombato a coste verticali, nel colore che scegli, con le vostre iniziali in rilievo in basso. Bellissimo da solo o in coppia, in due colori diversi. Scrivi le iniziali nel campo del nome (per esempio «B & R») e dicci nei commenti il colore, o i due se li vuoi in coppia. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/San Valentin/corazon-acanalado-br.webp",
+        "assets/fotos/San Valentin/corazon-acanalado-terracota.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "rosa-palo",
+        "salvia"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "un corazón acanalado",
+        "ca": "un cor acanalat",
+        "en": "a ribbed heart",
+        "it": "un cuore scanalato"
+      },
+      "ocasion": "san-valentin"
+    },
+    {
+      "id": "set-jarron",
+      "categoria": "celebraciones",
+      "nombre": {
+        "es": "Set jarrón, bandeja y portavelas",
+        "ca": "Set gerro, safata i portaespelmes",
+        "en": "Vase, tray and candle holder set",
+        "it": "Set vaso, vassoio e portacandela"
+      },
+      "descripcion_corta": {
+        "es": "Jarrón acanalado, bandeja y portavelas con vela LED incluida.",
+        "ca": "Gerro acanalat, safata i portaespelmes amb espelma LED inclosa.",
+        "en": "Ribbed vase, tray and candle holder with an LED tealight included.",
+        "it": "Vaso a coste, vassoio e portacandela con candela LED inclusa."
+      },
+      "descripcion": {
+        "es": "Un set acanalado en el color que elijas: jarrón para flores secas, bandeja y portavelas con un pequeño corazón. Incluye una vela LED. El portavelas es solo para velas LED: no uses velas de llama. El jarrón no es estanco, así que no le pongas agua. Si quieres vuestras iniciales en la bandeja, escríbelas en el campo del nombre, y dinos el color en los comentarios. Pieza decorativa.",
+        "ca": "Un set acanalat del color que triïs: gerro per a flors seques, safata i portaespelmes amb un petit cor. Inclou una espelma LED. El portaespelmes és només per a espelmes LED: no facis servir espelmes de flama. El gerro no és estanc, així que no hi posis aigua. Si vols les vostres inicials a la safata, escriu-les al camp del nom, i digues-nos el color als comentaris. Peça decorativa.",
+        "en": "A ribbed set in the colour you choose: a vase for dried flowers, a tray and a candle holder with a little heart. An LED tealight is included. The candle holder is for LED tealights only: do not use candles with a flame. The vase is not watertight, so don't put water in it. If you'd like your initials on the tray, type them in the name field, and tell us the colour in the comments. Decorative piece.",
+        "it": "Un set a coste nel colore che scegli: vaso per fiori secchi, vassoio e portacandela con un piccolo cuore. Include una candela LED. Il portacandela è solo per candele LED: non usare candele con fiamma. Il vaso non è stagno, quindi non metterci acqua. Se vuoi le vostre iniziali sul vassoio, scrivile nel campo del nome, e dicci il colore nei commenti. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/San Valentin/set-jarron-rosa.webp",
+        "assets/fotos/San Valentin/set-jarron-verde.webp",
+        "assets/fotos/San Valentin/set-jarron-terracota.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "rosa-palo",
+        "salvia",
+        "terracota"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "el set de jarrón, bandeja y portavelas",
+        "ca": "el set de gerro, safata i portaespelmes",
+        "en": "the vase, tray and candle holder set",
+        "it": "il set vaso, vassoio e portacandela"
+      },
+      "categorias_extra": [
+        "regalos"
+      ],
+      "ocasion": "san-valentin"
     },
     {
       "id": "nube-nombre",
@@ -173,7 +436,12 @@
         "en": "A large initial in the color you choose, also in a wood finish, with their name in white running across it, clouds, stars and a moon in relief, and a teddy bear hugging a heart sitting on the base. About 20 × 25 cm. For a shelf, a new baby or the birthday table. Decorative piece, not a toy.",
         "it": "Una grande iniziale nel colore che scegli, anche effetto legno, con il suo nome in bianco che la attraversa, nuvole, stelle e una luna in rilievo, e un orsetto che abbraccia un cuore seduto sulla base. Misura circa 20 × 25 cm. Per la mensola, una nascita o il tavolo del compleanno. Pezzo decorativo, non è un giocattolo."
       },
-      "imagenes": ["assets/fotos/Letra/letra-zoe.webp", "assets/fotos/Letra/letra-martina.webp", "assets/fotos/Letra/letra-leo.webp", "assets/fotos/Letra/letra-vera.webp"],
+      "imagenes": [
+        "assets/fotos/Letra/letra-zoe.webp",
+        "assets/fotos/Letra/letra-martina.webp",
+        "assets/fotos/Letra/letra-leo.webp",
+        "assets/fotos/Letra/letra-vera.webp"
+      ],
       "precio": 25,
       "medidas": null,
       "colores": [
@@ -194,7 +462,12 @@
     },
     {
       "id": "letra-floral",
-      "tipo_wa": {"es": "letra floral", "ca": "lletra floral", "en": "floral letter", "it": "lettera floreale"},
+      "tipo_wa": {
+        "es": "letra floral",
+        "ca": "lletra floral",
+        "en": "floral letter",
+        "it": "lettera floreale"
+      },
       "categoria": "letras",
       "nombre": {
         "es": "Letra floral con nombre",
@@ -253,13 +526,15 @@
         "it": "Una grande iniziale di circa 25 cm con cornice bianca in rilievo e fondo lilla pieno di magia: un unicorno, un arcobaleno sulle nuvole, stelle cadenti, lune, fiori e cuori. Il nome è in corsivo bianco con ombra rosa. Ogni lettera ha il suo disegno. Se vuoi qualche modifica, chiedila nei commenti. Pezzo decorativo, non è un giocattolo."
       },
       "imagenes": [
-      "assets/fotos/Letra Unicornio/unicornio-martina.webp",
-      "assets/fotos/Letra Unicornio/unicornio-zoe.webp",
-      "assets/fotos/Letra Unicornio/unicornio-oliva.webp"
-    ],
+        "assets/fotos/Letra Unicornio/unicornio-martina.webp",
+        "assets/fotos/Letra Unicornio/unicornio-zoe.webp",
+        "assets/fotos/Letra Unicornio/unicornio-oliva.webp"
+      ],
       "precio": null,
       "medidas": null,
-      "colores": ["lila"],
+      "colores": [
+        "lila"
+      ],
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 5,
@@ -460,44 +735,47 @@
       "id": "jarron-decorativo",
       "categoria": "regalos",
       "nombre": {
-        "es": "Jarrón decorativo para flor seca",
-        "ca": "Gerro decoratiu per a flor seca",
-        "en": "Decorative vase for dried flowers",
-        "it": "Vaso decorativo per fiori secchi"
+        "es": "Jarrón acanalado",
+        "ca": "Gerro acanalat",
+        "en": "Ribbed vase",
+        "it": "Vaso a coste"
       },
       "descripcion_corta": {
-        "es": "Impreso en una sola pieza, con nombre o fecha si quieres.",
-        "ca": "Imprès en una sola peça, amb nom o data si vols.",
-        "en": "Printed in one piece, with a name or date if you like.",
-        "it": "Stampato in un unico pezzo, con nome o data se vuoi."
+        "es": "Jarrón de estilo japandi con nervios, para flores secas.",
+        "ca": "Gerro d’estil japandi amb nervis, per a flors seques.",
+        "en": "Japandi-style ribbed vase for dried flowers.",
+        "it": "Vaso in stile japandi a coste, per fiori secchi."
       },
       "descripcion": {
-        "es": "Un jarrón con textura impreso en una sola pieza. Puedes añadir un nombre o una fecha para regalarlo. Pensado para flor seca o artificial, no para agua.",
-        "ca": "Un gerro amb textura imprès en una sola peça. Hi pots afegir un nom o una data per regalar-lo. Pensat per a flor seca o artificial, no per a aigua.",
-        "en": "A textured vase printed in one piece. Add a name or a date to make it a gift. Made for dried or artificial flowers, not for water.",
-        "it": "Un vaso con texture stampato in un unico pezzo. Puoi aggiungere un nome o una data per regalarlo. Pensato per fiori secchi o artificiali, non per l’acqua."
+        "es": "Un jarrón acanalado de estilo japandi, en el color que elijas, perfecto para flores secas o espigas. No es estanco, así que no le pongas agua. Si quieres un nombre o unas iniciales en relieve en la base, escríbelos en el campo del nombre, y dinos el color en los comentarios. Pieza decorativa.",
+        "ca": "Un gerro acanalat d’estil japandi, del color que triïs, perfecte per a flors seques o espigues. No és estanc, així que no hi posis aigua. Si vols un nom o unes inicials en relleu a la base, escriu-los al camp del nom, i digues-nos el color als comentaris. Peça decorativa.",
+        "en": "A Japandi-style ribbed vase in the colour you choose, perfect for dried flowers or grasses. It is not watertight, so don't put water in it. If you'd like a name or initials in relief at the base, type them in the name field, and tell us the colour in the comments. Decorative piece.",
+        "it": "Un vaso a coste in stile japandi, nel colore che scegli, perfetto per fiori secchi o spighe. Non è stagno, quindi non metterci acqua. Se vuoi un nome o delle iniziali in rilievo alla base, scrivili nel campo del nome, e dicci il colore nei commenti. Pezzo decorativo."
       },
       "imagenes": [
-        "assets/placeholders/neutral-linen-4x5.svg",
-        "assets/placeholders/neutral-sand-4x5.svg"
+        "assets/fotos/Jarron japandi/jarron-1.webp",
+        "assets/fotos/Jarron japandi/jarron-2.webp",
+        "assets/fotos/Jarron japandi/jarron-3.webp"
       ],
-      "precio": 18,
+      "precio": null,
       "medidas": null,
       "colores": [
-        "terracota",
-        "crema",
         "salvia",
-        "blanco",
-        "mostaza"
+        "terracota",
+        "rosa-palo"
       ],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 3,
-      "marcas": [
-        "destacado"
-      ],
-      "fecha_alta": "2026-12-25",
-      "ejemplo": false
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "un jarrón acanalado",
+        "ca": "un gerro acanalat",
+        "en": "a ribbed vase",
+        "it": "un vaso a coste"
+      }
     },
     {
       "id": "placa-puerta",
@@ -549,10 +827,10 @@
       "fecha_alta": "2026-12-30",
       "ejemplo": false,
       "tipo_wa": {
-        "es": "placa de puerta",
-        "ca": "placa de porta",
-        "en": "door sign",
-        "it": "targa per porta"
+        "es": "una placa de puerta",
+        "ca": "una placa de porta",
+        "en": "a door sign",
+        "it": "una targa per porta"
       }
     },
     {
