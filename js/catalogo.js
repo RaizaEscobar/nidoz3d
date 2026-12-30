@@ -358,6 +358,8 @@
     salvia: { hex: '#7E9A84', es: 'Verde salvia', ca: 'Verd sàlvia', en: 'Sage green', it: 'Verde salvia' },
     mostaza: { hex: '#EED39B', es: 'Mostaza suave', ca: 'Mostassa suau', en: 'Soft mustard', it: 'Senape tenue' },
     'rosa-palo': { hex: '#E5B8B2', es: 'Rosa palo', ca: 'Rosa pal', en: 'Dusty pink', it: 'Rosa antico' },
+    verde: { hex: '#4F7A45', es: 'Verde', ca: 'Verd', en: 'Green', it: 'Verde' },
+    lila: { hex: '#B79FCB', es: 'Lila', ca: 'Lila', en: 'Lilac', it: 'Lilla' },
     'azul-niebla': { hex: '#9BB5BC', es: 'Azul niebla', ca: 'Blau boira', en: 'Mist blue', it: 'Azzurro polvere' }
   };
 
@@ -1727,13 +1729,13 @@
   // ---------- Letra decorada con nombre y osito ----------
   var LETRA_T = {
     es: { color: 'Color de la letra', inicial: function (l) { return 'La letra grande es la inicial del nombre: ' + l + '. Las nubes, las estrellas y el nombre van en blanco.'; }, ver3d: 'Ver con tu nombre en 3D', verFotos: 'Ver fotos', cargando: 'Preparando la vista…', exacta: 'Vista exacta: la letra, el nombre y los adornos son los que se imprimen. El osito y el color real pueden variar un poco.', medida: function (a, b) { return a + ' × ' + b + ' cm'; }, noLetra: 'El nombre tiene que empezar por una letra.',
-      wa: function (n, l, c, fecha, precio, url) { return '¡Hola! Quiero una letra decorada ' + l + ' con el nombre ' + n + ', letra en ' + c + '. Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ¿Me confirmas el diseño? ' + url; } },
+      wa: function (tipo, n, l, c, fecha, precio, url) { return '¡Hola! Quiero una letra decorada ' + l + ' con el nombre ' + n + ', letra en ' + c + '. Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ¿Me confirmas el diseño? ' + url; } },
     ca: { color: 'Color de la lletra', inicial: function (l) { return 'La lletra gran és la inicial del nom: ' + l + '. Els núvols, les estrelles i el nom van en blanc.'; }, ver3d: 'Veure amb el teu nom en 3D', verFotos: 'Veure fotos', cargando: 'Preparant la vista…', exacta: 'Vista exacta: la lletra, el nom i els adorns són els que s’imprimeixen. L’osset i el color real poden variar una mica.', medida: function (a, b) { return a + ' × ' + b + ' cm'; }, noLetra: 'El nom ha de començar per una lletra.',
-      wa: function (n, l, c, fecha, precio, url) { return 'Hola! Vull una lletra decorada ' + l + ' amb el nom ' + n + ', lletra en ' + c + '. Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. Em confirmes el disseny? ' + url; } },
+      wa: function (tipo, n, l, c, fecha, precio, url) { return 'Hola! Vull una lletra decorada ' + l + ' amb el nom ' + n + ', lletra en ' + c + '. Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. Em confirmes el disseny? ' + url; } },
     en: { color: 'Letter color', inicial: function (l) { return 'The big letter is the initial of the name: ' + l + '. Clouds, stars and the name are white.'; }, ver3d: 'See it with your name in 3D', verFotos: 'See photos', cargando: 'Preparing the preview…', exacta: 'Exact preview: the letter, name and decorations are what gets printed. The teddy bear and actual color may vary slightly.', medida: function (a, b) { return a + ' × ' + b + ' cm'; }, noLetra: 'The name must start with a letter.',
-      wa: function (n, l, c, fecha, precio, url) { return 'Hi! I’d like a decorated letter ' + l + ' with the name ' + n + ', letter in ' + c + '. Needed by: ' + fecha + '. Website price: ' + precio + '. Could you confirm the design? ' + url; } },
+      wa: function (tipo, n, l, c, fecha, precio, url) { return 'Hi! I’d like a decorated letter ' + l + ' with the name ' + n + ', letter in ' + c + '. Needed by: ' + fecha + '. Website price: ' + precio + '. Could you confirm the design? ' + url; } },
     it: { color: 'Colore della lettera', inicial: function (l) { return 'La lettera grande è l’iniziale del nome: ' + l + '. Nuvole, stelle e nome sono bianchi.'; }, ver3d: 'Guardala con il tuo nome in 3D', verFotos: 'Vedi le foto', cargando: 'Preparo l’anteprima…', exacta: 'Anteprima esatta: lettera, nome e decorazioni sono quelli che si stampano. L’orsetto e il colore reale possono variare un po’.', medida: function (a, b) { return a + ' × ' + b + ' cm'; }, noLetra: 'Il nome deve iniziare con una lettera.',
-      wa: function (n, l, c, fecha, precio, url) { return 'Ciao! Vorrei una lettera decorata ' + l + ' con il nome ' + n + ', lettera ' + c + '. Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. Mi confermi il progetto? ' + url; } }
+      wa: function (tipo, n, l, c, fecha, precio, url) { return 'Ciao! Vorrei una lettera decorata ' + l + ' con il nome ' + n + ', lettera ' + c + '. Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. Mi confermi il progetto? ' + url; } }
   };
   var letraLib = null, letra3d = null;
   function loadLetraLib() {
@@ -1935,13 +1937,13 @@
   // ---------- Letra floral (sin simulador: fotos + formulario) ----------
   var FLORAL_T = {
     es: { coment: 'Comentarios (opcional)', comentPh: 'Por ejemplo: otro color de fondo, una letra distinta a la inicial…', inicial: function (l) { return 'La letra grande es la inicial del nombre: ' + l + '.'; },
-      wa: function (n, l, c, fecha, precio, url) { return '¡Hola! Quiero una letra floral ' + l + ' con el nombre ' + n + '.' + (c ? ' Comentarios: ' + c + '.' : '') + ' Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ' + url; } },
+      wa: function (tipo, n, l, c, fecha, precio, url) { return '¡Hola! Quiero una ' + tipo + ' ' + l + ' con el nombre ' + n + '.' + (c ? ' Comentarios: ' + c + '.' : '') + ' Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ' + url; } },
     ca: { coment: 'Comentaris (opcional)', comentPh: 'Per exemple: un altre color de fons, una lletra diferent de la inicial…', inicial: function (l) { return 'La lletra gran és la inicial del nom: ' + l + '.'; },
-      wa: function (n, l, c, fecha, precio, url) { return 'Hola! Vull una lletra floral ' + l + ' amb el nom ' + n + '.' + (c ? ' Comentaris: ' + c + '.' : '') + ' Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. ' + url; } },
+      wa: function (tipo, n, l, c, fecha, precio, url) { return 'Hola! Vull una ' + tipo + ' ' + l + ' amb el nom ' + n + '.' + (c ? ' Comentaris: ' + c + '.' : '') + ' Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. ' + url; } },
     en: { coment: 'Comments (optional)', comentPh: 'For example: another background color, a letter other than the initial…', inicial: function (l) { return 'The big letter is the initial of the name: ' + l + '.'; },
-      wa: function (n, l, c, fecha, precio, url) { return 'Hi! I’d like a floral letter ' + l + ' with the name ' + n + '.' + (c ? ' Comments: ' + c + '.' : '') + ' Needed by: ' + fecha + '. Website price: ' + precio + '. ' + url; } },
+      wa: function (tipo, n, l, c, fecha, precio, url) { return 'Hi! I’d like a ' + tipo + ' ' + l + ' with the name ' + n + '.' + (c ? ' Comments: ' + c + '.' : '') + ' Needed by: ' + fecha + '. Website price: ' + precio + '. ' + url; } },
     it: { coment: 'Commenti (facoltativo)', comentPh: 'Per esempio: un altro colore di fondo, una lettera diversa dall’iniziale…', inicial: function (l) { return 'La lettera grande è l’iniziale del nome: ' + l + '.'; },
-      wa: function (n, l, c, fecha, precio, url) { return 'Ciao! Vorrei una lettera floreale ' + l + ' con il nome ' + n + '.' + (c ? ' Commenti: ' + c + '.' : '') + ' Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. ' + url; } }
+      wa: function (tipo, n, l, c, fecha, precio, url) { return 'Ciao! Vorrei una ' + tipo + ' ' + l + ' con il nome ' + n + '.' + (c ? ' Commenti: ' + c + '.' : '') + ' Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. ' + url; } }
   };
   function openFloralCustomizer(prod) {
     cierraNubeVista();
@@ -1992,7 +1994,8 @@
       $('floral-hint').textContent = ini ? FT.inicial(ini) : '';
       var wd = countWorkingDaysFromTomorrow(st.fecha), req = (prod.plazo_dias || 5) + 2, warn = $('cust-date-warning');
       warn.textContent = st.fecha && st.fecha < todayIso() ? t.custDatePast : (wd !== null && wd < req ? t.custDateTight : '');
-      var msg = FT.wa(nom || '…', ini || '…', st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href);
+      var tipo = (tr(prod.tipo_wa) || name).toLowerCase();
+      var msg = FT.wa(tipo, nom || '…', ini || '…', st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href);
       waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg));
     }
     $('cust-form').addEventListener('submit', function (e) { e.preventDefault(); });
@@ -2035,7 +2038,7 @@
     if (prod.id === 'letra-decorada') {
       return openLetraCustomizer(prod);
     }
-    if (prod.id === 'letra-floral') {
+    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol') {
       return openFloralCustomizer(prod);
     }
 

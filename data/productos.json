@@ -31,7 +31,7 @@
         "en": "Decorated letters, initials and door signs.",
         "it": "Lettere decorate, iniziali e targhe per porta."
       },
-      "imagen": "assets/placeholders/neutral-sand-4x5.svg",
+      "imagen": "assets/fotos/categoria-letras.webp",
       "orden": 2
     },
     {
@@ -194,6 +194,7 @@
     },
     {
       "id": "letra-floral",
+      "tipo_wa": {"es": "letra floral", "ca": "lletra floral", "en": "floral letter", "it": "lettera floreale"},
       "categoria": "letras",
       "nombre": {
         "es": "Letra floral con nombre",
@@ -229,6 +230,92 @@
       "marcas": [],
       "fecha_alta": "2026-12-28",
       "ejemplo": false
+    },
+    {
+      "id": "letra-unicornio",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Letra unicornio con nombre",
+        "ca": "Lletra unicorn amb nom",
+        "en": "Unicorn letter with name",
+        "it": "Lettera unicorno con nome"
+      },
+      "descripcion_corta": {
+        "es": "Su inicial con un unicornio, arcoíris, nubes y estrellas, y su nombre.",
+        "ca": "La seva inicial amb un unicorn, arc de Sant Martí, núvols i estrelles, i el seu nom.",
+        "en": "Their initial with a unicorn, rainbow, clouds and stars, and their name.",
+        "it": "La sua iniziale con un unicorno, arcobaleno, nuvole e stelle, e il suo nome."
+      },
+      "descripcion": {
+        "es": "Una inicial grande de unos 25 cm con marco blanco en relieve y el fondo lila lleno de magia: un unicornio, un arcoíris sobre las nubes, estrellas fugaces, lunas, flores y corazones. El nombre va en letra cursiva blanca con sombra rosa. Cada letra tiene su propio diseño. Si quieres algún cambio, pídelo en los comentarios. Pieza decorativa, no es un juguete.",
+        "ca": "Una inicial gran d’uns 25 cm amb marc blanc en relleu i el fons lila ple de màgia: un unicorn, un arc de Sant Martí sobre els núvols, estels fugaços, llunes, flors i cors. El nom va en lletra cursiva blanca amb ombra rosa. Cada lletra té el seu propi disseny. Si vols algun canvi, demana-ho als comentaris. Peça decorativa, no és una joguina.",
+        "en": "A large initial of about 25 cm with a raised white frame and a lilac background full of magic: a unicorn, a rainbow over the clouds, shooting stars, moons, flowers and hearts. The name is in white script with a pink shadow. Each letter has its own design. If you’d like any change, ask in the comments. Decorative piece, not a toy.",
+        "it": "Una grande iniziale di circa 25 cm con cornice bianca in rilievo e fondo lilla pieno di magia: un unicorno, un arcobaleno sulle nuvole, stelle cadenti, lune, fiori e cuori. Il nome è in corsivo bianco con ombra rosa. Ogni lettera ha il suo disegno. Se vuoi qualche modifica, chiedila nei commenti. Pezzo decorativo, non è un giocattolo."
+      },
+      "imagenes": [
+      "assets/fotos/Letra Unicornio/unicornio-martina.webp",
+      "assets/fotos/Letra Unicornio/unicornio-zoe.webp",
+      "assets/fotos/Letra Unicornio/unicornio-oliva.webp"
+    ],
+      "precio": null,
+      "medidas": null,
+      "colores": ["lila"],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "letra unicornio",
+        "ca": "lletra unicorn",
+        "en": "unicorn letter",
+        "it": "lettera unicorno"
+      }
+    },
+    {
+      "id": "letra-futbol",
+      "categoria": "letras",
+      "nombre": {
+        "es": "Letra fútbol con nombre",
+        "ca": "Lletra futbol amb nom",
+        "en": "Football letter with name",
+        "it": "Lettera calcio con nome"
+      },
+      "descripcion_corta": {
+        "es": "Su inicial convertida en un campo de fútbol, con balones, trofeo y su nombre.",
+        "ca": "La seva inicial convertida en un camp de futbol, amb pilotes, trofeu i el seu nom.",
+        "en": "Their initial turned into a football pitch, with balls, a trophy and their name.",
+        "it": "La sua iniziale trasformata in un campo da calcio, con palloni, coppa e il suo nome."
+      },
+      "descripcion": {
+        "es": "Una inicial grande de unos 25 cm con marco blanco en relieve y el fondo verde de un campo de fútbol: líneas del campo, balones, un trofeo, botas, una portería, una camiseta, banderines y estrellas. El nombre va en letra cursiva blanca con sombra negra. Cada letra tiene su propio diseño. Si quieres algún cambio, pídelo en los comentarios. Pieza decorativa, no es un juguete.",
+        "ca": "Una inicial gran d’uns 25 cm amb marc blanc en relleu i el fons verd d’un camp de futbol: línies del camp, pilotes, un trofeu, botes, una porteria, una samarreta, banderins i estrelles. El nom va en lletra cursiva blanca amb ombra negra. Cada lletra té el seu propi disseny. Si vols algun canvi, demana-ho als comentaris. Peça decorativa, no és una joguina.",
+        "en": "A large initial of about 25 cm with a raised white frame and the green background of a football pitch: pitch lines, balls, a trophy, boots, a goal, a shirt, flags and stars. The name is in white script with a black shadow. Each letter has its own design. If you’d like any change, ask in the comments. Decorative piece, not a toy.",
+        "it": "Una grande iniziale di circa 25 cm con cornice bianca in rilievo e il fondo verde di un campo da calcio: linee del campo, palloni, una coppa, scarpini, una porta, una maglia, bandierine e stelle. Il nome è in corsivo bianco con ombra nera. Ogni lettera ha il suo disegno. Se vuoi qualche modifica, chiedila nei commenti. Pezzo decorativo, non è un giocattolo."
+      },
+      "imagenes": [
+        "assets/fotos/Letra Futbol/futbol-alex.webp",
+        "assets/fotos/Letra Futbol/futbol-oliver.webp",
+        "assets/fotos/Letra Futbol/futbol-alejandra.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "verde"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-30",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "letra fútbol",
+        "ca": "lletra futbol",
+        "en": "football letter",
+        "it": "lettera calcio"
+      }
     },
     {
       "id": "jarron-decorativo",
