@@ -1992,21 +1992,21 @@
       wa: function (tipo, n, l, c, fecha, precio, url) { return 'Ciao! Vorrei una ' + tipo + ' ' + l + ' con il nome ' + n + '.' + (c ? ' Commenti: ' + c + '.' : '') + ' Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. ' + url; } }
   };
   var FLORAL_T2 = {
-    es: { ph: 'Por ejemplo: el color que prefieres, o cualquier detalle que quieras contarnos…',
-      wa: function (tipo, n, c, fecha, precio, url) { return '¡Hola! Quiero ' + tipo + (n ? ' con el nombre ' + n : '') + '.' + (c ? ' Comentarios: ' + c + '.' : '') + ' Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ' + url; } },
-    ca: { ph: 'Per exemple: el color que prefereixes, o qualsevol detall que ens vulguis explicar…',
-      wa: function (tipo, n, c, fecha, precio, url) { return 'Hola! Vull ' + tipo + (n ? ' amb el nom ' + n : '') + '.' + (c ? ' Comentaris: ' + c + '.' : '') + ' Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. ' + url; } },
-    en: { ph: 'For example: the colour you prefer, or any detail you would like to tell us…',
-      wa: function (tipo, n, c, fecha, precio, url) { return 'Hi! I’d like ' + tipo + (n ? ' with the name ' + n : '') + '.' + (c ? ' Comments: ' + c + '.' : '') + ' Needed by: ' + fecha + '. Website price: ' + precio + '. ' + url; } },
-    it: { ph: 'Per esempio: il colore che preferisci, o qualsiasi dettaglio che vuoi raccontarci…',
-      wa: function (tipo, n, c, fecha, precio, url) { return 'Ciao! Vorrei ' + tipo + (n ? ' con il nome ' + n : '') + '.' + (c ? ' Commenti: ' + c + '.' : '') + ' Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. ' + url; } }
+    es: { ph: 'Por ejemplo: el color que prefieres, o cualquier detalle que quieras contarnos…', opc: 'Nombre (opcional)', plu: 'Nombres', pluPh: 'Ej. Ana ♥ Leo', pluReq: 'Escribe los nombres para continuar.', con1: ' con el nombre ', conN: ' con los nombres ',
+      wa: function (tipo, n, c, fecha, precio, url, k) { return '¡Hola! Quiero ' + tipo + (n ? (k || ' ') + n : '') + '.' + (c ? ' Comentarios: ' + c + '.' : '') + ' Lo necesito para: ' + fecha + '. Precio en la web: ' + precio + '. ' + url; } },
+    ca: { ph: 'Per exemple: el color que prefereixes, o qualsevol detall que ens vulguis explicar…', opc: 'Nom (opcional)', plu: 'Noms', pluPh: 'Ex. Anna ♥ Leo', pluReq: 'Escriu els noms per continuar.', con1: ' amb el nom ', conN: ' amb els noms ',
+      wa: function (tipo, n, c, fecha, precio, url, k) { return 'Hola! Vull ' + tipo + (n ? (k || ' ') + n : '') + '.' + (c ? ' Comentaris: ' + c + '.' : '') + ' Ho necessito per a: ' + fecha + '. Preu al web: ' + precio + '. ' + url; } },
+    en: { ph: 'For example: the colour you prefer, or any detail you would like to tell us…', opc: 'Name (optional)', plu: 'Names', pluPh: 'e.g. Ana ♥ Leo', pluReq: 'Please enter the names to continue.', con1: ' with the name ', conN: ' with the names ',
+      wa: function (tipo, n, c, fecha, precio, url, k) { return 'Hi! I’d like ' + tipo + (n ? (k || ' ') + n : '') + '.' + (c ? ' Comments: ' + c + '.' : '') + ' Needed by: ' + fecha + '. Website price: ' + precio + '. ' + url; } },
+    it: { ph: 'Per esempio: il colore che preferisci, o qualsiasi dettaglio che vuoi raccontarci…', opc: 'Nome (facoltativo)', plu: 'Nomi', pluPh: 'Es. Anna ♥ Leo', pluReq: 'Scrivi i nomi per continuare.', con1: ' con il nome ', conN: ' con i nomi ',
+      wa: function (tipo, n, c, fecha, precio, url, k) { return 'Ciao! Vorrei ' + tipo + (n ? (k || ' ') + n : '') + '.' + (c ? ' Commenti: ' + c + '.' : '') + ' Mi serve per: ' + fecha + '. Prezzo sul sito: ' + precio + '. ' + url; } }
   };
   function openFloralCustomizer(prod) {
     cierraNubeVista();
     var name = tr(prod.nombre), desc = tr(prod.descripcion), images = getProductImages(prod);
     var waNumber = (window.NIDOZ_CONFIG && window.NIDOZ_CONFIG.WHATSAPP_NUMBER) || '34600000000';
     var FT = FLORAL_T[LANG] || FLORAL_T.es, FT2 = FLORAL_T2[LANG] || FLORAL_T2.es;
-    var esLetra = prod.id.indexOf('letra-') === 0, sinNombre = !!prod.sin_nombre;
+    var esLetra = prod.id.indexOf('letra-') === 0, sinNombre = !!prod.sin_nombre, modo = prod.nombre_modo || '', opcional = modo === 'opcional', plural = modo === 'plural', maxN = plural ? 24 : 12;
     var st = { nombre: '', coment: '', fecha: '' };
     prodBodyEl.innerHTML =
       '<div class="customizer">' +
@@ -2018,8 +2018,8 @@
             '<p class="product-detail__desc">' + escapeHtml(desc) + '</p>' +
           '</div>' +
           '<div class="cust-field"' + (sinNombre ? ' hidden' : '') + '>' +
-            '<div class="cust-field__top"><label class="cust-label" for="cust-name">' + escapeHtml(t.custNameLabel) + ' <span aria-hidden="true">*</span></label><span class="cust-counter" id="cust-counter">0/12</span></div>' +
-            '<input class="cust-input" type="text" id="cust-name" maxlength="12"' + (sinNombre ? '' : ' required') + ' autocomplete="off" placeholder="' + escapeHtml(t.custNamePlaceholder) + '" aria-describedby="cust-name-error floral-hint">' +
+            '<div class="cust-field__top"><label class="cust-label" for="cust-name">' + escapeHtml(opcional ? FT2.opc : (plural ? FT2.plu : t.custNameLabel)) + (opcional ? '' : ' <span aria-hidden="true">*</span>') + '</label><span class="cust-counter" id="cust-counter">0/' + maxN + '</span></div>' +
+            '<input class="cust-input" type="text" id="cust-name" maxlength="' + maxN + '"' + (sinNombre || opcional ? '' : ' required') + ' autocomplete="off" placeholder="' + escapeHtml(plural ? FT2.pluPh : t.custNamePlaceholder) + '" aria-describedby="cust-name-error floral-hint">' +
             '<p class="cust-hint" id="floral-hint"></p>' +
             '<p class="cust-error" id="cust-name-error" aria-live="polite"></p>' +
           '</div>' +
@@ -2046,14 +2046,14 @@
     function actualiza() {
       st.nombre = nameInput.value; st.coment = $('cust-coment').value.trim();
       var nom = st.nombre.trim(), ini = inicialDe(nom);
-      $('cust-counter').textContent = st.nombre.length + '/12';
+      $('cust-counter').textContent = st.nombre.length + '/' + maxN;
       $('cust-price').textContent = priceLabel();
       $('floral-hint').textContent = (ini && esLetra) ? FT.inicial(ini) : '';
       var wd = countWorkingDaysFromTomorrow(st.fecha), req = (prod.plazo_dias || 5) + 2, warn = $('cust-date-warning');
       warn.textContent = st.fecha && st.fecha < todayIso() ? t.custDatePast : (wd !== null && wd < req ? t.custDateTight : '');
       var tipo = (tr(prod.tipo_wa) || name).toLowerCase();
       var msg = esLetra ? FT.wa(tipo, nom || '…', ini || '…', st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href)
-        : FT2.wa(tipo, sinNombre ? '' : (nom || '…'), st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href);
+        : FT2.wa(tipo, sinNombre ? '' : (opcional ? nom : (nom || '…')), st.coment, formatDisplayDate(st.fecha), priceLabel(), window.location.href, plural ? FT2.conN : FT2.con1);
       waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg));
     }
     $('cust-form').addEventListener('submit', function (e) { e.preventDefault(); });
@@ -2061,7 +2061,7 @@
     $('cust-form').addEventListener('change', function (e) { if (e.target.id === 'cust-date') { st.fecha = e.target.value; actualiza(); } });
     $('cust-date').min = todayIso();
     waBtn.addEventListener('click', function (e) {
-      if (!sinNombre && !nameInput.value.trim()) { e.preventDefault(); $('cust-name-error').textContent = t.custNameRequired; nameInput.focus(); }
+      if (!sinNombre && !opcional && !nameInput.value.trim()) { e.preventDefault(); $('cust-name-error').textContent = plural ? FT2.pluReq : t.custNameRequired; nameInput.focus(); }
       else $('cust-name-error').textContent = '';
     });
     var shareBtn = $('btn-share-product'), shareLabel = $('share-btn-label');
@@ -2096,7 +2096,7 @@
     if (prod.id === 'letra-decorada') {
       return openLetraCustomizer(prod);
     }
-    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol' || prod.id === 'letra-ratan' || prod.id === 'letra-corazones' || prod.id === 'letra-nube' || prod.id === 'placa-puerta' || prod.id === 'corazones-iniciales' || prod.id === 'corazon-acanalado' || prod.id === 'set-jarron' || prod.id === 'jarron-decorativo' || prod.id === 'soporte-castillo' || prod.id === 'soporte-ondulado') {
+    if (prod.id === 'letra-floral' || prod.id === 'letra-unicornio' || prod.id === 'letra-futbol' || prod.id === 'letra-ratan' || prod.id === 'letra-corazones' || prod.id === 'letra-nube' || prod.id === 'placa-puerta' || prod.id === 'corazones-iniciales' || prod.id === 'corazon-acanalado' || prod.id === 'set-jarron' || prod.id === 'jarron-decorativo' || prod.id === 'soporte-castillo' || prod.id === 'soporte-ondulado' || prod.id === 'llavero-nombre' || prod.id === 'marcapaginas-nombre' || prod.id === 'colgante-mochila' || prod.id === 'jarron-origami' || prod.id === 'jarron-ondulado' || prod.id === 'jarron-cilindro' || prod.id === 'jarron-espiral' || prod.id === 'cubremaceta-nombre') {
       return openFloralCustomizer(prod);
     }
 

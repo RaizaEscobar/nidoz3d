@@ -13,8 +13,7 @@ window.NIDOZ_MEDIA = {
   categorias: {
     celebraciones: 'assets/fotos/Stand/cumple-figuras.webp',
     letras: 'assets/fotos/categoria-letras.webp',
-    regalos: 'assets/fotos/Jarron japandi/jarron-1.webp',
-    etiquetas: 'assets/placeholders/neutral-sage-4x5.svg'
+    regalos: 'assets/fotos/Jarron japandi/origami-crema.webp'
   },
 
   productos: {
@@ -23,14 +22,6 @@ window.NIDOZ_MEDIA = {
       'assets/fotos/Stand/cumple-zoe.webp',
       'assets/fotos/Stand/cumple-figuras.webp',
       'assets/fotos/Stand/unicornio-detalle.webp'
-    ],
-    'maceta-profes': [
-      'assets/placeholders/neutral-sage-4x5.svg',
-      'assets/placeholders/neutral-linen-4x5.svg'
-    ],
-    'etiquetas-pictograma': [
-      'assets/placeholders/neutral-sage-4x5.svg',
-      'assets/placeholders/neutral-sand-4x5.svg'
     ]
   },
 

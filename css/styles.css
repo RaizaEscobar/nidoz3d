@@ -1488,6 +1488,10 @@ h3 {
   margin-bottom: 0;
 }
 
+.cust-field[hidden] {
+  display: none;
+}
+
 .cust-field {
   display: flex;
   flex-direction: column;

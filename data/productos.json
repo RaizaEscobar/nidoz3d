@@ -68,25 +68,8 @@
         "en": "Vases and planters to give or to keep.",
         "it": "Vasi e portavasi da regalare o per casa."
       },
-      "imagen": "assets/fotos/Jarron japandi/jarron-1.webp",
+      "imagen": "assets/placeholders/neutral-linen-4x5.svg",
       "orden": 3
-    },
-    {
-      "id": "etiquetas",
-      "nombre": {
-        "es": "Etiquetas con pictograma",
-        "ca": "Etiquetes amb pictograma",
-        "en": "Pictogram labels",
-        "it": "Etichette con pittogramma"
-      },
-      "descripcion": {
-        "es": "Para que sepan dónde va cada cosa.",
-        "ca": "Perquè sàpiguen on va cada cosa.",
-        "en": "So they know where everything goes.",
-        "it": "Così sanno dove va ogni cosa."
-      },
-      "imagen": "assets/placeholders/neutral-sage-4x5.svg",
-      "orden": 4
     }
   ],
   "productos": [
@@ -252,10 +235,10 @@
         "it": "Due cuori uniti su una base con i vostri nomi o iniziali."
       },
       "descripcion": {
-        "es": "Dos corazones entrelazados sobre una base, con vuestros nombres o iniciales en letra cursiva. Un detalle para San Valentín, un aniversario o una boda. Escribe los nombres o las iniciales en el campo del nombre (por ejemplo «Ana ♥ Leo» o «M & J») y dinos en los comentarios los colores que prefieres. Pieza decorativa.",
-        "ca": "Dos cors entrellaçats sobre una base, amb els vostres noms o inicials en lletra cursiva. Un detall per a Sant Valentí, un aniversari o un casament. Escriu els noms o les inicials al camp del nom (per exemple «Ana ♥ Leo» o «M & J») i digues-nos als comentaris els colors que prefereixes. Peça decorativa.",
-        "en": "Two interlocked hearts on a base, with your names or initials in script. A gift for Valentine's Day, an anniversary or a wedding. Type the names or initials in the name field (for example “Ana ♥ Leo” or “M & J”) and tell us your preferred colours in the comments. Decorative piece.",
-        "it": "Due cuori intrecciati su una base, con i vostri nomi o iniziali in corsivo. Un pensiero per San Valentino, un anniversario o un matrimonio. Scrivi i nomi o le iniziali nel campo del nome (per esempio «Ana ♥ Leo» o «M & J») e dicci nei commenti i colori che preferisci. Pezzo decorativo."
+        "es": "Dos corazones entrelazados sobre una base, con vuestros nombres o iniciales en letra cursiva. Un detalle para San Valentín, un aniversario o una boda. Escribe los nombres o las iniciales en el campo de los nombres (por ejemplo «Ana ♥ Leo» o «M & J») y dinos en los comentarios los colores que prefieres. Pieza decorativa.",
+        "ca": "Dos cors entrellaçats sobre una base, amb els vostres noms o inicials en lletra cursiva. Un detall per a Sant Valentí, un aniversari o un casament. Escriu els noms o les inicials al camp dels noms (per exemple «Ana ♥ Leo» o «M & J») i digues-nos als comentaris els colors que prefereixes. Peça decorativa.",
+        "en": "Two interlocked hearts on a base, with your names or initials in script. A gift for Valentine's Day, an anniversary or a wedding. Type the names or initials in the names field (for example “Ana ♥ Leo” or “M & J”) and tell us your preferred colours in the comments. Decorative piece.",
+        "it": "Due cuori intrecciati su una base, con i vostri nomi o iniziali in corsivo. Un pensiero per San Valentino, un anniversario o un matrimonio. Scrivi i nomi o le iniziali nel campo dei nomi (per esempio «Ana ♥ Leo» o «M & J») e dicci nei commenti i colori che preferisci. Pezzo decorativo."
       },
       "imagenes": [
         "assets/fotos/San Valentin/corazones-ana-leo.webp",
@@ -279,7 +262,8 @@
         "en": "the interlocked hearts",
         "it": "i cuori intrecciati"
       },
-      "ocasion": "san-valentin"
+      "ocasion": "san-valentin",
+      "nombre_modo": "plural"
     },
     {
       "id": "corazon-acanalado",
@@ -324,7 +308,8 @@
         "en": "a ribbed heart",
         "it": "un cuore scanalato"
       },
-      "ocasion": "san-valentin"
+      "ocasion": "san-valentin",
+      "nombre_modo": "opcional"
     },
     {
       "id": "set-jarron",
@@ -374,7 +359,8 @@
       "categorias_extra": [
         "regalos"
       ],
-      "ocasion": "san-valentin"
+      "ocasion": "san-valentin",
+      "nombre_modo": "opcional"
     },
     {
       "id": "nube-nombre",
@@ -755,7 +741,9 @@
       "imagenes": [
         "assets/fotos/Jarron japandi/jarron-1.webp",
         "assets/fotos/Jarron japandi/jarron-2.webp",
-        "assets/fotos/Jarron japandi/jarron-3.webp"
+        "assets/fotos/Jarron japandi/jarron-3.webp",
+        "assets/fotos/Jarron japandi/jarron-4.webp",
+        "assets/fotos/Jarron japandi/jarron-5.webp"
       ],
       "precio": null,
       "medidas": null,
@@ -775,7 +763,8 @@
         "ca": "un gerro acanalat",
         "en": "a ribbed vase",
         "it": "un vaso a coste"
-      }
+      },
+      "nombre_modo": "opcional"
     },
     {
       "id": "placa-puerta",
@@ -834,85 +823,375 @@
       }
     },
     {
-      "id": "maceta-profes",
+      "id": "cubremaceta-nombre",
       "categoria": "regalos",
       "nombre": {
-        "es": "Maceta para profes con los nombres de la clase",
-        "ca": "Test per a profes amb els noms de la classe",
-        "en": "Teacher planter with the class names",
-        "it": "Portavaso per maestre con i nomi della classe"
+        "es": "Cubremaceta con nombre",
+        "ca": "Cobretest amb nom",
+        "en": "Name cover pot",
+        "it": "Coprivaso con nome"
       },
       "descripcion_corta": {
-        "es": "El regalo de fin de curso de toda la clase.",
-        "ca": "El regal de final de curs de tota la classe.",
-        "en": "An end-of-year gift from the whole class.",
-        "it": "Il regalo di fine anno di tutta la classe."
+        "es": "Cubremaceta japandi con su nombre grabado.",
+        "ca": "Cobretest japandi amb el seu nom gravat.",
+        "en": "Japandi cover pot with their name engraved.",
+        "it": "Coprivaso japandi con il suo nome inciso."
       },
       "descripcion": {
-        "es": "Una maceta con el nombre de la profe o el profe y los de todos los niños de la clase. Es un cubremaceta de interior: la planta va dentro con su propio tiesto.",
-        "ca": "Un test amb el nom de la mestra o el mestre i els de tots els nens de la classe. És un cobretest d’interior: la planta hi va a dins amb el seu propi test.",
-        "en": "A planter with the teacher’s name and the names of every child in the class. It is an indoor cover pot: the plant goes inside in its own pot.",
-        "it": "Un portavaso con il nome della maestra o del maestro e quelli di tutti i bambini della classe. È un coprivaso da interno: la pianta va dentro con il proprio vaso."
+        "es": "Una cubremaceta de interior de estilo japandi, de unos 13 cm, acanalada o facetada, con el nombre grabado en la parte frontal, en el color que elijas. La planta va dentro con su propia maceta. Está cerrada por abajo para recoger el agua del riego, pero no es estanca: vacía el agua que sobre. Escribe el nombre y dinos el modelo y el color en los comentarios. Pieza decorativa.",
+        "ca": "Un cobretest d’interior d’estil japandi, d’uns 13 cm, acanalat o facetat, amb el nom gravat a la part frontal, del color que triïs. La planta hi va a dins amb el seu propi test. És tancat per sota per recollir l’aigua del reg, però no és estanc: buida l’aigua que sobri. Escriu el nom i digues-nos el model i el color als comentaris. Peça decorativa.",
+        "en": "An indoor Japandi-style cover pot, about 13 cm, ribbed or faceted, with the name engraved on the front, in the colour you choose. The plant goes inside in its own pot. It is closed at the bottom to catch watering run-off, but it is not watertight: empty any excess water. Type the name and tell us the model and colour in the comments. Decorative piece.",
+        "it": "Un coprivaso da interno in stile japandi, di circa 13 cm, a coste o sfaccettato, con il nome inciso sul davanti, nel colore che scegli. La pianta va dentro con il suo vaso. È chiuso sul fondo per raccogliere l’acqua, ma non è stagno: svuota l’acqua in eccesso. Scrivi il nome e dicci il modello e il colore nei commenti. Pezzo decorativo."
       },
       "imagenes": [
-        "assets/placeholders/neutral-sage-4x5.svg",
-        "assets/placeholders/neutral-linen-4x5.svg"
+        "assets/fotos/Macetas/cubremaceta-carmen.webp",
+        "assets/fotos/Macetas/cubremaceta-sofia.webp"
       ],
-      "precio": 18,
+      "precio": null,
       "medidas": null,
       "colores": [
-        "terracota",
         "crema",
+        "terracota",
         "salvia",
-        "blanco"
+        "mostaza"
       ],
       "personalizable": true,
       "compatible": [],
       "plazo_dias": 5,
       "marcas": [],
-      "fecha_alta": "2026-12-25",
-      "ejemplo": false
+      "fecha_alta": "2026-12-31",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "una cubremaceta",
+        "ca": "un cobretest",
+        "en": "a cover pot",
+        "it": "un coprivaso"
+      }
     },
     {
-      "id": "etiquetas-pictograma",
-      "categoria": "etiquetas",
+      "id": "llavero-nombre",
+      "categoria": "regalos",
       "nombre": {
-        "es": "Pack de etiquetas con pictograma",
-        "ca": "Pack d’etiquetes amb pictograma",
-        "en": "Pictogram label pack",
-        "it": "Set di etichette con pittogramma"
+        "es": "Llavero con nombre",
+        "ca": "Clauer amb nom",
+        "en": "Name keyring",
+        "it": "Portachiavi con nome"
       },
       "descripcion_corta": {
-        "es": "Dibujo y texto para cajas, cajones y armarios.",
-        "ca": "Dibuix i text per a caixes, calaixos i armaris.",
-        "en": "Picture and text for boxes, drawers and closets.",
-        "it": "Disegno e testo per scatole, cassetti e armadi."
+        "es": "Su nombre en cursiva, con anilla, en el color que elijas.",
+        "ca": "El seu nom en cursiva, amb anella, del color que triïs.",
+        "en": "Their name in script, with a ring, in the colour you choose.",
+        "it": "Il suo nome in corsivo, con anello, nel colore che scegli."
       },
       "descripcion": {
-        "es": "Etiquetas con dibujo y texto para que los peques sepan dónde va cada cosa. Eliges los dibujos y el idioma, y puedes añadir su nombre.",
-        "ca": "Etiquetes amb dibuix i text perquè els petits sàpiguen on va cada cosa. Tries els dibuixos i l’idioma, i hi pots afegir el seu nom.",
-        "en": "Labels with a picture and text so little ones know where everything goes. You choose the pictures and the language, and you can add their name.",
-        "it": "Etichette con disegno e testo perché i piccoli sappiano dove va ogni cosa. Scegli i disegni e la lingua, e puoi aggiungere il suo nome."
+        "es": "Un llavero de unos 6 cm con el nombre en letra cursiva blanca sobre una silueta de color, con anilla metálica. Ideal para las llaves, la mochila o como detalle para invitados. Escribe el nombre y dinos el color en los comentarios.",
+        "ca": "Un clauer d’uns 6 cm amb el nom en lletra cursiva blanca sobre una silueta de color, amb anella metàl·lica. Ideal per a les claus, la motxilla o com a detall per als convidats. Escriu el nom i digues-nos el color als comentaris.",
+        "en": "A keyring about 6 cm wide with the name in white script on a coloured silhouette, with a metal ring. Great for keys, a backpack or as a guest favour. Type the name and tell us the colour in the comments.",
+        "it": "Un portachiavi di circa 6 cm con il nome in corsivo bianco su una sagoma colorata, con anello metallico. Perfetto per le chiavi, lo zaino o come pensierino per gli ospiti. Scrivi il nome e dicci il colore nei commenti."
       },
       "imagenes": [
-        "assets/placeholders/neutral-sage-4x5.svg",
-        "assets/placeholders/neutral-sand-4x5.svg"
+        "assets/fotos/Regalos/llavero-lucia.webp",
+        "assets/fotos/Regalos/llavero-oliver.webp"
       ],
-      "precio": 10,
+      "precio": null,
+      "medidas": null,
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-31",
+      "ejemplo": false,
+      "colores": [
+        "salvia",
+        "terracota",
+        "lila",
+        "azul-niebla",
+        "mostaza"
+      ],
+      "tipo_wa": {
+        "es": "un llavero",
+        "ca": "un clauer",
+        "en": "a keyring",
+        "it": "un portachiavi"
+      }
+    },
+    {
+      "id": "marcapaginas-nombre",
+      "categoria": "regalos",
+      "nombre": {
+        "es": "Marcapáginas con nombre",
+        "ca": "Punt de llibre amb nom",
+        "en": "Name bookmark",
+        "it": "Segnalibro con nome"
+      },
+      "descripcion_corta": {
+        "es": "Fino, con su nombre, una luna y estrellas en relieve.",
+        "ca": "Prim, amb el seu nom, una lluna i estrelles en relleu.",
+        "en": "Slim, with their name, a moon and stars in relief.",
+        "it": "Sottile, con il suo nome, una luna e stelle in rilievo."
+      },
+      "descripcion": {
+        "es": "Un marcapáginas fino de unos 15 × 4 cm con el nombre en cursiva, una luna y estrellas en relieve blanco, en el color que elijas. Perfecto para acompañar un libro de regalo. Escribe el nombre y dinos el color en los comentarios.",
+        "ca": "Un punt de llibre prim d’uns 15 × 4 cm amb el nom en cursiva, una lluna i estrelles en relleu blanc, del color que triïs. Perfecte per acompanyar un llibre de regal. Escriu el nom i digues-nos el color als comentaris.",
+        "en": "A slim bookmark about 15 × 4 cm with the name in script, a moon and stars in white relief, in the colour you choose. Perfect alongside a gift book. Type the name and tell us the colour in the comments.",
+        "it": "Un segnalibro sottile di circa 15 × 4 cm con il nome in corsivo, una luna e stelle in rilievo bianco, nel colore che scegli. Perfetto insieme a un libro regalo. Scrivi il nome e dicci il colore nei commenti."
+      },
+      "imagenes": [
+        "assets/fotos/Regalos/marcapaginas-martina.webp",
+        "assets/fotos/Regalos/marcapaginas-oliver.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-31",
+      "ejemplo": false,
+      "colores": [
+        "lila",
+        "salvia",
+        "terracota",
+        "mostaza"
+      ],
+      "tipo_wa": {
+        "es": "un marcapáginas",
+        "ca": "un punt de llibre",
+        "en": "a bookmark",
+        "it": "un segnalibro"
+      }
+    },
+    {
+      "id": "colgante-mochila",
+      "categoria": "regalos",
+      "nombre": {
+        "es": "Colgante de mochila con nombre",
+        "ca": "Penjoll de motxilla amb nom",
+        "en": "Backpack name charm",
+        "it": "Ciondolo per zaino con nome"
+      },
+      "descripcion_corta": {
+        "es": "Su nombre en cuentas de colores, para la mochila del cole.",
+        "ca": "El seu nom en perles de colors, per a la motxilla de l’escola.",
+        "en": "Their name in colourful beads, for the school backpack.",
+        "it": "Il suo nome in perline colorate, per lo zaino della scuola."
+      },
+      "descripcion": {
+        "es": "Un colgante con el nombre formado por letras grandes y redondeadas en colores pastel, ensartadas en cordón de algodón, con una estrellita y un mosquetón para el asa. Así cada peque reconoce su mochila. Escribe el nombre y, si quieres, dinos los colores en los comentarios. Lleva piezas pequeñas: no apto para menores de 3 años.",
+        "ca": "Un penjoll amb el nom format per lletres grans i arrodonides en colors pastel, enfilades en cordó de cotó, amb una estrelleta i un mosquetó per a la nansa. Així cada petit reconeix la seva motxilla. Escriu el nom i, si vols, digues-nos els colors als comentaris. Té peces petites: no apte per a menors de 3 anys.",
+        "en": "A charm with the name spelled in big, rounded pastel letter beads on cotton cord, with a little star and a clip for the handle, so every child can spot their backpack. Type the name and, if you like, tell us the colours in the comments. Contains small parts: not suitable for children under 3.",
+        "it": "Un ciondolo con il nome formato da grandi lettere arrotondate in colori pastello, infilate su un cordino di cotone, con una stellina e un moschettone per il manico. Così ogni bimbo riconosce il suo zaino. Scrivi il nome e, se vuoi, dicci i colori nei commenti. Contiene piccole parti: non adatto ai minori di 3 anni."
+      },
+      "imagenes": [
+        "assets/fotos/Regalos/mochila-mateo.webp",
+        "assets/fotos/Regalos/mochila-chloe.webp",
+        "assets/fotos/Regalos/mochila-lucas.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-31",
+      "ejemplo": false,
+      "colores": [
+        "salvia",
+        "terracota",
+        "lila",
+        "rosa-palo",
+        "azul-niebla"
+      ],
+      "tipo_wa": {
+        "es": "un colgante de mochila",
+        "ca": "un penjoll de motxilla",
+        "en": "a backpack charm",
+        "it": "un ciondolo per zaino"
+      }
+    },
+    {
+      "id": "jarron-origami",
+      "categoria": "regalos",
+      "nombre": {
+        "es": "Jarrón origami",
+        "ca": "Gerro origami",
+        "en": "Origami vase",
+        "it": "Vaso origami"
+      },
+      "descripcion_corta": {
+        "es": "Jarrón facetado de estilo japandi, como papel plegado.",
+        "ca": "Gerro facetat d’estil japandi, com paper plegat.",
+        "en": "Faceted Japandi-style vase, like folded paper.",
+        "it": "Vaso sfaccettato in stile japandi, come carta piegata."
+      },
+      "descripcion": {
+        "es": "Un jarrón de estilo japandi con facetas que recuerdan al papel plegado, en el color que elijas. Si quieres un nombre o unas iniciales en relieve en la base, escríbelos en el campo del nombre, y dinos el color en los comentarios. No es estanco: para flores secas. Pieza decorativa.",
+        "ca": "Un gerro d’estil japandi amb facetes que recorden el paper plegat, del color que triïs. Si vols un nom o unes inicials en relleu a la base, escriu-los al camp del nom, i digues-nos el color als comentaris. No és estanc: per a flors seques. Peça decorativa.",
+        "en": "A Japandi-style vase with facets that recall folded paper, in the colour you choose. If you would like a name or initials in relief at the base, type them in the name field, and tell us the colour in the comments. Not watertight: for dried flowers. Decorative piece.",
+        "it": "Un vaso in stile japandi con sfaccettature che ricordano la carta piegata, nel colore che scegli. Se vuoi un nome o delle iniziali in rilievo alla base, scrivili nel campo del nome, e dicci il colore nei commenti. Non è stagno: per fiori secchi. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/Jarron japandi/origami-crema.webp",
+        "assets/fotos/Jarron japandi/origami-terracota.webp"
+      ],
+      "precio": null,
       "medidas": null,
       "colores": [
         "crema",
         "terracota",
-        "salvia",
-        "mostaza",
-        "blanco"
+        "salvia"
       ],
       "personalizable": true,
       "compatible": [],
-      "plazo_dias": 3,
+      "plazo_dias": 5,
       "marcas": [],
-      "fecha_alta": "2026-12-25",
-      "ejemplo": false
+      "fecha_alta": "2026-12-31",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "un jarrón origami",
+        "ca": "un gerro origami",
+        "en": "an origami vase",
+        "it": "un vaso origami"
+      },
+      "nombre_modo": "opcional"
+    },
+    {
+      "id": "jarron-ondulado",
+      "categoria": "regalos",
+      "nombre": {
+        "es": "Jarrón ondulado",
+        "ca": "Gerro ondulat",
+        "en": "Wavy vase",
+        "it": "Vaso ondulato"
+      },
+      "descripcion_corta": {
+        "es": "Jarrón de formas suaves y borde rizado.",
+        "ca": "Gerro de formes suaus i vora arrissada.",
+        "en": "Soft-shaped vase with a ruffled rim.",
+        "it": "Vaso dalle forme morbide e bordo increspato."
+      },
+      "descripcion": {
+        "es": "Un jarrón de líneas onduladas y borde rizado, de estilo japandi, en el color que elijas. Si quieres un nombre o unas iniciales en relieve en la base, escríbelos en el campo del nombre, y dinos el color en los comentarios. No es estanco: para flores secas. Pieza decorativa.",
+        "ca": "Un gerro de línies ondulades i vora arrissada, d’estil japandi, del color que triïs. Si vols un nom o unes inicials en relleu a la base, escriu-los al camp del nom, i digues-nos el color als comentaris. No és estanc: per a flors seques. Peça decorativa.",
+        "en": "A Japandi-style vase with wavy lines and a ruffled rim, in the colour you choose. If you would like a name or initials in relief at the base, type them in the name field, and tell us the colour in the comments. Not watertight: for dried flowers. Decorative piece.",
+        "it": "Un vaso in stile japandi con linee ondulate e bordo increspato, nel colore che scegli. Se vuoi un nome o delle iniziali in rilievo alla base, scrivili nel campo del nome, e dicci il colore nei commenti. Non è stagno: per fiori secchi. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/Jarron japandi/ondulado-rosa.webp",
+        "assets/fotos/Jarron japandi/ondulado-azul.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "rosa-palo",
+        "azul-niebla",
+        "crema"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-31",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "un jarrón ondulado",
+        "ca": "un gerro ondulat",
+        "en": "a wavy vase",
+        "it": "un vaso ondulato"
+      },
+      "nombre_modo": "opcional"
+    },
+    {
+      "id": "jarron-cilindro",
+      "categoria": "regalos",
+      "nombre": {
+        "es": "Jarrón cilindro con banda",
+        "ca": "Gerro cilindre amb banda",
+        "en": "Cylinder vase with band",
+        "it": "Vaso cilindro con fascia"
+      },
+      "descripcion_corta": {
+        "es": "Cilindro liso con una banda acanalada en diagonal.",
+        "ca": "Cilindre llis amb una banda acanalada en diagonal.",
+        "en": "Smooth cylinder with a diagonal ribbed band.",
+        "it": "Cilindro liscio con una fascia a coste in diagonale."
+      },
+      "descripcion": {
+        "es": "Un jarrón cilíndrico de estilo japandi, liso arriba y con una banda acanalada en diagonal abajo, en el color que elijas. Si quieres un nombre o unas iniciales en relieve en la base, escríbelos en el campo del nombre, y dinos el color en los comentarios. No es estanco: para flores secas. Pieza decorativa.",
+        "ca": "Un gerro cilíndric d’estil japandi, llis a dalt i amb una banda acanalada en diagonal a baix, del color que triïs. Si vols un nom o unes inicials en relleu a la base, escriu-los al camp del nom, i digues-nos el color als comentaris. No és estanc: per a flors seques. Peça decorativa.",
+        "en": "A Japandi-style cylinder vase, smooth on top with a diagonal ribbed band below, in the colour you choose. If you would like a name or initials in relief at the base, type them in the name field, and tell us the colour in the comments. Not watertight: for dried flowers. Decorative piece.",
+        "it": "Un vaso cilindrico in stile japandi, liscio in alto e con una fascia a coste in diagonale in basso, nel colore che scegli. Se vuoi un nome o delle iniziali in rilievo alla base, scrivili nel campo del nome, e dicci il colore nei commenti. Non è stagno: per fiori secchi. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/Jarron japandi/cilindro-terracota.webp",
+        "assets/fotos/Jarron japandi/cilindro-verde.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "terracota",
+        "salvia",
+        "crema"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-31",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "un jarrón cilindro",
+        "ca": "un gerro cilindre",
+        "en": "a cylinder vase",
+        "it": "un vaso cilindro"
+      },
+      "nombre_modo": "opcional"
+    },
+    {
+      "id": "jarron-espiral",
+      "categoria": "regalos",
+      "nombre": {
+        "es": "Jarrón espiral",
+        "ca": "Gerro espiral",
+        "en": "Spiral vase",
+        "it": "Vaso a spirale"
+      },
+      "descripcion_corta": {
+        "es": "Estrías que giran en espiral de abajo arriba.",
+        "ca": "Estries que giren en espiral de baix a dalt.",
+        "en": "Ribs that twist in a spiral from bottom to top.",
+        "it": "Scanalature che girano a spirale dal basso verso l’alto."
+      },
+      "descripcion": {
+        "es": "Un jarrón de estilo japandi con estrías que giran en espiral, en el color que elijas. Si quieres un nombre o unas iniciales en relieve en la base, escríbelos en el campo del nombre, y dinos el color en los comentarios. No es estanco: para flores secas. Pieza decorativa.",
+        "ca": "Un gerro d’estil japandi amb estries que giren en espiral, del color que triïs. Si vols un nom o unes inicials en relleu a la base, escriu-los al camp del nom, i digues-nos el color als comentaris. No és estanc: per a flors seques. Peça decorativa.",
+        "en": "A Japandi-style vase with spiralling ribs, in the colour you choose. If you would like a name or initials in relief at the base, type them in the name field, and tell us the colour in the comments. Not watertight: for dried flowers. Decorative piece.",
+        "it": "Un vaso in stile japandi con scanalature a spirale, nel colore che scegli. Se vuoi un nome o delle iniziali in rilievo alla base, scrivili nel campo del nome, e dicci il colore nei commenti. Non è stagno: per fiori secchi. Pezzo decorativo."
+      },
+      "imagenes": [
+        "assets/fotos/Jarron japandi/espiral-verde.webp",
+        "assets/fotos/Jarron japandi/espiral-azul.webp"
+      ],
+      "precio": null,
+      "medidas": null,
+      "colores": [
+        "salvia",
+        "azul-niebla",
+        "crema"
+      ],
+      "personalizable": true,
+      "compatible": [],
+      "plazo_dias": 5,
+      "marcas": [],
+      "fecha_alta": "2026-12-31",
+      "ejemplo": false,
+      "tipo_wa": {
+        "es": "un jarrón espiral",
+        "ca": "un gerro espiral",
+        "en": "a spiral vase",
+        "it": "un vaso a spirale"
+      },
+      "nombre_modo": "opcional"
     }
   ]
 }
