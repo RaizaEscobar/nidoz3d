@@ -404,12 +404,13 @@
     return LANG === 'en' ? '€' + formatted : formatted + ' €';
   }
 
-  function formatCardPrice(precio) {
+  function formatCardPrice(precio, prod) {
     if (precio === null || typeof precio === 'undefined' || precio === '') {
       return t.priceOnRequest;
     }
     var base = formatBasePrice(precio);
-    return base ? t.priceFrom(base) : t.priceOnRequest;
+    var variable = prod && prod.precios && Object.keys(prod.precios).length > 1;
+    return base ? (variable ? t.priceFrom(base) : base) : t.priceOnRequest;
   }
 
   function assetUrl(path) {
@@ -844,7 +845,7 @@
       var imgs = getProductImages(p);
       var primaryImg = imgs[0];
       var secondaryImg = imgs.length > 1 ? imgs[1] : '';
-      var priceStr = formatCardPrice(p.precio);
+      var priceStr = formatCardPrice(p.precio, p);
       var isConsult = p.precio === null || typeof p.precio === 'undefined';
 
       var swatchesHtml = (p.colores || []).map(function (c) {
@@ -2104,7 +2105,7 @@
 
     var name = tr(prod.nombre);
     var desc = tr(prod.descripcion);
-    var priceStr = formatCardPrice(prod.precio);
+    var priceStr = formatCardPrice(prod.precio, prod);
     var isConsult = prod.precio === null || typeof prod.precio === 'undefined';
     var images = getProductImages(prod);
 

@@ -143,7 +143,7 @@
         "assets/fotos/Stand castillo/castillo-tarta.webp",
         "assets/fotos/Stand castillo/castillo-verde-zoe.webp"
       ],
-      "precio": null,
+      "precio": 39.99,
       "medidas": null,
       "colores": [
         "rosa-palo",
@@ -192,7 +192,7 @@
         "assets/fotos/stand redondo/ondulado-salvia.webp",
         "assets/fotos/stand redondo/ondulado-colores.webp"
       ],
-      "precio": null,
+      "precio": 24.99,
       "medidas": null,
       "colores": [
         "terracota",
@@ -244,7 +244,7 @@
         "assets/fotos/San Valentin/corazones-ana-leo.webp",
         "assets/fotos/San Valentin/corazones-iniciales.webp"
       ],
-      "precio": null,
+      "precio": 17.99,
       "medidas": null,
       "colores": [
         "terracota",
@@ -290,7 +290,7 @@
         "assets/fotos/San Valentin/corazon-acanalado-br.webp",
         "assets/fotos/San Valentin/corazon-acanalado-terracota.webp"
       ],
-      "precio": null,
+      "precio": 14.99,
       "medidas": null,
       "colores": [
         "rosa-palo",
@@ -337,7 +337,7 @@
         "assets/fotos/San Valentin/set-jarron-verde.webp",
         "assets/fotos/San Valentin/set-jarron-terracota.webp"
       ],
-      "precio": null,
+      "precio": 32.99,
       "medidas": null,
       "colores": [
         "rosa-palo",
@@ -390,8 +390,12 @@
         "assets/fotos/Nube/nube-mia.webp",
         "assets/fotos/Nube/nube-zoe.webp"
       ],
-      "precio": null,
-      "precios": {},
+      "precio": 15.99,
+      "precios": {
+        "150": 15.99,
+        "200": 18.99,
+        "250": 22.99
+      },
       "medidas": null,
       "colores": [],
       "personalizable": true,
@@ -428,7 +432,7 @@
         "assets/fotos/Letra/letra-leo.webp",
         "assets/fotos/Letra/letra-vera.webp"
       ],
-      "precio": 25,
+      "precio": 39.99,
       "medidas": null,
       "colores": [
         "madera",
@@ -478,7 +482,7 @@
         "assets/fotos/Letra Floral/floral-eleonora.webp",
         "assets/fotos/Letra Floral/floral-valentina.webp"
       ],
-      "precio": null,
+      "precio": 28.99,
       "medidas": null,
       "colores": [
         "rosa-palo"
@@ -516,7 +520,7 @@
         "assets/fotos/Letra Unicornio/unicornio-zoe.webp",
         "assets/fotos/Letra Unicornio/unicornio-oliva.webp"
       ],
-      "precio": null,
+      "precio": 28.99,
       "medidas": null,
       "colores": [
         "lila"
@@ -560,7 +564,7 @@
         "assets/fotos/Letra Futbol/futbol-oliver.webp",
         "assets/fotos/Letra Futbol/futbol-alejandra.webp"
       ],
-      "precio": null,
+      "precio": 28.99,
       "medidas": null,
       "colores": [
         "verde"
@@ -606,7 +610,7 @@
         "assets/fotos/Letras Textura/ratan-tomas.webp",
         "assets/fotos/Letras Textura/ratan-mateo.webp"
       ],
-      "precio": null,
+      "precio": 23.99,
       "medidas": null,
       "colores": [
         "crema",
@@ -652,7 +656,7 @@
         "assets/fotos/Letras Textura/corazones-ingrid.webp",
         "assets/fotos/Letras Textura/corazones-santiago.webp"
       ],
-      "precio": null,
+      "precio": 23.99,
       "medidas": null,
       "colores": [
         "rosa-palo",
@@ -697,7 +701,7 @@
         "assets/fotos/Letras Textura/nube-angelo.webp",
         "assets/fotos/Letras Textura/nube-matilde.webp"
       ],
-      "precio": null,
+      "precio": 23.99,
       "medidas": null,
       "colores": [
         "lila",
@@ -745,7 +749,7 @@
         "assets/fotos/Jarron japandi/jarron-4.webp",
         "assets/fotos/Jarron japandi/jarron-5.webp"
       ],
-      "precio": null,
+      "precio": 19.99,
       "medidas": null,
       "colores": [
         "salvia",
@@ -801,7 +805,7 @@
         "assets/fotos/Placas puerta/placa-alejandro.webp",
         "assets/fotos/Placas puerta/placa-vera.webp"
       ],
-      "precio": null,
+      "precio": 19.99,
       "medidas": null,
       "colores": [
         "salvia",
@@ -847,7 +851,7 @@
         "assets/fotos/Macetas/cubremaceta-carmen.webp",
         "assets/fotos/Macetas/cubremaceta-sofia.webp"
       ],
-      "precio": null,
+      "precio": 14.99,
       "medidas": null,
       "colores": [
         "crema",
@@ -893,7 +897,7 @@
         "assets/fotos/Regalos/llavero-lucia.webp",
         "assets/fotos/Regalos/llavero-oliver.webp"
       ],
-      "precio": null,
+      "precio": 5.99,
       "medidas": null,
       "personalizable": true,
       "compatible": [],
@@ -940,7 +944,7 @@
         "assets/fotos/Regalos/marcapaginas-martina.webp",
         "assets/fotos/Regalos/marcapaginas-oliver.webp"
       ],
-      "precio": null,
+      "precio": 5.99,
       "medidas": null,
       "personalizable": true,
       "compatible": [],
@@ -987,7 +991,7 @@
         "assets/fotos/Regalos/mochila-chloe.webp",
         "assets/fotos/Regalos/mochila-lucas.webp"
       ],
-      "precio": null,
+      "precio": 8.99,
       "medidas": null,
       "personalizable": true,
       "compatible": [],
@@ -1034,7 +1038,7 @@
         "assets/fotos/Jarron japandi/origami-crema.webp",
         "assets/fotos/Jarron japandi/origami-terracota.webp"
       ],
-      "precio": null,
+      "precio": 19.99,
       "medidas": null,
       "colores": [
         "crema",
@@ -1080,7 +1084,7 @@
         "assets/fotos/Jarron japandi/ondulado-rosa.webp",
         "assets/fotos/Jarron japandi/ondulado-azul.webp"
       ],
-      "precio": null,
+      "precio": 19.99,
       "medidas": null,
       "colores": [
         "rosa-palo",
@@ -1126,7 +1130,7 @@
         "assets/fotos/Jarron japandi/cilindro-terracota.webp",
         "assets/fotos/Jarron japandi/cilindro-verde.webp"
       ],
-      "precio": null,
+      "precio": 19.99,
       "medidas": null,
       "colores": [
         "terracota",
@@ -1172,7 +1176,7 @@
         "assets/fotos/Jarron japandi/espiral-verde.webp",
         "assets/fotos/Jarron japandi/espiral-azul.webp"
       ],
-      "precio": null,
+      "precio": 19.99,
       "medidas": null,
       "colores": [
         "salvia",
